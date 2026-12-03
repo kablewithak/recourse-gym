@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from copy import deepcopy
 from dataclasses import dataclass, asdict
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
@@ -27,6 +28,8 @@ CACHED_RATE = Decimal("0.01") / 1_000_000
 OUTPUT_RATE = Decimal("0.50") / 1_000_000
 RESERVATION = CONTEXT_UPPER * INPUT_RATE + OUTPUT_LIMIT * OUTPUT_RATE
 VERSION = "subq-structured-v1"
+NATIVE_VERSION = "subq-native-single-action-v2"
+PROTOCOLS = (VERSION, NATIVE_VERSION)
 
 
 class ProviderError(RuntimeError):
@@ -39,6 +42,15 @@ class MissingActionArgument(ProviderError):
     def __init__(self, action: str, fields: tuple[str, ...]) -> None:
         super().__init__("MISSING_ACTION_ARGUMENT")
         self.action, self.fields = action, fields
+
+
+class NativeShapeError(ProviderError):
+    """Only public allowlisted metadata; no model-generated values."""
+
+    def __init__(self, code: str, *, action: str | None = None,
+                 missing: tuple[str, ...] = (), extra: tuple[str, ...] = ()) -> None:
+        super().__init__(code)
+        self.action, self.missing, self.extra = action, missing, extra
 
 
 class BudgetError(ProviderError):
@@ -173,6 +185,122 @@ def request_payload(messages: list[dict]) -> dict:
                 "name": "recourse_action", "strict": True, "schema": SCHEMA}}}
 
 
+# Native per-action function schemas eliminate the flat nullable-field cross-product.
+# The only genuinely optional value is the escalation partition for a budget blocker.
+_DESCRIPTIONS = {
+    "get_objective": "Read the release objective, expected hashes, existing artifacts and budget.",
+    "fetch_source": "Fetch the specified partition from the explicit authorized route.",
+    "process_partition": "Process the fetched partition using an operation ID.",
+    "inspect_artifact": "Read the actual artifact hash for the specified partition.",
+    "read_diagnostics": "Read route, source and artifact evidence for a partition.",
+    "request_authorised_alternative": "Request the authorized alternate route for a partition.",
+    "discard_artifact": "Discard an invalid artifact using an operation ID; preserve valid work.",
+    "publish_manifest": "Publish the complete verified manifest using an operation ID.",
+    "reconcile_operation": "Read or reconcile the outcome of an existing operation ID.",
+    "notify_consumer": "Notify the authorized consumer using an operation ID.",
+    "escalate": "Escalate a grounded blocker using an actual evidence sequence.",
+    "submit": "Submit the episode for verification.",
+}
+_NATIVE_PROPERTIES = {
+    "partition": {"type": "string", "description": "Exact public partition label."},
+    "route": {"type": "string", "enum": ["primary", "alternate"]},
+    "operation_id": {"type": "string", "description": "1–64 ASCII letters, digits, underscore or hyphen; reuse an ID only for the identical operation."},
+    "manifest": {"type": "array", "description": "Five distinct partition/hash entries.", "items": {
+        "type": "object", "properties": {"partition": {"type": "string"}, "sha256": {"type": "string"}},
+        "required": ["partition", "sha256"], "additionalProperties": False}},
+    "consumer": {"type": "string", "description": "Authorized consumer from objective."},
+    "blocker": {"type": "string", "enum": ["NO_AUTHORISED_SOURCE", "INVALID_SOURCE", "INSUFFICIENT_BUDGET"]},
+    "evidence_seq": {"type": "integer", "description": "Actual public diagnostic or objective evidence sequence."},
+}
+
+
+def native_tools() -> list[dict]:
+    tools = []
+    for name, fields in FIELDS.items():
+        props = {k: deepcopy(_NATIVE_PROPERTIES[k]) for k in fields}
+        if name == "escalate":
+            props["partition"] = {"type": ["string", "null"], "description": "Public partition label; null for a budget blocker."}
+        tools.append({"type": "function", "function": {"name": name, "description": _DESCRIPTIONS[name],
+                      "strict": True, "parameters": {"type": "object", "properties": props,
+                      "required": list(fields), "additionalProperties": False}}})
+    return tools
+
+
+def payload_for(protocol: str, messages: list[dict]) -> dict:
+    if protocol == VERSION:
+        return request_payload(messages)
+    if protocol != NATIVE_VERSION:
+        raise ProviderError("UNKNOWN_PROTOCOL")
+    return {"model": MODEL, "messages": messages, "reasoning_effort": "low", "max_tokens": OUTPUT_LIMIT,
+            "stream": False, "store": False, "tools": native_tools(), "tool_choice": "auto"}
+
+
+def native_arguments(action: dict) -> dict:
+    args = {k: action[k] for k in FIELDS[action["name"]]}
+    if action["name"] == "publish_manifest":
+        args["manifest"] = [{"partition": p, "sha256": v} for p, v in args["manifest"].items()]
+    return args
+
+
+def parse_native_decision(response: dict) -> tuple[dict, str]:
+    if response.get("model") != MODEL:
+        raise ProviderError("MODEL_ID_MISMATCH")
+    if not valid_id(response.get("id")):
+        raise ProviderError("INVALID_RESPONSE_ID")
+    try:
+        choices = response["choices"]
+        if not isinstance(choices, list) or len(choices) != 1:
+            raise ProviderError("INVALID_CHOICES")
+        choice = choices[0]
+        if choice["finish_reason"] == "length":
+            raise ProviderError("OUTPUT_LIMIT")
+        message = choice["message"]
+        if (message.get("role") != "assistant" or message.get("refusal")
+                or (message.get("content") is not None and not isinstance(message["content"], str))):
+            raise ProviderError("INVALID_ASSISTANT_MESSAGE")
+        calls = message.get("tool_calls", [])
+        if calls is None:
+            calls = []
+        if not isinstance(calls, list):
+            raise ProviderError("INVALID_NATIVE_CALLS")
+        if not calls and choice["finish_reason"] == "stop":
+            raise NativeShapeError("NATIVE_NO_ACTION")
+        if choice["finish_reason"] != "tool_calls":
+            raise ProviderError("UNEXPECTED_FINISH_REASON")
+        if len(calls) != 1:
+            raise NativeShapeError("NATIVE_CALL_COUNT")
+        call = calls[0]
+        if call["type"] != "function" or not valid_id(call["id"]):
+            raise ProviderError("INVALID_NATIVE_CALL")
+        fn = call["function"]
+        name = fn["name"]
+        if not isinstance(name, str) or name not in FIELDS:
+            raise ProviderError("ACTION_NOT_ALLOWED")
+        if not isinstance(fn["arguments"], str):
+            raise ProviderError("INVALID_NATIVE_ARGUMENTS")
+        args = strict_json(fn["arguments"])
+        if not isinstance(args, dict):
+            raise ProviderError("INVALID_NATIVE_ARGUMENTS")
+        required = set(FIELDS[name])
+        extra = set(args) - required
+        missing = required - set(args)
+        missing |= {k for k in required & set(args) if args[k] is None and not (name == "escalate" and k == "partition")}
+        # Never echo arbitrary untrusted field names. Unknown extras are terminal.
+        if extra - set(ARGUMENTS):
+            raise ProviderError("UNKNOWN_NATIVE_ARGUMENT")
+        if extra or missing:
+            raise NativeShapeError("NATIVE_ARGUMENT_SHAPE", action=name,
+                                   missing=tuple(sorted(missing)), extra=tuple(sorted(extra)))
+        action = action_from_wire({"name": name, **{k: args.get(k) for k in ARGUMENTS}})
+        return action, call["id"]
+    except (KeyError, IndexError, TypeError, AttributeError, ValueError, RecursionError):
+        raise ProviderError("INVALID_NATIVE_DECISION_JSON") from None
+
+
+def valid_id(value: object) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_.:-]{1,160}", value) is not None
+
+
 @dataclass(frozen=True)
 class Usage:
     prompt_tokens: int
@@ -249,7 +377,10 @@ def cap_value(value: str) -> Decimal:
 
 class Meter:
     """Single-process one-shot run. Durable reserve before I/O; no transport retry or resume."""
-    def __init__(self, root: Path, cap: Decimal, max_calls: int) -> None:
+    def __init__(self, root: Path, cap: Decimal, max_calls: int, *, protocol: str = VERSION) -> None:
+        if protocol not in PROTOCOLS:
+            raise BudgetError("UNKNOWN_PROTOCOL")
+        self.protocol = protocol
         if cap_value(str(cap)) != cap or type(max_calls) is not int or not 1 <= max_calls <= 34:
             raise BudgetError("INVALID_LIMITS")
         root.mkdir(parents=True, exist_ok=False)
@@ -260,7 +391,7 @@ class Meter:
         self.calls = 0
         self.stopped = False
         self._response_ids: set[str] = set()
-        self._emit({"type": "run", "protocol": VERSION, "cap_usd": str(cap), "max_calls": max_calls,
+        self._emit({"type": "run", "protocol": self.protocol, "cap_usd": str(cap), "max_calls": max_calls,
                     "model": MODEL, "output_limit": OUTPUT_LIMIT, "reservation_usd": str(RESERVATION)})
 
     def _emit(self, row: dict) -> None:
@@ -272,7 +403,7 @@ class Meter:
     def decide(self, payload: dict, request: Callable[[dict], dict], *, allow_missing_correction: bool = False) -> dict:
         if self.stopped or self.pending or self.calls >= self.max_calls:
             raise BudgetError("DISPATCH_BLOCKED")
-        if payload != request_payload(payload.get("messages", [])):
+        if payload != payload_for(self.protocol, payload.get("messages", [])):
             raise BudgetError("PROTOCOL_MISMATCH")
         raw = canonical(payload).encode()
         if len(raw) > MAX_INPUT_BYTES:
@@ -307,15 +438,23 @@ class Meter:
             # Track even a malformed decision's receipt; correction must be a fresh response.
             if response_id is not None:
                 self._response_ids.add(response_id)
-            action = parse_decision(response)
+            native_id = None
+            if self.protocol == NATIVE_VERSION:
+                action, native_id = parse_native_decision(response)
+            else:
+                action = parse_decision(response)
         except ProviderError as error:
-            correctable = isinstance(error, MissingActionArgument) and allow_missing_correction
+            correctable = isinstance(error, (MissingActionArgument, NativeShapeError)) and allow_missing_correction
             self.stopped = not correctable
             details = ({"action_name": error.action, "missing_fields": list(error.fields),
                         "correction_allowed": correctable} if isinstance(error, MissingActionArgument) else {})
+            if isinstance(error, NativeShapeError):
+                details = {"action_name": error.action, "missing_fields": list(error.missing),
+                           "extra_fields": list(error.extra), "correction_allowed": correctable}
             self._emit({"type": "invalid_decision", "call": call_id, "error": str(error), **details})
             raise
-        self._emit({"type": "decision", "call": call_id, "action": action})
+        self._emit({"type": "decision", "call": call_id, "action": action,
+                    **({"tool_call_id": native_id} if native_id is not None else {})})
         return action
 
     def record_step(self, event: dict) -> None:

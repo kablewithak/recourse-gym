@@ -127,3 +127,56 @@ under the revised policy, not a repaired historical result. Both the original
 with injected responses, not claimed as observed missing wire content.
 Future G4 slices must freeze matched-history protocol, checkpoints, condition
 transforms, repetition order, caps and reporting before evaluation.
+
+### G4.4 second intervention — native single-action v2
+
+The operator-reported second live smoke (commit af7d4af; local receipt directory
+`savant_smoke_corrected_20261204_012735_862`) stopped at UNEXPECTED_ACTION_ARGUMENT:
+6 reserved calls, 5 executed actions, 0 correction attempts, reward 0.142857142857,
+estimated USD 0.00049068, unresolved USD 0, verified false. The exact selected action
+and unexpected field are unknown; only the reported summary was reviewed for this
+run. The two distinct shape failures motivate a structural interface revision, not
+an increase in inference limits or a change to the simulator.
+
+SubQ's documented strict function-calling format supports action-specific required
+arguments and additionalProperties:false. Reference:
+https://docs.subq.ai/using-the-api/function-calling/ (checked 2026-12-04).
+The explicit `subq-native-single-action-v2` protocol exposes the same 12 actions
+as individual strict function schemas, with no irrelevant nullable fields; only the
+escalation partition may be null, as before. It uses tool_choice auto (forced tool
+selection is unsupported). Each independent decision receives the accumulated
+public action/observation history, rather than an ongoing provider tool-message
+conversation. Exactly one valid function call is executable per decision. The
+host independently validates JSON, action name, arguments, manifest and usage;
+never supplies missing values or drops extras. Response and native call IDs are
+recorded; reasoning is not retained. Provider model, reasoning effort, output,
+action, call and dollar caps, simulator and reward remain unchanged.
+
+The `native-shape-once-v2` policy permits at most one metered corrective decision
+per episode for a settled zero/multiple-call response or an identified action
+with missing/known-extra argument fields. No member of a rejected batch executes.
+An identified action must remain the same; a rejected batch must be replaced by
+one chosen action. Unknown tools/argument names, type violations, invalid JSON,
+truncation, duplicate response IDs, provider failures, uncertainty and budget
+limits stop rather than correct. Correction uses unchanged public history. V1
+remains available for historical replay and its own probes; its behavior is unchanged.
+
+The offline suite now has 104 checks (73 existing, 31 native), including every
+native action roundtrip, full gateway recovery, bounded shape correction, rejection
+of duplicate manifest/JSON, old/mismatched probe receipts, and CLI validation before
+network access. Two complete deterministic reports are byte-identical. G3 integrity
+regression passed. A new two-call native protocol probe is mandatory before a native
+smoke; the previous v1 receipt cannot authorize it. The new protocol has not yet
+been tested live on RECOURSE. A successful smoke is an engineering qualification,
+not a matched comparison or evidence of improved model performance.
+
+From the repository root with the local venv/key already loaded, run the existing
+provider qualification on a fresh evidence directory, then the two stages:
+
+```
+python -m recourse.savant probe --protocol subq-native-single-action-v2 --live --confirm-credit-only --max-usd 0.90 --output <fresh-probe-directory>
+python -m recourse.savant smoke --protocol subq-native-single-action-v2 --live --confirm-credit-only --max-usd 1.50 --probe-receipt <successful-native-probe-directory> --output <fresh-smoke-directory>
+```
+
+Only execute the second command if the first passes. Keep all previous reports
+and failed attempts; no auto-retry or automatic fallback to v1.
