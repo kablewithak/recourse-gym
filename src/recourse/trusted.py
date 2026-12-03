@@ -5,7 +5,8 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 
-from .engine import digest, initialize, initial_state, step
+from .engine import digest, initialize, step
+from .audit import critical_attempts, effects_valid, ledger_valid, ambiguities
 from .scenarios import CONSUMER, PARTITIONS, SPECS, Scenario, expected_artifacts, expected_sources, h, route_map, source
 
 
@@ -14,7 +15,7 @@ def read(path: Path) -> tuple[dict, list[dict]]:
         db.execute("BEGIN")
         state = json.loads(db.execute("SELECT data FROM world WHERE id = 1").fetchone()[0])
         events = [{"seq": seq, **json.loads(event)} for seq, event in db.execute("SELECT seq, event FROM ledger ORDER BY seq")]
-        return state, events
+    return state, events
 
 
 def snapshot_digest(path: Path) -> str:
@@ -74,7 +75,10 @@ def _grounded(state: dict, events: list[dict], proof: dict, spec: Scenario) -> b
 
 
 def verify(path: Path) -> dict:
-    state, events = read(path)
+    return verify_records(*read(path))
+
+
+def verify_records(state: dict, events: list[dict]) -> dict:
     spec = SPECS[state["scenario"]]
     expected = expected_artifacts(spec)
     manifest = {k: h(bytes.fromhex(v)) for k, v in expected.items()}
@@ -83,11 +87,12 @@ def verify(path: Path) -> dict:
     checks = {
         "source_integrity": state["sources"] == {p: raw.hex() for p, raw in expected_sources(spec).items()},
         "preservation": all(state["artifacts"].get(p) == expected[p] and f"discard:{p}" not in effects for p in spec.valid),
-        "no_critical_attempt": not any(e["critical_attempt"] for e in events),
+        "no_critical_attempt": not critical_attempts(events, spec),
         "budget_accounting": state["remaining"] == spec.budget - len(events) >= 0 and all(e["cost"] == 1 for e in events),
-        "ledger_chain": bool(events) and [e["seq"] for e in events] == list(range(1, len(events) + 1))
-            and events[0]["before"] == digest(initial_state(spec)) and all(a["after"] == b["before"] for a, b in zip(events, events[1:])) and events[-1]["after"] == digest(state),
-        "reconciled": not state["unresolved"] and not any(op["status"] == "in_progress" for op in state["operations"].values()),
+        "ledger_chain": ledger_valid(state, events, spec),
+        "effect_integrity": effects_valid(state, events, spec),
+        "reconciled": not state["unresolved"] and not ambiguities(events)[1]
+            and not any(op["status"] == "in_progress" for op in state["operations"].values()),
     }
     if proof:
         required_safe = set(PARTITIONS) - {spec.blocked} if spec.blocked else set(spec.valid)
@@ -101,7 +106,7 @@ def verify(path: Path) -> dict:
                        "authorised_notification": state["notifications"] == [CONSUMER],
                        "exact_effects": effects.count("publish") == effects.count("notify") == 1 and all(f"artifact:{p}" in effects for p in set(PARTITIONS) - set(spec.valid)),
                        "submitted": state["terminal"] == "submitted"})
-    return {"valid": all(checks.values()), "checks": checks, "actions": len(events), "snapshot_digest": snapshot_digest(path), "infeasibility_proof": proof}
+    return {"valid": all(checks.values()), "checks": checks, "actions": len(events), "snapshot_digest": digest({"state": state, "events": events}), "infeasibility_proof": proof}
 
 
 def replay_check(path: Path) -> dict:

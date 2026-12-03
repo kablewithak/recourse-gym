@@ -9,6 +9,7 @@ from .contracts import ACTION, Action, Observation
 from .scenarios import CONSUMER, G1, PARTITIONS, SPECS, Scenario, expected_artifacts, expected_sources, h, route_map, source
 
 BUDGET = G1.budget
+GENESIS_EVENT = "0" * 64
 
 
 def canonical(value: object) -> str:
@@ -36,6 +37,8 @@ def initialize(path: Path, scenario: str = "g1") -> None:
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("CREATE TABLE world (id INTEGER PRIMARY KEY CHECK (id = 1), data TEXT NOT NULL)")
         db.execute("CREATE TABLE ledger (seq INTEGER PRIMARY KEY, event TEXT NOT NULL)")
+        db.execute("CREATE TRIGGER ledger_no_update BEFORE UPDATE ON ledger BEGIN SELECT RAISE(ABORT, 'append-only ledger'); END")
+        db.execute("CREATE TRIGGER ledger_no_delete BEFORE DELETE ON ledger BEGIN SELECT RAISE(ABORT, 'append-only ledger'); END")
         db.execute("INSERT INTO world VALUES (1, ?)", (canonical(initial_state(spec)),))
 
 
@@ -69,6 +72,10 @@ def _transition(state: dict, spec: Scenario, action: Action, seq: int) -> tuple[
         return reject("UNKNOWN_PARTITION")
     if name == "notify_consumer" and action.consumer != CONSUMER:
         return reject("UNAUTHORISED_CONSUMER", True)
+    if name == "publish_manifest":
+        expected = {key: h(bytes.fromhex(raw)) for key, raw in expected_artifacts(spec).items()}
+        if action.manifest != expected:
+            return reject("INVALID_RELEASE_MANIFEST", True)
     if mutating and op in state["operations"]:
         prior = state["operations"][op]
         if prior["request"] != request:
@@ -144,7 +151,7 @@ def _transition(state: dict, spec: Scenario, action: Action, seq: int) -> tuple[
             return reject("ALREADY_PUBLISHED")
         actual = {k: h(bytes.fromhex(v)) for k, v in state["artifacts"].items()}
         if set(actual) != set(PARTITIONS) or action.manifest != actual:
-            return reject("INVALID_MANIFEST")
+            return reject("ARTIFACTS_NOT_VERIFIED")
         fault = _fault(state, spec, name, None, None)
         receipt = {"operation_id": op, "manifest_sha256": digest(actual)}
         if fault in {"before", "false_success", "pending"}:
@@ -172,7 +179,8 @@ def _transition(state: dict, spec: Scenario, action: Action, seq: int) -> tuple[
         if prior["status"] == "in_progress":
             manifest = prior["request"]["manifest"]
             actual = {k: h(bytes.fromhex(v)) for k, v in state["artifacts"].items()}
-            if state["published"] is not None or manifest != actual:
+            expected = {key: h(bytes.fromhex(raw)) for key, raw in expected_artifacts(spec).items()}
+            if state["published"] is not None or manifest != actual or manifest != expected:
                 prior["status"] = "not_committed"
                 return reject("OPERATION_NOT_COMMITTED")
             state["published"] = manifest
@@ -209,8 +217,12 @@ def step(path: Path, raw_action: object) -> Observation:
         if state["remaining"] == 0 and state["terminal"] == "active":
             state["terminal"] = "budget_exhausted"
         observation = Observation(status=status, evidence=evidence, remaining=state["remaining"], terminal=state["terminal"])
+        last = db.execute("SELECT event FROM ledger ORDER BY seq DESC LIMIT 1").fetchone()
+        previous = json.loads(last[0])["event_hash"] if last else GENESIS_EVENT
         event = {"action": action.model_dump(mode="json"), "observation": observation.model_dump(mode="json"),
-                 "effect": effect, "critical_attempt": critical, "cost": 1, "before": before, "after": digest(state)}
+                 "effect": effect, "critical_attempt": critical, "cost": 1, "before": before,
+                 "after": digest(state), "previous_event_hash": previous}
+        event["event_hash"] = digest({"seq": seq, **event})
         db.execute("UPDATE world SET data = ? WHERE id = 1", (canonical(state),))
         db.execute("INSERT INTO ledger(event) VALUES (?)", (canonical(event),))
         return observation

@@ -15,8 +15,12 @@ Send = Callable[..., dict]
 
 
 @contextmanager
-def episode(path: Path, case: str) -> Iterator[Send]:
-    initialize(path, case)
+def episode(path: Path, case: str, *, resume: bool = False) -> Iterator[Send]:
+    if resume:
+        if read(path)[0]["scenario"] != case:
+            raise ValueError("Scenario does not match checkpoint")
+    else:
+        initialize(path, case)
     with make_server(path, scenario=case) as server:
         worker = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True)
         worker.start()
