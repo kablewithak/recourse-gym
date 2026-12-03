@@ -1,17 +1,20 @@
 """G4.1 deterministic protocol/guard qualification. Never sends a SubQ request."""
 from __future__ import annotations
 
+from contextlib import redirect_stdout, redirect_stderr
 from decimal import Decimal
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
+import shutil
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from unittest.mock import patch
 
 from .bank import episode, reference
 from .provider import (ARGUMENTS, BASE, FIELDS, MODEL, OUTPUT_LIMIT, RESERVATION,
                        SCHEMA, Meter, NoRedirect, ProviderError, SubQ, Usage, action_from_wire,
                        canonical, cap_value, request_payload, strict_json)
-from .savant import execute, messages
+from .savant import execute, main as savant_main, messages, qualified, validate_probe_receipt
 from .trusted import read
 
 
@@ -165,6 +168,45 @@ def qualify_provider(root: Path) -> dict:
     checks["full_gateway_recovery"] = smoke["error"] is None and smoke["result"]["verification"]["valid"] and smoke["result"]["grade"]["reward"] == 1 and smoke["calls_reserved"] == len(expected) and smoke["result"]["history"] == expected
     rejected = execute("smoke", root / "rejected", Decimal("1"), lambda _: response({"name": "reset"}))
     checks["invalid_model_action_no_effect"] = rejected["result"]["status"] == "ACTION_NOT_ALLOWED" and rejected["calls_reserved"] == 1 and len(read(root / "rejected" / "episode.sqlite3")[1]) == 0
+    receipt = validate_probe_receipt(root / "probe")
+    checks["probe_receipt_replays"] = receipt["estimated_usd"] == probe["estimated_usd"] and len(receipt["snapshot_digest"]) == 64
+    checks["missing_probe_denied"] = failed(lambda: validate_probe_receipt(root / "missing-probe"), "PROBE_RECEIPT_INVALID")
+    for name, filename, change in (
+        ("probe_bad_summary_denied", "summary.json", lambda v: v.replace('"protocol_qualified"', '"submitted"')),
+        ("probe_bad_request_hash_denied", "calls.jsonl", lambda v: v.replace(json.loads(v.splitlines()[1])["request_sha256"], "0" * 64)),
+        ("probe_bad_usage_denied", "calls.jsonl", lambda v: v.replace('"prompt_tokens":1000', '"prompt_tokens":1001', 1)),
+        ("probe_bad_observation_denied", "calls.jsonl", lambda v: v.replace('"remaining":22', '"remaining":21')),
+    ):
+        dest = root / name
+        shutil.copytree(root / "probe", dest)
+        path = dest / filename
+        path.write_text(change(path.read_text()), encoding="utf-8")
+        checks[name] = failed(lambda: validate_probe_receipt(dest), "PROBE_RECEIPT_INVALID")
+    dest = root / "probe_bad_snapshot_denied"
+    shutil.copytree(root / "probe", dest)
+    shutil.copyfile(root / "reference.sqlite3", dest / "episode.sqlite3")
+    checks["probe_bad_snapshot_denied"] = failed(lambda: validate_probe_receipt(dest), "PROBE_RECEIPT_INVALID")
+    cli_output = root / "cli-smoke"
+    args = ["recourse.savant", "smoke", "--live", "--confirm-credit-only", "--max-usd", "1", "--output", str(cli_output), "--probe-receipt"]
+    with patch("recourse.savant.SubQ") as provider, patch("sys.argv", args + [str(root / "missing-probe")]), redirect_stdout(StringIO()):
+        checks["smoke_invalid_receipt_no_dispatch"] = savant_main() == 2 and not provider.called and not cli_output.exists()
+    with patch("recourse.savant.SubQ") as provider, patch("sys.argv", args + [str(root / "probe")]), redirect_stdout(StringIO()):
+        provider.return_value.discover.return_value = {"status": "available"}
+        provider.return_value.complete.side_effect = fake_episode
+        code = savant_main()
+        summary = json.loads((cli_output / "summary.json").read_text())
+        checks["smoke_cli_verified_completion"] = (code == 0 and qualified(summary) and summary["probe_receipt"] == receipt
+                                                   and provider.return_value.complete.call_count == len(expected))
+    checks["smoke_invalid_action_not_qualified"] = not qualified(rejected)
+    with patch("recourse.savant.SubQ") as provider, patch("sys.argv", args + [str(root / "probe")]), redirect_stdout(StringIO()):
+        checks["smoke_existing_output_no_dispatch"] = savant_main() == 2 and not provider.called
+    with patch("recourse.savant.SubQ") as provider, patch("sys.argv", args[:-1]), redirect_stderr(StringIO()):
+        try:
+            savant_main()
+        except SystemExit as exc:
+            checks["smoke_missing_receipt_no_dispatch"] = exc.code == 2 and not provider.called
+        else:
+            checks["smoke_missing_receipt_no_dispatch"] = False
     checks["no_raw_reasoning_or_key_in_evidence"] = all("PRIVATE_REASONING_SENTINEL" not in p.read_text() and key not in p.read_text() for p in root.rglob("*.json*") if p.is_file())
     report = {"valid": all(checks.values()), "checks": checks, "fake_probe_actions": probe["result"].get("actions"),
               "fake_smoke_actions": smoke["result"].get("actions"), "fake_smoke_reward": smoke["result"].get("grade", {}).get("reward"),
