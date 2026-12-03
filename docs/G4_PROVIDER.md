@@ -52,7 +52,7 @@ Run the G4 e2e suite with the already pinned runner. `RECOURSE_SUITE=g4`,
 path, `RECOURSE_G4_EVIDENCE` fresh absolute evidence directory. `npm.cmd run test:e2e`
 from qualification/e2e. The separately launched gateway rejects private endpoint
 and tool access. The trusted CLI `python -m recourse.qualification provider <fresh-dir>`
-checks 47 named invariants with injected provider responses, real loopback gateway
+checks 59 named invariants with injected provider responses, real loopback gateway
 and durable accounting. Full fake recovery replays the public reference actions on a
 fresh development episode (27 actions, reward 1.0); it is a wiring test, not model
 reasoning evidence. Two-call fake probe exercises structured action plus public
@@ -72,7 +72,30 @@ operator approval may the two-call probe be run with `--live --confirm-credit-on
 --max-usd <approved-cap> --output <fresh-ignored-directory>`. The first response must
 select get_objective exactly, the second must use its public observation to fetch the
 first public partition. Hash and action accounting must match. No retry; upload the
-summary and sanitized call receipts for review even if it fails. The full-episode
-smoke runner is exercised offline but not exposed as a live CLI phase yet. Future
-G4 slices must qualify live smoke and freeze matched-history protocol, checkpoints,
-condition transforms, repetition order, caps and reporting before evaluation.
+summary and sanitized call receipts for review even if it fails.
+
+## G4.4 live recovery smoke
+
+A successful live probe is required before running the autonomous development case
+(01). Pass the original probe directory using `--probe-receipt`. The runner replays
+both settled decisions and observations on a fresh local database, checks request
+hashes, usage, reservation totals and final SQLite snapshot, and binds the receipt
+hashes into the smoke summary. This establishes local evidence consistency, not
+independent provider attestation. The original probe is not billed again. The
+simulator, model ID, prompt, schema, limits and reward are unchanged. The original
+47-check report remains historical G4.1 evidence; the expanded report is stored in
+`docs/g4-smoke-qualification.json`.
+
+Use `python -m recourse.savant smoke --live --confirm-credit-only --max-usd 1.50
+--probe-receipt <original-probe-directory> --output <fresh-ignored-directory>` only
+after offline qualification and explicit operator credit approval. The per-run cap
+is USD 1.50 in this procedure, not a spending target. At most 34 live decisions and
+34 environment actions are permitted; a reservation is settled after each response.
+The controller never supplies the reference policy to the live model. It stops on
+provider/contract/limit/terminal conditions, records the full public trajectory, and
+uses the independent verifier and grade to assess the final database. Acceptance
+requires a submitted, verified release, matched call/action counts, positive
+reward and zero unresolved reservations. A task failure or billing ambiguity must
+be preserved and reviewed before any new run. No automatic restart or retry.
+Future G4 slices must freeze matched-history protocol, checkpoints, condition
+transforms, repetition order, caps and reporting before evaluation.

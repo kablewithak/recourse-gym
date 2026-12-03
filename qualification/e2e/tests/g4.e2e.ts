@@ -12,7 +12,7 @@ test('G4-01: offline Savant protocol, metering and public gateway recovery', asy
   const report = JSON.parse(execFileSync(process.env.RECOURSE_PYTHON!, [
     '-m', 'recourse.qualification', 'provider', process.env.RECOURSE_G4_EVIDENCE!,
   ], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024, timeout: 120000 }));
-  assert.equal(Object.keys(report.checks).length, 47);
+  assert.equal(Object.keys(report.checks).length, 59);
   assert.ok(Object.values(report.checks).every(Boolean), JSON.stringify(report.checks));
   assert.equal(report.fake_probe_actions, 2);
   assert.equal(report.fake_smoke_actions, 27);
