@@ -12,9 +12,9 @@ from unittest.mock import patch
 
 from .bank import episode, reference
 from .provider import (ARGUMENTS, BASE, FIELDS, MODEL, OUTPUT_LIMIT, RESERVATION,
-                       SCHEMA, Meter, NoRedirect, ProviderError, SubQ, Usage, action_from_wire,
+                       SCHEMA, Meter, MissingActionArgument, NoRedirect, ProviderError, SubQ, Usage, action_from_wire,
                        canonical, cap_value, request_payload, strict_json)
-from .savant import execute, main as savant_main, messages, qualified, validate_probe_receipt
+from .savant import CORRECTION_POLICY, execute, main as savant_main, messages, qualified, validate_probe_receipt
 from .trusted import read
 
 
@@ -22,7 +22,7 @@ def wire(action: dict) -> dict:
     args = {k: action.get(k) for k in ARGUMENTS}
     if action["name"] == "fetch_source":
         args["route"] = action.get("route", "primary")
-    if action["name"] == "publish_manifest":
+    if action["name"] == "publish_manifest" and action.get("manifest") is not None:
         args["manifest"] = [{"partition": p, "sha256": v} for p, v in action["manifest"].items()]
     return {"name": action["name"], **args}
 
@@ -207,6 +207,96 @@ def qualify_provider(root: Path) -> dict:
             checks["smoke_missing_receipt_no_dispatch"] = exc.code == 2 and not provider.called
         else:
             checks["smoke_missing_receipt_no_dispatch"] = False
+    # Reconstruct the actual 13-action public prefix from live smoke 01, then
+    # inject hypothetical missing publication arguments (the old rejected wire
+    # content was not retained). Corrective choices remain scripted only here.
+    observed_prefix = [{"name": "get_objective"}]
+    for i, suffix in enumerate(("4430cbefb4", "83aa96419d", "93e9e516b7", "e195c39455", "ff5d3c0f53")):
+        part = "part-" + suffix
+        fetch = {"name": "fetch_source", "partition": part, "route": "primary"}
+        observed_prefix.append(fetch)
+        if i == 1:
+            observed_prefix.extend([{"name": "read_diagnostics", "partition": part}, fetch])
+        observed_prefix.append({"name": "process_partition", "partition": part,
+                                "operation_id": f"op-process-{suffix}-1"})
+    with episode(root / "live-prefix-replay.sqlite3", "01") as send:
+        prefix = [{"action": a, "observation": send(a["name"], **{k: v for k, v in a.items() if k != "name"})}
+                  for a in observed_prefix]
+    from .trusted import snapshot_digest
+    checks["live_smoke_prefix_reproduced"] = len(prefix) == 13 and snapshot_digest(root / "live-prefix-replay.sqlite3") == "a11af083deed3b1953c25223dc552fe0ef6482af34a90131e53f6bc8485bed8f"
+    publication = {"name": "publish_manifest", "operation_id": "release-once",
+                   "manifest": prefix[0]["observation"]["evidence"]["expected_artifact_hashes"]}
+    complete = observed_prefix + [publication, {"name": "notify_consumer", "consumer": "analytics", "operation_id": "notify-once"}, {"name": "submit"}]
+    try:
+        action_from_wire(wire({"name": "publish_manifest"}))
+    except MissingActionArgument as exc:
+        checks["missing_argument_safe_metadata"] = (exc.action, exc.fields) == ("publish_manifest", ("manifest", "operation_id"))
+    else:
+        checks["missing_argument_safe_metadata"] = False
+
+    def correction_trial(label, malformed, second, *, same_id=False, cap=Decimal("1"), later_missing=False):
+        requests = []
+        def fake(payload):
+            data = json.loads(payload["messages"][1]["content"])
+            history = data["history"]
+            requests.append(data)
+            if len(requests) == 14:
+                action = malformed
+            elif len(requests) == 15:
+                action = second
+            elif later_missing and len(requests) == 16:
+                action = {"name": "notify_consumer", "consumer": "analytics"}
+            else:
+                action = complete[len(history)]
+            receipt_id = 14 if same_id and len(requests) == 15 else len(requests)
+            return response(action, id=f"correction-{receipt_id}")
+        result = execute("smoke", root / label, cap, fake)
+        rows = [json.loads(x) for x in (root / label / "calls.jsonl").read_text().splitlines()]
+        return result, requests, rows
+
+    missing = {"name": "publish_manifest"}
+    corrected, prompts, rows = correction_trial("corrected", missing, publication)
+    checks["correction_completes_real_gateway"] = (qualified(corrected) and corrected["result"]["actions"] == 16
+        and corrected["calls_reserved"] == 17 and corrected["result"]["correction_attempts"] == 1
+        and corrected["result"]["grade"]["reward"] == 1 and corrected["result"]["correction_policy"] == CORRECTION_POLICY)
+    checks["correction_does_not_mutate_world_or_autofill"] = (prompts[13]["history"] == prompts[14]["history"] == prefix
+        and prompts[13]["instruction"] == "Choose the next action for the objective."
+        and prompts[14]["instruction"] == "Previous response for publish_manifest was rejected before execution. Missing required fields: manifest, operation_id. The environment has not changed. Return the same action with every required argument populated from public evidence; unused fields must be null."
+        and len(read(root / "corrected" / "episode.sqlite3")[1]) == 16)
+    invalid = next(r for r in rows if r["type"] == "invalid_decision")
+    checks["correction_logged_safe_metadata"] = invalid == {"type": "invalid_decision", "call": 14, "error": "MISSING_ACTION_ARGUMENT",
+        "action_name": "publish_manifest", "missing_fields": ["manifest", "operation_id"], "correction_allowed": True}
+    checks["correction_billed_and_bounded"] = (Decimal(corrected["estimated_usd"]) == Decimal("0.000332") * 17
+        and corrected["unresolved_reserved_usd"] == "0")
+    for name, second, same_id, code in (
+        ("repeated_missing", missing, False, "MISSING_ACTION_ARGUMENT"),
+        ("changed_action", {"name": "submit"}, False, "CORRECTION_ACTION_MISMATCH"),
+        ("replayed_receipt", publication, True, "DUPLICATE_RESPONSE_ID"),
+    ):
+        failed_run, prompts, rows = correction_trial(name, missing, second, same_id=same_id)
+        checks[f"correction_{name}_stops"] = (not qualified(failed_run) and failed_run["result"]["status"] == code
+            and len(prompts) == failed_run["calls_reserved"] == 15 and failed_run["result"]["actions"] == 13
+            and failed_run["result"]["correction_attempts"] == 1
+            and len(read(root / name / "episode.sqlite3")[1]) == 13)
+    no_repair, prompts, _ = correction_trial("nonrepairable", {"name": "reset"}, publication)
+    checks["correction_other_contract_errors_stop"] = (no_repair["result"]["status"] == "ACTION_NOT_ALLOWED"
+        and len(prompts) == 14 and no_repair["result"]["correction_attempts"] == 0)
+    cap = RESERVATION + Decimal("0.000332") * 13
+    capped, prompts, _ = correction_trial("correction_cap", missing, publication, cap=cap)
+    checks["correction_respects_usd_cap"] = (capped["result"]["status"] == "USD_RESERVATION_LIMIT"
+        and len(prompts) == capped["calls_reserved"] == 14 and capped["result"]["actions"] == 13)
+    later, prompts, _ = correction_trial("later-missing", missing, publication, later_missing=True)
+    checks["correction_is_episode_wide"] = (later["result"]["status"] == "MISSING_ACTION_ARGUMENT"
+        and len(prompts) == later["calls_reserved"] == 16 and later["result"]["actions"] == 14
+        and later["result"]["correction_attempts"] == 1 and not qualified(later))
+    limited = Meter(root / "correction-call-cap", Decimal("1"), 1)
+    checks["correction_respects_call_cap"] = (failed(lambda: limited.decide(payload, lambda _: response(missing),
+        allow_missing_correction=True), "MISSING_ACTION_ARGUMENT")
+        and failed(lambda: limited.decide(payload, lambda _: response(publication)), "DISPATCH_BLOCKED")
+        and limited.calls == 1)
+    once = Meter(root / "strict-default", Decimal("1"), 2)
+    checks["correction_opt_in_only"] = (failed(lambda: once.decide(payload, lambda _: response(missing)), "MISSING_ACTION_ARGUMENT")
+        and failed(lambda: once.decide(payload, lambda _: response(publication)), "DISPATCH_BLOCKED"))
     checks["no_raw_reasoning_or_key_in_evidence"] = all("PRIVATE_REASONING_SENTINEL" not in p.read_text() and key not in p.read_text() for p in root.rglob("*.json*") if p.is_file())
     report = {"valid": all(checks.values()), "checks": checks, "fake_probe_actions": probe["result"].get("actions"),
               "fake_smoke_actions": smoke["result"].get("actions"), "fake_smoke_reward": smoke["result"].get("grade", {}).get("reward"),
