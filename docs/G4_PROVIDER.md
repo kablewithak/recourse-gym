@@ -20,7 +20,8 @@ required nullable fields, with irrelevant arguments required to be null. Manifes
 entries are a list for provider-schema compatibility and are independently validated
 and converted to the existing Action type. Duplicate keys/entries, invalid typed
 arguments, extra fields, private action names and tool calls are rejected before
-dispatch. Malformed decisions stop the trajectory on the first invalid response.
+dispatch. Probe and default metering stop on the first invalid response. Autonomous
+smoke permits the narrowly bounded missing-argument correction below.
 Only the model's validated action is sent to the loopback gateway; observations and
 public history are returned on the next turn. Private model reasoning is neither
 used nor persisted. No provider credential or private case ID is sent in messages.
@@ -52,12 +53,12 @@ Run the G4 e2e suite with the already pinned runner. `RECOURSE_SUITE=g4`,
 path, `RECOURSE_G4_EVIDENCE` fresh absolute evidence directory. `npm.cmd run test:e2e`
 from qualification/e2e. The separately launched gateway rejects private endpoint
 and tool access. The trusted CLI `python -m recourse.qualification provider <fresh-dir>`
-checks 59 named invariants with injected provider responses, real loopback gateway
+checks 73 named invariants with injected provider responses, real loopback gateway
 and durable accounting. Full fake recovery replays the public reference actions on a
 fresh development episode (27 actions, reward 1.0); it is a wiring test, not model
 reasoning evidence. Two-call fake probe exercises structured action plus public
 observation continuation. The deterministic report is versioned in
-`docs/g4-provider-qualification.json`; raw traces and DBs remain ignored local
+`docs/g4-correction-qualification.json`; raw traces and DBs remain ignored local
 qualification evidence. Reports reproduced byte-for-byte; G3 regression remains
 valid (24 references, 12 rejected mutants). No live model calls or spend.
 
@@ -92,10 +93,37 @@ after offline qualification and explicit operator credit approval. The per-run c
 is USD 1.50 in this procedure, not a spending target. At most 34 live decisions and
 34 environment actions are permitted; a reservation is settled after each response.
 The controller never supplies the reference policy to the live model. It stops on
-provider/contract/limit/terminal conditions, records the full public trajectory, and
-uses the independent verifier and grade to assess the final database. Acceptance
-requires a submitted, verified release, matched call/action counts, positive
-reward and zero unresolved reservations. A task failure or billing ambiguity must
-be preserved and reviewed before any new run. No automatic restart or retry.
+provider/contract/limit/terminal conditions except for the single correction below,
+records the full public trajectory, and uses the independent verifier and grade to
+assess the final database. Acceptance requires a submitted, verified release,
+model calls = executed actions + correction attempts, positive reward and zero
+unresolved reservations. No automatic restart or transport retry. A task failure or
+billing ambiguity must be preserved and reviewed before any new run.
+
+### G4.4 intervention — missing-required-field-once-v1
+
+The first actual smoke run on commit f822f99 returned 14 settled calls, 13 executed
+actions, five correct artifacts and reward 0.714285714286, then stopped on
+MISSING_ACTION_ARGUMENT. All 14 request hashes and usage-derived charges matched
+and the 13 public steps replayed to the exact original snapshot. No publication,
+notification or submission occurred. Cost was USD 0.00191904. The rejected wire
+body was intentionally not retained; the selected action and missing fields are
+unknown. Publication is a hypothesis, not a recovered response. Source hashes and
+review details are recorded in docs/g4-smoke-01-review.json; raw evidence stays local.
+
+The new policy logs only the selected allowlisted action name and missing field
+names. On the first missing-required-field error in an autonomous episode, one
+new, fully metered corrective decision may be requested using the unchanged public
+history and those field names. The correction must select the same action and pass
+all existing validation; nothing is filled in by the host. The rejected response
+has no environment effect and consumes a model call but no environment action.
+The 34-call cap includes the corrective call; the 34-action cap, spending guard,
+wire schema, provider model and initial prompt are unchanged. A repeated omission,
+changed action, duplicate response receipt, other contract error, billing uncertainty
+or budget limit stops the run. Probe semantics are unchanged. The prior failed
+run remains evidence for the strict-stop policy; a new smoke is a separate trial
+under the revised policy, not a repaired historical result. Both the original
+13-action prefix and hypothetical omitted publication fields are regression-tested
+with injected responses, not claimed as observed missing wire content.
 Future G4 slices must freeze matched-history protocol, checkpoints, condition
 transforms, repetition order, caps and reporting before evaluation.

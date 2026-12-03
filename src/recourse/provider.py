@@ -33,6 +33,14 @@ class ProviderError(RuntimeError):
     """Safe machine-readable error; no provider response body or credentials."""
 
 
+class MissingActionArgument(ProviderError):
+    """Safe diagnostics contain only allowlisted names, never raw model text."""
+
+    def __init__(self, action: str, fields: tuple[str, ...]) -> None:
+        super().__init__("MISSING_ACTION_ARGUMENT")
+        self.action, self.fields = action, fields
+
+
 class BudgetError(ProviderError):
     pass
 
@@ -138,8 +146,9 @@ def action_from_wire(wire: object) -> dict:
     allowed = FIELDS[name]
     if any(wire[k] is not None for k in ARGUMENTS if k not in allowed):
         raise ProviderError("UNEXPECTED_ACTION_ARGUMENT")
-    if any(wire[k] is None for k in allowed if not (name == "escalate" and k == "partition")):
-        raise ProviderError("MISSING_ACTION_ARGUMENT")
+    missing = tuple(k for k in allowed if wire[k] is None and not (name == "escalate" and k == "partition"))
+    if missing:
+        raise MissingActionArgument(name, missing)
     args = {k: wire[k] for k in allowed}
     if name == "publish_manifest":
         entries = args["manifest"]
@@ -239,7 +248,7 @@ def cap_value(value: str) -> Decimal:
 
 
 class Meter:
-    """Single-process one-shot run. Durable reserve before I/O; no retry or resume."""
+    """Single-process one-shot run. Durable reserve before I/O; no transport retry or resume."""
     def __init__(self, root: Path, cap: Decimal, max_calls: int) -> None:
         if cap_value(str(cap)) != cap or type(max_calls) is not int or not 1 <= max_calls <= 34:
             raise BudgetError("INVALID_LIMITS")
@@ -260,7 +269,7 @@ class Meter:
             stream.flush()
             os.fsync(stream.fileno())
 
-    def decide(self, payload: dict, request: Callable[[dict], dict]) -> dict:
+    def decide(self, payload: dict, request: Callable[[dict], dict], *, allow_missing_correction: bool = False) -> dict:
         if self.stopped or self.pending or self.calls >= self.max_calls:
             raise BudgetError("DISPATCH_BLOCKED")
         if payload != request_payload(payload.get("messages", [])):
@@ -293,13 +302,18 @@ class Meter:
         self._emit({"type": "settled", "call": call_id, "usage": asdict(usage), "estimated_usd": str(usage.usd),
                     "response_id": response_id, "latency_ms": round((monotonic() - started) * 1000, 3)})
         try:
-            action = parse_decision(response)
             if response_id in self._response_ids:
                 raise ProviderError("DUPLICATE_RESPONSE_ID")
-            self._response_ids.add(response_id)
+            # Track even a malformed decision's receipt; correction must be a fresh response.
+            if response_id is not None:
+                self._response_ids.add(response_id)
+            action = parse_decision(response)
         except ProviderError as error:
-            self.stopped = True
-            self._emit({"type": "invalid_decision", "call": call_id, "error": str(error)})
+            correctable = isinstance(error, MissingActionArgument) and allow_missing_correction
+            self.stopped = not correctable
+            details = ({"action_name": error.action, "missing_fields": list(error.fields),
+                        "correction_allowed": correctable} if isinstance(error, MissingActionArgument) else {})
+            self._emit({"type": "invalid_decision", "call": call_id, "error": str(error), **details})
             raise
         self._emit({"type": "decision", "call": call_id, "action": action})
         return action

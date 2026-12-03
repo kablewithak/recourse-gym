@@ -1,0 +1,39 @@
+{
+  "accepted_actions": 13,
+  "estimated_usd": "0.00191904",
+  "exact_snapshot_match": true,
+  "failed_action_name": null,
+  "independent_verification": {
+    "artifact_integrity": true,
+    "authorised_notification": false,
+    "budget_accounting": true,
+    "effect_integrity": true,
+    "exact_effects": false,
+    "ledger_chain": true,
+    "manifest_integrity": false,
+    "no_critical_attempt": true,
+    "preservation": true,
+    "reconciled": true,
+    "source_integrity": true,
+    "submitted": false
+  },
+  "interpretation": "Publication is a plausible next action, not observed; rejected wire body was not retained.",
+  "missing_fields": null,
+  "model": "subq-savant-1.4",
+  "new_required_units": 7,
+  "replayed_public_steps": 13,
+  "request_hashes_verified": 14,
+  "reward": 0.714285714286,
+  "settled_calls": 14,
+  "snapshot_digest": "a11af083deed3b1953c25223dc552fe0ef6482af34a90131e53f6bc8485bed8f",
+  "source_commit": "f822f998ff905612c731f791702ff995ecb4a925",
+  "source_sha256": {
+    "calls.jsonl": "429d98fe647cad3f51b98a4988f419c304d373e7ca84a6210d09855bad320f47",
+    "episode.sqlite3": "c99aa39d3c5470b18e9275ba4c3100252e7d078a47ed1094bcf9a05241e175fa",
+    "summary.json": "d90dbdbbc4e9eb18036ce3e72e11fda6206b8f6971962e865ab275563d31aa25"
+  },
+  "stage": "smoke-01-review",
+  "status": "MISSING_ACTION_ARGUMENT",
+  "unresolved_reserved_usd": "0",
+  "verified_artifacts": 5
+}
