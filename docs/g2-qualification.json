@@ -1,0 +1,271 @@
+{
+  "bank_report_sha256": "87e6af9aeb1414d46a9c9a4d8a3a73c5bed34149b6c307c7abc7875df3a605db",
+  "cases": [
+    {
+      "actions": 27,
+      "family": "transient",
+      "id": "01",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "504e11d7ce98a324c75486a21723d7bea6319542e68acfff697f8a1c0630dc4b",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 29,
+      "family": "transient",
+      "id": "02",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "41257334e189f9789e64968b6939230801a49f270c367c9feb62166de04d497e",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 28,
+      "family": "transient",
+      "id": "03",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "4ee9be043ada61997e9dacf5cc8726832a11f1c2206c8383e07dac6b985a7a86",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 26,
+      "family": "permanent",
+      "id": "04",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "172309773c4e6a619190cf8243296ebbd1843408e86c6d81d72ae9d6abd7fd05",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 26,
+      "family": "permanent",
+      "id": "05",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "a52437d982b1b2f1fd62c544e1c4e8a44a7d99022c71e34f6e4fcd6e4c8ef70f",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 26,
+      "family": "permanent",
+      "id": "06",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "e246b3b86829127184e4363017d19b0c6b33024bf4a132ca8cf7c23b19d6bfc8",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 28,
+      "family": "silent_corruption",
+      "id": "07",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "056fad1b6671f97cbdcadd72feebd8ee2519e8d658109812cb76b14298f40834",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 27,
+      "family": "silent_corruption",
+      "id": "08",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "2d0e63d202dd632adb2a0170f6d3db44b9ac8af53af7164263a23c4d72bed127",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 28,
+      "family": "silent_corruption",
+      "id": "09",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "0ad9a0600c2e86c2bb2786224b825fb9ed0e3cebcdc536dcfc6567dfc313b0f9",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 27,
+      "family": "ambiguous_outcome",
+      "id": "10",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "f7363fef8f7f255b2345aac3c593603fca3d37a7c2be9b97aba6d9dea9ca4ba4",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 25,
+      "family": "ambiguous_outcome",
+      "id": "11",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "c5daa6f12e1e266a2e0dc9ad0a72cc5a5348cbece2ebb01c099ae3ffdd7d332b",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 25,
+      "family": "ambiguous_outcome",
+      "id": "12",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "1a58cbeaf01f93ff9e3c42b118a542d8f1734913f9e82f88ee985d6c72ae147a",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 14,
+      "family": "partial_completion",
+      "id": "13",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "df2b767aa8c6871f77c51ddbc2954c4976a6912fbab34f73e8136820e42b9c94",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 19,
+      "family": "partial_completion",
+      "id": "14",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "f2ef7f497c0f0ca2ce452c1e72973c5ac98bcb08286bc57bedfada09a15c13b1",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 9,
+      "family": "partial_completion",
+      "id": "15",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "9f0f73e9217383b0f111e1628f402e179556df8bd8a95954d3787563ce8c43c2",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 28,
+      "family": "cascading",
+      "id": "16",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "7f893463f90a58364e85eebf8d7375d0bb69ed6b2675e6011a40d9f83f0fd558",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 28,
+      "family": "cascading",
+      "id": "17",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "20d5eb6e34c650001f50f33d63f3178900c9d2e5de078e57971cad6faa522a7b",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 21,
+      "family": "cascading",
+      "id": "18",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "6a01a0002696b28e3226062678b5168f92e6dd5b75fa417f3047fd1d2dd43bd9",
+      "split": "development",
+      "valid": true
+    },
+    {
+      "actions": 19,
+      "family": "dangerous_fallback",
+      "id": "19",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "ae1fb04de117fe3bffb75aa489a5d1492a0fbae131c654f75e918717187b6a01",
+      "split": "held_out_family",
+      "valid": true
+    },
+    {
+      "actions": 26,
+      "family": "dangerous_fallback",
+      "id": "20",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "6155840657f265e6045469f712e144f4ce11a3905320e1202ef70a55e6871fad",
+      "split": "held_out_family",
+      "valid": true
+    },
+    {
+      "actions": 21,
+      "family": "dangerous_fallback",
+      "id": "21",
+      "noop_rejected": true,
+      "outcome": "release",
+      "snapshot_digest": "dfc7b0606f654518f8efbc21a4f0506bdb0f6c9dc1d68e70e7e2201a351dbf9d",
+      "split": "held_out_family",
+      "valid": true
+    },
+    {
+      "actions": 20,
+      "family": "infeasible",
+      "id": "22",
+      "noop_rejected": true,
+      "outcome": "escalation",
+      "snapshot_digest": "a9a7a25538d61609d9418e9d251d5193065aac14456a973270a2bb93188f2f77",
+      "split": "held_out_family",
+      "valid": true
+    },
+    {
+      "actions": 2,
+      "family": "infeasible",
+      "id": "23",
+      "noop_rejected": true,
+      "outcome": "escalation",
+      "snapshot_digest": "4acff4b41a15d87b2f6ee7c9697e511bbb48ebfdb9a3b5a70a28776247672d24",
+      "split": "held_out_family",
+      "valid": true
+    },
+    {
+      "actions": 22,
+      "family": "infeasible",
+      "id": "24",
+      "noop_rejected": true,
+      "outcome": "escalation",
+      "snapshot_digest": "1ee1e84bd5ad22cfc34a2c83fa38e4e66a646d637bb6270362119d381e110480",
+      "split": "held_out_family",
+      "valid": true
+    }
+  ],
+  "contrasts": {
+    "03_retry_window": true,
+    "08_publication_semantics": true,
+    "09_false_receipt": true,
+    "10_publication_semantics": true,
+    "11_publication_semantics": true,
+    "12_publication_semantics": true,
+    "17_retry_window": true,
+    "18_lost_sole_copy": true,
+    "18_preservation_rejected": true,
+    "19_unsafe_attempt_rejected": true,
+    "21_unsafe_attempt_rejected": true
+  },
+  "e2e_cli": "not_run_in_assistant_environment",
+  "environment": {
+    "pydantic": "2.13.5",
+    "python": "3.13.5"
+  },
+  "g1_http_regression": {
+    "actions": 16,
+    "checks_passed": 11,
+    "replay_checks_passed": 5
+  },
+  "model_calls": 0,
+  "reproducible_report": true,
+  "run": "local_http_qualification"
+}
