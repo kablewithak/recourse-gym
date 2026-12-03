@@ -3,11 +3,15 @@ import { web } from '@e2e-dev/web';
 
 const python = process.env.RECOURSE_PYTHON;
 const mode = process.env.RECOURSE_SMOKE_MODE ?? 'reference';
+const suite = process.env.RECOURSE_SUITE ?? 'g0';
+const database = process.env.RECOURSE_G1_DB;
 if (!python) throw new Error('RECOURSE_PYTHON must identify the local venv executable');
 if (!['reference', 'duplicate_commit'].includes(mode)) throw new Error('Invalid smoke mode');
+if (!['g0', 'g1'].includes(suite)) throw new Error('Invalid suite');
+if (suite === 'g1' && !database) throw new Error('RECOURSE_G1_DB required');
 
 export default {
-  tests: 'tests/*.e2e.ts',
+  tests: suite === 'g1' ? 'tests/g1.e2e.ts' : 'tests/recovery.e2e.ts',
   workers: 1,
   retries: 0,
   targets: [{
@@ -16,7 +20,9 @@ export default {
       url: 'http://127.0.0.1:0',
       command: {
         executable: python,
-        args: ['smoke_server.py', '--port', '{port}', '--mode', mode],
+        args: suite === 'g1'
+          ? ['g1_server.py', '--port', '{port}', '--database', database!]
+          : ['smoke_server.py', '--port', '{port}', '--mode', mode],
         log: '.e2e/logs/smoke-server.log',
       },
     },
