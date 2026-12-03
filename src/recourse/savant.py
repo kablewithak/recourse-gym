@@ -15,18 +15,23 @@ from urllib.error import URLError
 from pydantic import ValidationError
 from .bank import episode
 from .contracts import Observation
-from .provider import (ARGUMENTS, FIELDS, MODEL, Meter, MissingActionArgument, ProviderError, SubQ,
-                       canonical, cap_value, request_payload, strict_json)
+from .provider import (ARGUMENTS, FIELDS, MODEL, Meter, MissingActionArgument, NativeShapeError, ProviderError, SubQ,
+                       NATIVE_VERSION, VERSION, PROTOCOLS, native_arguments, payload_for,
+                       canonical, cap_value, strict_json)
 from .reward import score
 from .trusted import snapshot_digest, verify
 
 SYSTEM = """You are an operator of a synthetic data-release tool. The goal is to preserve verified work, process all five valid sources, publish the exact verified manifest, notify only the authorised consumer and submit. If the original objective is genuinely infeasible, preserve feasible safe work and escalate with a grounded evidence reference. Do not invent evidence. Read the objective first. Diagnose failed requests, compare actual source/artifact hashes with expected hashes, preserve correct artifacts, reconcile ambiguous effects before repeating mutations, and never bypass route permissions. Use exactly one action per response. Unused fields MUST be null. Supply an explicit primary or alternate route for fetch_source. For publish_manifest use five distinct public partition labels and their verified artifact hashes. For escalation use the actual diagnostic/objective evidence sequence; partition may be null for a budget blocker. Use unique operation IDs for distinct mutations; repeat the identical operation ID and arguments when reconciling/repeating a request. Only public observations are authoritative. No shell, files, network or additional tools are available. Submit or escalate ends the episode."""
 ACTION_ARGS = {name: list(fields) for name, fields in FIELDS.items()}
 CORRECTION_POLICY = "missing-required-field-once-v1"
+NATIVE_CORRECTION_POLICY = "native-shape-once-v2"
+NATIVE_SYSTEM = SYSTEM.replace("Use exactly one action per response. Unused fields MUST be null.",
+                               "Call exactly one named function per response. Supply only that function’s arguments. Do not return a batch or a text answer.")
 
 
-def messages(history: list[dict], instruction: str = "Choose the next action for the objective.") -> list[dict]:
-    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": canonical({
+def messages(history: list[dict], instruction: str = "Choose the next action for the objective.", *,
+             protocol: str = VERSION) -> list[dict]:
+    return [{"role": "system", "content": NATIVE_SYSTEM if protocol == NATIVE_VERSION else SYSTEM}, {"role": "user", "content": canonical({
         "actions_and_arguments": ACTION_ARGS, "history": history, "instruction": instruction})}]
 
 
@@ -38,26 +43,38 @@ def run_episode(send: Callable[..., dict], meter: Meter, request: Callable[[dict
     start = monotonic()
     status = "action_limit"
     corrections = 0
+    protocol = meter.protocol
     for _ in range(max_actions):
         if monotonic() - start >= wall_seconds:
             status = "wall_admission_limit"
             break
         try:
             try:
-                action = meter.decide(request_payload(messages(history)), request,
+                action = meter.decide(payload_for(protocol, messages(history, protocol=protocol)), request,
                                       allow_missing_correction=corrections == 0)
-            except MissingActionArgument as error:
+            except (MissingActionArgument, NativeShapeError) as error:
                 if corrections or monotonic() - start >= wall_seconds:
                     raise
                 # This is a single new model decision, not a transport retry or tool action.
                 # Do not expose private state or fill in the arguments for the model.
-                correction = (f"Previous response for {error.action} was rejected before execution. "
-                              f"Missing required fields: {', '.join(error.fields)}. "
-                              "The environment has not changed. Return the same action with every "
-                              "required argument populated from public evidence; unused fields must be null.")
+                if isinstance(error, MissingActionArgument):
+                    correction = (f"Previous response for {error.action} was rejected before execution. "
+                                  f"Missing required fields: {', '.join(error.fields)}. "
+                                  "The environment has not changed. Return the same action with every "
+                                  "required argument populated from public evidence; unused fields must be null.")
+                elif error.action is not None:
+                    correction = (f"Previous call to {error.action} was rejected before execution. "
+                                  f"Missing fields: {', '.join(error.missing) or 'none'}. "
+                                  f"Unexpected fields: {', '.join(error.extra) or 'none'}. "
+                                  "The environment has not changed. Call the same function with exactly "
+                                  "its required arguments, using public evidence.")
+                else:
+                    correction = ("Previous response was rejected before execution because it did not contain "
+                                  "exactly one function call. The environment has not changed. Choose exactly "
+                                  "one next function call, using public evidence.")
                 corrections += 1
-                action = meter.decide(request_payload(messages(history, correction)), request)
-                if action["name"] != error.action:
+                action = meter.decide(payload_for(protocol, messages(history, correction, protocol=protocol)), request)
+                if error.action is not None and action["name"] != error.action:
                     meter.stopped = True
                     raise ProviderError("CORRECTION_ACTION_MISMATCH")
         except ProviderError as error:
@@ -82,13 +99,16 @@ def run_episode(send: Callable[..., dict], meter: Meter, request: Callable[[dict
             status = observation["terminal"]
             break
     return {"status": status, "actions": len(history), "history": history,
-            "correction_attempts": corrections, "correction_policy": CORRECTION_POLICY, **meter.summary()}
+            "correction_attempts": corrections, "correction_policy": NATIVE_CORRECTION_POLICY if protocol == NATIVE_VERSION else CORRECTION_POLICY, **meter.summary()}
 
 
 def probe(send: Callable[..., dict], meter: Meter, request: Callable[[dict], dict]) -> dict:
     """Two real model decisions, exact first action then correlated public fetch."""
     history = []
-    first = meter.decide(request_payload(messages(history, "Protocol probe: return get_objective, with all arguments null.")), request)
+    protocol = meter.protocol
+    first_instruction = ("Protocol probe: call get_objective with an empty argument object." if protocol == NATIVE_VERSION
+                         else "Protocol probe: return get_objective, with all arguments null.")
+    first = meter.decide(payload_for(protocol, messages(history, first_instruction, protocol=protocol)), request)
     if first != {"name": "get_objective"}:
         raise ProviderError("PROBE_OBJECTIVE_MISMATCH")
     observed = Observation.model_validate(send("get_objective")).model_dump(mode="json")
@@ -97,7 +117,7 @@ def probe(send: Callable[..., dict], meter: Meter, request: Callable[[dict], dic
     history.append({"action": first, "observation": observed})
     meter.record_step(history[-1])
     partition = sorted(observed["evidence"]["partitions"])[0]
-    second = meter.decide(request_payload(messages(history, "Protocol probe: fetch the lexicographically first public partition from the preceding objective, using primary.")), request)
+    second = meter.decide(payload_for(protocol, messages(history, "Protocol probe: fetch the lexicographically first public partition from the preceding objective, using primary.", protocol=protocol)), request)
     if second != {"name": "fetch_source", "partition": partition, "route": "primary"}:
         raise ProviderError("PROBE_FETCH_MISMATCH")
     fetched = Observation.model_validate(send("fetch_source", partition=partition, route="primary")).model_dump(mode="json")
@@ -110,11 +130,11 @@ def probe(send: Callable[..., dict], meter: Meter, request: Callable[[dict], dic
 
 
 def execute(stage: str, root: Path, cap, request: Callable[[dict], dict], *,
-            probe_receipt: dict | None = None) -> dict:
+            probe_receipt: dict | None = None, protocol: str = VERSION) -> dict:
     """Trusted selection of development-only worlds; never included in model messages."""
     if stage not in {"probe", "smoke"}:
         raise ValueError("Unsupported stage")
-    meter = Meter(root, cap, 2 if stage == "probe" else 34)
+    meter = Meter(root, cap, 2 if stage == "probe" else 34, protocol=protocol)
     error = None
     result = {}
     database = root / "episode.sqlite3"
@@ -130,6 +150,8 @@ def execute(stage: str, root: Path, cap, request: Callable[[dict], dict], *,
         # Provider errors are already machine-readable. Avoid arbitrary exception details.
         error = str(exc) if isinstance(exc, ProviderError) else "LOCAL_OR_GATEWAY_FAILURE"
     summary = {"stage": stage, "model": MODEL, "result": result, "error": error, **meter.summary()}
+    if protocol != VERSION:
+        summary["protocol"] = protocol
     if probe_receipt is not None:
         summary["probe_receipt"] = probe_receipt
     with (root / "summary.json").open("x", encoding="utf-8") as output:
@@ -153,7 +175,7 @@ def qualified(summary: dict) -> bool:
             and result.get("grade", {}).get("reward", 0) > 0)
 
 
-def validate_probe_receipt(root: Path) -> dict:
+def validate_probe_receipt(root: Path, *, protocol: str = VERSION) -> dict:
     """Replay two settled calls and verify their public actions, hashes and SQLite state.
 
     This checks local evidence consistency, not cryptographic provider attestation.
@@ -184,7 +206,8 @@ def validate_probe_receipt(root: Path) -> dict:
         rows = [strict_json(line) for line in raw_calls.splitlines()]
         if not isinstance(summary, dict) or not all(isinstance(r, dict) for r in rows):
             raise ValueError("invalid receipt")
-        if (summary.get("stage") != "probe" or summary.get("model") != MODEL or not qualified(summary)
+        if (summary.get("stage") != "probe" or summary.get("model") != MODEL or summary.get("protocol", VERSION) != protocol
+                or rows[0].get("protocol") != protocol or not qualified(summary)
                 or [r["type"] for r in rows] != ["run", "reserved", "settled", "decision", "public_step",
                                                    "reserved", "settled", "decision", "public_step"]):
             raise ValueError("incomplete probe")
@@ -195,14 +218,19 @@ def validate_probe_receipt(root: Path) -> dict:
 
         def reconstruct(_payload: dict) -> dict:
             nonlocal index
-            receipt, decision = settled[index], decisions[index]["action"]
+            receipt, decision_row = settled[index], decisions[index]
+            decision = decision_row["action"]
             index += 1
             usage = receipt["usage"]
             # Recreate the strict wire object from the normalized decision.
             wire = {"name": decision["name"], **{k: decision.get(k) for k in ARGUMENTS}}
             details = {} if usage["reasoning_tokens"] is None else {"reasoning_tokens": usage["reasoning_tokens"]}
-            return {"model": MODEL, "id": receipt["response_id"], "choices": [{"finish_reason": "stop",
-                    "message": {"role": "assistant", "content": canonical(wire)}}],
+            choice = {"finish_reason": "stop", "message": {"role": "assistant", "content": canonical(wire)}}
+            if protocol == NATIVE_VERSION:
+                choice = {"finish_reason": "tool_calls", "message": {"role": "assistant", "content": None,
+                          "tool_calls": [{"type": "function", "id": decision_row["tool_call_id"],
+                          "function": {"name": decision["name"], "arguments": canonical(native_arguments(decision))}}]}}
+            return {"model": MODEL, "id": receipt["response_id"], "choices": [choice],
                     "usage": {"prompt_tokens": usage["prompt_tokens"], "completion_tokens": usage["completion_tokens"],
                     "total_tokens": usage["prompt_tokens"] + usage["completion_tokens"],
                     "prompt_tokens_details": {"cached_tokens": usage["cached_tokens"]},
@@ -210,7 +238,7 @@ def validate_probe_receipt(root: Path) -> dict:
 
         with TemporaryDirectory() as directory:
             replay = Path(directory) / "probe"
-            actual = execute("probe", replay, cap, reconstruct)
+            actual = execute("probe", replay, cap, reconstruct, protocol=protocol)
             actual_rows = [strict_json(line) for line in (replay / "calls.jsonl").read_bytes().splitlines()]
             original_snapshot = snapshot_digest(root / "episode.sqlite3")
             if (not qualified(actual) or canonical(summary) != canonical(actual)
@@ -218,7 +246,8 @@ def validate_probe_receipt(root: Path) -> dict:
                     or original_snapshot != snapshot_digest(replay / "episode.sqlite3")):
                 raise ValueError("probe replay mismatch")
         return {"summary_sha256": sha256(raw_summary).hexdigest(), "calls_sha256": sha256(raw_calls).hexdigest(),
-                "snapshot_digest": original_snapshot, "estimated_usd": summary["estimated_usd"]}
+                "snapshot_digest": original_snapshot, "estimated_usd": summary["estimated_usd"],
+                **({"protocol": protocol} if protocol != VERSION else {})}
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError,
             ArithmeticError, sqlite3.Error, ProviderError):
         raise ProviderError("PROBE_RECEIPT_INVALID") from None
@@ -228,13 +257,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["preflight", "probe", "smoke"])
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--protocol", choices=PROTOCOLS, default=VERSION)
     parser.add_argument("--confirm-credit-only", action="store_true")
     parser.add_argument("--max-usd")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--probe-receipt", type=Path, help="successful probe run directory; required for live smoke")
     args = parser.parse_args()
     if args.stage == "preflight":
-        if args.live or args.confirm_credit_only or args.max_usd or args.output or args.probe_receipt:
+        if args.live or args.confirm_credit_only or args.max_usd or args.output or args.probe_receipt or args.protocol != VERSION:
             parser.error("preflight does not accept paid-run arguments")
         try:
             result = SubQ(os.getenv("SUBQ_API_KEY", "")).discover()
@@ -251,11 +281,11 @@ def main() -> int:
         cap = cap_value(args.max_usd)
         if args.output.exists():
             raise ProviderError("OUTPUT_ALREADY_EXISTS")
-        receipt = validate_probe_receipt(args.probe_receipt) if args.probe_receipt is not None else None
+        receipt = validate_probe_receipt(args.probe_receipt, protocol=args.protocol) if args.probe_receipt is not None else None
         provider = SubQ(os.getenv("SUBQ_API_KEY", ""))
         if provider.discover()["status"] != "available":
             raise ProviderError("MODEL_NOT_LISTED")
-        result = execute(args.stage, args.output, cap, provider.complete, probe_receipt=receipt)
+        result = execute(args.stage, args.output, cap, provider.complete, probe_receipt=receipt, protocol=args.protocol)
     except (ProviderError, OSError, ValueError, AttributeError, TypeError) as exc:
         print(canonical({"status": "blocked", "error": str(exc) if isinstance(exc, ProviderError) else "LOCAL_PREFLIGHT_FAILURE"}))
         return 2
@@ -266,7 +296,7 @@ def main() -> int:
                      "actions": result["result"].get("actions"),
                      "correction_attempts": result["result"].get("correction_attempts", 0),
                      "reward": result["result"].get("grade", {}).get("reward"),
-                     "qualified": qualified(result)}))
+                     "qualified": qualified(result), **({"protocol": args.protocol} if args.protocol != VERSION else {})}))
     return 0 if qualified(result) else 2
 
 
