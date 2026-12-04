@@ -70,12 +70,14 @@ low reasoning, output cap, existing reservation USD 0.4276224 and one bounded
 shape correction for operational actions. Assessment call has no correction.
 One-shot campaign cap USD 3, per-scope cap USD 1.50 or available campaign cap,
 whichever is lower. An infrastructure or metering stop preserves partial evidence
-and halts all further dispatch. Previous unresolved request must be reconciled
-before new live inference. CLI binds the prior exact summary and trial-24 call
-receipt SHA256 hashes to the operator's reconciled charge. The amount must be
-finite, nonnegative and at most the reserved bound. This is operator attestation,
-not independent provider billing verification. If charge remains unknown or is
-outside the bound, do not run. Credit-only/no paid fallback remains mandatory.
+and halts all further dispatch within that campaign. A subsequent campaign must
+bind the prior exact summary and trial-24 call receipt SHA256 hashes. Either
+provide the operator-confirmed charge (finite, nonnegative, at most the original
+reservation), or use `--carry-prior-reservation` to earmark the entire unresolved
+USD 0.4276224 against the available credit balance separately from the new USD 3
+campaign cap. Carry mode leaves confirmed charge null; it is not billing
+reconciliation. Credit-only/no paid fallback and sufficient balance for both
+amounts remain mandatory. No changes to the experimental protocol.
 
 Offline qualification: `python -m recourse.replication_qualification <fresh-dir>`.
 The injected full campaign exercises 12 acquired histories, 72 matched trials
@@ -90,7 +92,7 @@ again. Keep raw evidence in ignored local directories.
 Prepare: `python -m recourse.replication prepare --plan <fresh-dir> --commit <HEAD-SHA>`.
 Run: `python -m recourse.replication run --plan <dir> --commit <HEAD-SHA>
 --probe-receipt <native-probe-dir> --smoke-receipt <native-smoke-dir>
---prior-campaign <original-experience-campaign-dir> --reconciled-charge-usd <confirmed-charge>
+--prior-campaign <original-experience-campaign-dir> --carry-prior-reservation
 --output <fresh-dir> --live --confirm-credit-only --max-usd 3.00`.
 Export plan and campaign evidence regardless of outcome. Previous frozen plans
 must be replayed using their original source commit.
