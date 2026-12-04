@@ -45,6 +45,8 @@ def run_episode(send: Callable[..., dict], meter: Meter, request: Callable[[dict
                 initial_history: list[dict] | None = None, prior_note: str | None = None,
                 stop_after: Callable[[dict], bool] | None = None) -> dict:
     """Only public send capability enters this loop; no case, state or verifier input."""
+    if meter.protocol not in PROTOCOLS:
+        raise ProviderError("NON_ACTION_PROTOCOL")
     history: list[dict] = list(initial_history or [])
     prefix_length = len(history)
     remaining = max_actions
