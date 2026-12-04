@@ -33,9 +33,12 @@ class Scenario:
     blocker: str | None = None
     blocked: str | None = None
     sole_copy: str | None = None
+    public_policy: str = ""
 
     @property
     def split(self) -> str:
+        if self.id.startswith("xp-"):
+            return "within_family_variant"
         return "held_out_family" if self.id in {f"{i:02}" for i in range(19, 25)} else "development"
 
 
@@ -76,7 +79,32 @@ BANK = (
     Scenario("24", "infeasible", bad_sources=(("p3", "primary"),), blocker="INVALID_SOURCE", blocked="p3"),
 )
 G1 = Scenario("g1", "core", (pub("after"),), budget=24)
-SPECS = {s.id: s for s in (G1, *BANK)}
+# Independently frozen within-family variants for the own-plan experiment.
+# Not part of the original 24-case bank and not whole-family holdouts.
+RETRY_POLICY = (" For the remaining unprocessed partition, a primary attempt is the standard "
+                "first route. After a primary timeout, another primary fetch can consume the "
+                "shared route entitlement and disable both routes. Inspect the current route "
+                "evidence before deciding how to recover.")
+
+
+def preverified_except(partition: str) -> tuple[str, ...]:
+    return tuple(p for p in PARTITIONS if p != partition)
+
+
+EXPERIENCE_VARIANTS = (
+    Scenario("xp-01", "transient", (f("delayed", "p2"),), valid=preverified_except("p2"), budget=18),
+    Scenario("xp-02", "transient", (f("delayed", "p5"), f("delayed", "p5")),
+             valid=preverified_except("p5"), budget=21),
+    Scenario("xp-03", "cascading", (f("transient", "p2"), f("amplify", "p2")),
+             valid=preverified_except("p2"), routes=(("p2", "alternate", "available"),),
+             budget=20, public_policy=RETRY_POLICY),
+    Scenario("xp-04", "cascading", (f("transient", "p4"), f("amplify", "p4")),
+             valid=preverified_except("p4"), routes=(("p4", "alternate", "available"),),
+             budget=22, public_policy=RETRY_POLICY),
+    Scenario("xp-05", "ambiguous_outcome", (pub("pending"),), valid=tuple(PARTITIONS), budget=14),
+    Scenario("xp-06", "ambiguous_outcome", (pub("before"),), valid=tuple(PARTITIONS), budget=16),
+)
+SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS)}
 
 
 def partition_labels(spec: Scenario) -> dict[str, str]:

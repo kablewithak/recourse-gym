@@ -42,7 +42,8 @@ def messages(history: list[dict], instruction: str = "Choose the next action for
 
 def run_episode(send: Callable[..., dict], meter: Meter, request: Callable[[dict], dict], *,
                 max_actions: int, wall_seconds: int = 3600,
-                initial_history: list[dict] | None = None, prior_note: str | None = None) -> dict:
+                initial_history: list[dict] | None = None, prior_note: str | None = None,
+                stop_after: Callable[[dict], bool] | None = None) -> dict:
     """Only public send capability enters this loop; no case, state or verifier input."""
     history: list[dict] = list(initial_history or [])
     prefix_length = len(history)
@@ -104,6 +105,9 @@ def run_episode(send: Callable[..., dict], meter: Meter, request: Callable[[dict
         meter.record_step(event)
         if observation["terminal"] != "active":
             status = observation["terminal"]
+            break
+        if stop_after is not None and stop_after(event):
+            status = "checkpoint_acquired"
             break
     return {"status": status, "actions": len(history) - prefix_length, "history": history,
             "correction_attempts": corrections, "correction_policy": NATIVE_CORRECTION_POLICY if protocol == NATIVE_VERSION else CORRECTION_POLICY, **meter.summary()}

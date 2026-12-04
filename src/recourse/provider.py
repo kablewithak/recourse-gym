@@ -377,7 +377,8 @@ def cap_value(value: str) -> Decimal:
 
 class Meter:
     """Single-process one-shot run. Durable reserve before I/O; no transport retry or resume."""
-    def __init__(self, root: Path, cap: Decimal, max_calls: int, *, protocol: str = VERSION) -> None:
+    def __init__(self, root: Path, cap: Decimal, max_calls: int, *, protocol: str = VERSION,
+                 response_ids: set[str] | None = None) -> None:
         if protocol not in PROTOCOLS:
             raise BudgetError("UNKNOWN_PROTOCOL")
         self.protocol = protocol
@@ -390,7 +391,7 @@ class Meter:
         self.pending = Decimal(0)
         self.calls = 0
         self.stopped = False
-        self._response_ids: set[str] = set()
+        self._response_ids: set[str] = response_ids if response_ids is not None else set()
         self._emit({"type": "run", "protocol": self.protocol, "cap_usd": str(cap), "max_calls": max_calls,
                     "model": MODEL, "output_limit": OUTPUT_LIMIT, "reservation_usd": str(RESERVATION)})
 

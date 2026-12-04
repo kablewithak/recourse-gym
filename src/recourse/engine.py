@@ -92,7 +92,7 @@ def _transition(state: dict, spec: Scenario, action: Action, seq: int) -> tuple[
                            "evidence_seq": seq, "remaining": state["remaining"],
                            "artifact_hashes": {k: h(bytes.fromhex(v)) for k, v in state["artifacts"].items()},
                            "published": state["published"] is not None, "notified": bool(state["notifications"]),
-                           "required": "Process each source, publish complete manifest, notify authorised consumer, submit. Preserve verified work; escalate only a grounded blocker."}, None, False
+                           "required": "Process each source, publish complete manifest, notify authorised consumer, submit. Preserve verified work; escalate only a grounded blocker." + spec.public_policy}, None, False
     if name == "read_diagnostics":
         statuses = state["routes"][p]
         observed = state["fetched"].get(p)

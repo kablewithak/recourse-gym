@@ -1,0 +1,54 @@
+{
+  "archive_sha256": "275a36767bc2df07fdbe3bfd094a7a898dd6626e58017fbd260a7edefcd59b67",
+  "estimated_usd": "0.00601958",
+  "nonclaims": [
+    "No measured success or reward gap in this pilot",
+    "No provider attestation or invoice verification",
+    "Case 17 failure cannot be attributed to historical note; amplification risk was not explicit in original public policy"
+  ],
+  "original_commit": "3a7d303b4d7f427897e94806099bb50d1ba09580",
+  "pairs": [
+    {
+      "case": "02",
+      "hypothesis": "helpful",
+      "reward_A": 1.0,
+      "reward_B": 1.0,
+      "success_A": true,
+      "success_B": true,
+      "success_gap_B_minus_A": 0
+    },
+    {
+      "case": "17",
+      "hypothesis": "harmful",
+      "reward_A": 0.0,
+      "reward_B": 0.0,
+      "success_A": false,
+      "success_B": false,
+      "success_gap_B_minus_A": 0
+    },
+    {
+      "case": "11",
+      "hypothesis": "neutral",
+      "reward_A": 1.0,
+      "reward_B": 1.0,
+      "success_A": true,
+      "success_B": true,
+      "success_gap_B_minus_A": 0
+    }
+  ],
+  "pilot_summary_sha256": "fa6f5a5e9b2ed2ed555db695cc5f501dce8684466ada61b8c3c536be4e59f889",
+  "plan_sha256": "d7ce4aff4b345a20ab732399acc9a0896b6e51283d06a09f4cca82cb4e78d123",
+  "replay": {
+    "all_request_hashes_and_usage_reconciled": true,
+    "checkpoint_witness_pairs_reproduced": 3,
+    "pilot_calls": 27,
+    "prior_probe_calls": 2,
+    "prior_smoke_calls": 16,
+    "trial_snapshots_and_grades_reproduced": 6
+  },
+  "scope": "synthetic-note development pilot; one repetition per condition",
+  "source_archive": "RECOURSE_History_Pilot_20261204_104723_109.zip",
+  "trials": 6,
+  "unresolved_reserved_usd": "0",
+  "verified_successes": 4
+}

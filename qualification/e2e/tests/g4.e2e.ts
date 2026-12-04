@@ -29,4 +29,13 @@ test('G4-01: offline Savant protocol, metering and public gateway recovery', asy
   assert.equal(study.fake_pairs, 3);
   assert.equal(study.model_calls, 0);
   assert.equal(study.actual_spend_usd, '0');
+  const experience = JSON.parse(execFileSync(process.env.RECOURSE_PYTHON!, [
+    '-m', 'recourse.experience_qualification', join(process.env.RECOURSE_G4_EVIDENCE!, 'experience'),
+  ], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024, timeout: 120000 }));
+  assert.equal(Object.keys(experience.checks).length, 27);
+  assert.equal(experience.valid, true, JSON.stringify(experience.checks));
+  assert.equal(experience.offline_trials, 36);
+  assert.equal(experience.offline_pairs, 18);
+  assert.equal(experience.live_model_calls, 0);
+  assert.equal(experience.actual_spend_usd, '0');
 });
