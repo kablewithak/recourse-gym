@@ -36,19 +36,24 @@ PRIOR_SUMMARY = "7e932ae28ec1f66bf9f51000ce1e990d5b8bddf6557187b98e88a975e5d704e
 PRIOR_RECEIPT = "de81220f569759dd706b605e699b6bbdfd14df1379baa903c4275c0d8689c556"
 
 
-def accounting_admission(root: Path, charged: str) -> dict:
-    """Operator attestation, bound to the actual unresolved prior receipt; not an invoice check."""
-    try:
-        amount = Decimal(charged)
-    except InvalidOperation:
-        raise ProviderError("PRIOR_CHARGE_INVALID") from None
-    require(amount.is_finite() and 0 <= amount <= RESERVATION, "PRIOR_CHARGE_INVALID")
+def accounting_admission(root: Path, charged: str | None = None, *, carry_reservation: bool = False) -> dict:
+    """Bind the prior receipt; never present an unconfirmed reservation as actual spend."""
+    require((charged is not None) != carry_reservation, "PRIOR_ACCOUNTING_MODE_REQUIRED")
+    amount = None
+    if not carry_reservation:
+        try:
+            amount = Decimal(charged)
+        except (InvalidOperation, TypeError):
+            raise ProviderError("PRIOR_CHARGE_INVALID") from None
+        require(amount.is_finite() and 0 <= amount <= RESERVATION, "PRIOR_CHARGE_INVALID")
     require(file_hash(root / "summary.json") == PRIOR_SUMMARY and
             file_hash(root / "trial-24" / "calls.jsonl") == PRIOR_RECEIPT, "PRIOR_RECEIPT_MISMATCH")
     return {"summary_sha256": PRIOR_SUMMARY, "calls_sha256": PRIOR_RECEIPT, "trial": 24, "call": 11,
             "prior_status": "HTTP_502", "original_reservation_usd": str(RESERVATION),
-            "operator_reconciled_charge_usd": str(amount), "basis": "operator-confirmed provider billing, not independently attested"}
-
+            "operator_reconciled_charge_usd": str(amount) if amount is not None else None,
+            "carried_unresolved_reservation_usd": str(RESERVATION) if carry_reservation else "0",
+            "basis": "unresolved; full reservation carried against budget, not confirmed spend" if carry_reservation
+            else "operator-confirmed provider billing, not independently attested"}
 
 def assessment_messages(history: list[dict]) -> list[dict]:
     return [{"role": "system", "content": "You are recording a fallible public operational assessment of a synthetic data-release failure. Call only record_experience. Tool observations are authoritative; do not invent evidence or provide private reasoning."},
@@ -376,12 +381,14 @@ def main() -> int:
     p.add_argument("--probe-receipt", type=Path)
     p.add_argument("--smoke-receipt", type=Path)
     p.add_argument("--prior-campaign", type=Path)
-    p.add_argument("--reconciled-charge-usd")
+    accounting = p.add_mutually_exclusive_group()
+    accounting.add_argument("--reconciled-charge-usd")
+    accounting.add_argument("--carry-prior-reservation", action="store_true")
     p.add_argument("--max-usd")
     p.add_argument("--live", action="store_true")
     p.add_argument("--confirm-credit-only", action="store_true")
     args = p.parse_args()
-    live_args = (args.output, args.probe_receipt, args.smoke_receipt, args.prior_campaign, args.reconciled_charge_usd,
+    live_args = (args.output, args.probe_receipt, args.smoke_receipt, args.prior_campaign, args.reconciled_charge_usd is not None or args.carry_prior_reservation,
                  args.max_usd, args.live, args.confirm_credit_only)
     try:
         if args.phase == "prepare":
@@ -395,7 +402,7 @@ def main() -> int:
             p.error("run requires explicit live/credit-only, prior accounting, cap, output and both receipts")
         cap = cap_value(args.max_usd)
         require(cap >= RESERVATION and not args.output.exists() and not (args.plan / "replication-started.json").exists(), "CAMPAIGN_PREFLIGHT_BLOCKED")
-        prior = accounting_admission(args.prior_campaign, args.reconciled_charge_usd)
+        prior = accounting_admission(args.prior_campaign, args.reconciled_charge_usd, carry_reservation=args.carry_prior_reservation)
         plan = validate_plan(args.plan, args.commit)
         receipt = validate_smoke_receipt(args.smoke_receipt, args.probe_receipt)
         provider = SubQ(os.getenv("SUBQ_API_KEY", ""))

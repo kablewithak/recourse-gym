@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from decimal import Decimal
 from pathlib import Path
+from unittest.mock import patch
 
 from .assessment import grounded_reference, parse_assessment
 from .bank import episode, reference
@@ -186,6 +187,16 @@ def qualify(root: Path) -> dict:
     checks["prior_nonfinite_negative_or_excess_charge_denied"] = all(fail(lambda cost=cost: accounting_admission(root, cost), "PRIOR_CHARGE_INVALID") for cost in ("NaN", "-1", "1"))
     prior = root / "prior"; prior.mkdir(); (prior / "summary.json").write_text("{}")
     checks["prior_receipt_tamper_denied"] = fail(lambda: accounting_admission(prior, "0"), "PRIOR_RECEIPT_MISMATCH")
+    checks["carry_mode_tamper_denied"] = fail(lambda: accounting_admission(prior, carry_reservation=True), "PRIOR_RECEIPT_MISMATCH")
+    checks["prior_accounting_modes_exclusive"] = all(fail(fn, "PRIOR_ACCOUNTING_MODE_REQUIRED") for fn in (
+        lambda: accounting_admission(prior), lambda: accounting_admission(prior, "0", carry_reservation=True)))
+    (prior / "trial-24").mkdir()
+    (prior / "trial-24" / "calls.jsonl").write_text("fixture")
+    with patch("recourse.replication.PRIOR_SUMMARY", file_hash(prior / "summary.json")), patch("recourse.replication.PRIOR_RECEIPT", file_hash(prior / "trial-24" / "calls.jsonl")):
+        carried = accounting_admission(prior, carry_reservation=True)
+        settled = accounting_admission(prior, "0.01")
+    checks["carry_preserves_uncertainty"] = carried["operator_reconciled_charge_usd"] is None and Decimal(carried["carried_unresolved_reservation_usd"]) == RESERVATION
+    checks["reconciled_mode_preserved"] = settled["operator_reconciled_charge_usd"] == "0.01" and settled["carried_unresolved_reservation_usd"] == "0"
     p2 = root / "uncertain-plan"; d2 = prepare(p2, commit)
     def uncertain(_): raise ProviderError("HTTP_502")
     partial = run_campaign(p2, root / "uncertain", d2, {}, {}, Decimal("3"), uncertain)
