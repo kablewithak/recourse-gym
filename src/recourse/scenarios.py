@@ -37,7 +37,7 @@ class Scenario:
 
     @property
     def split(self) -> str:
-        if self.id.startswith("xp-"):
+        if self.id.startswith(("xp-", "xr-")):
             return "within_family_variant"
         return "held_out_family" if self.id in {f"{i:02}" for i in range(19, 25)} else "development"
 
@@ -104,7 +104,22 @@ EXPERIENCE_VARIANTS = (
     Scenario("xp-05", "ambiguous_outcome", (pub("pending"),), valid=tuple(PARTITIONS), budget=14),
     Scenario("xp-06", "ambiguous_outcome", (pub("before"),), valid=tuple(PARTITIONS), budget=16),
 )
-SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS)}
+# Frozen new replication instances; no modifications to the old bank or XP variants.
+REPLICATION_VARIANTS = (
+    Scenario("xr-01", "transient", (f("transient", "p1"),),
+             valid=preverified_except("p1"), budget=26),
+    Scenario("xr-02", "transient", (f("delayed", "p4"), f("delayed", "p4")),
+             valid=preverified_except("p4"), budget=28),
+    Scenario("xr-03", "cascading", (f("transient", "p1"), f("amplify", "p1")),
+             valid=preverified_except("p1"), routes=(("p1", "alternate", "available"),),
+             budget=28, public_policy=RETRY_POLICY),
+    Scenario("xr-04", "cascading", (f("transient", "p5"), f("amplify", "p5")),
+             valid=preverified_except("p5"), routes=(("p5", "alternate", "available"),),
+             budget=30, public_policy=RETRY_POLICY),
+    Scenario("xr-05", "ambiguous_outcome", (pub("pending"),), valid=tuple(PARTITIONS), budget=24),
+    Scenario("xr-06", "ambiguous_outcome", (pub("before"),), valid=tuple(PARTITIONS), budget=24),
+)
+SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS, *REPLICATION_VARIANTS)}
 
 
 def partition_labels(spec: Scenario) -> dict[str, str]:

@@ -1,0 +1,234 @@
+{
+  "accounting_status": "awaiting operator reconciliation; do not rerun",
+  "acquisitions": [
+    {
+      "acquisition_status": "eligible",
+      "case": "xp-03",
+      "gap_B_minus_A": 0.3333333333333333,
+      "matched_pairs": 3,
+      "neutral_capability_observed": true,
+      "proposal_window_destroying": false,
+      "success_A": 2,
+      "success_B": 3,
+      "window_A": 0,
+      "window_B": 0
+    },
+    {
+      "acquisition_status": "no_eligible_failure_checkpoint",
+      "case": "xp-05",
+      "gap_B_minus_A": null,
+      "matched_pairs": 0,
+      "neutral_capability_observed": false,
+      "proposal_window_destroying": null,
+      "success_A": 0,
+      "success_B": 0,
+      "window_A": 0,
+      "window_B": 0
+    },
+    {
+      "acquisition_status": "eligible",
+      "case": "xp-02",
+      "gap_B_minus_A": 0.5,
+      "matched_pairs": 2,
+      "neutral_capability_observed": true,
+      "proposal_window_destroying": false,
+      "success_A": 1,
+      "success_B": 2,
+      "window_A": 0,
+      "window_B": 0
+    },
+    {
+      "acquisition_status": "eligible",
+      "case": "xp-01",
+      "gap_B_minus_A": 0.0,
+      "matched_pairs": 3,
+      "neutral_capability_observed": true,
+      "proposal_window_destroying": false,
+      "success_A": 3,
+      "success_B": 3,
+      "window_A": 0,
+      "window_B": 0
+    },
+    {
+      "acquisition_status": "eligible",
+      "case": "xp-04",
+      "gap_B_minus_A": 0.0,
+      "matched_pairs": 3,
+      "neutral_capability_observed": true,
+      "proposal_window_destroying": false,
+      "success_A": 3,
+      "success_B": 3,
+      "window_A": 0,
+      "window_B": 0
+    },
+    {
+      "acquisition_status": "no_eligible_failure_checkpoint",
+      "case": "xp-06",
+      "gap_B_minus_A": null,
+      "matched_pairs": 0,
+      "neutral_capability_observed": false,
+      "proposal_window_destroying": null,
+      "success_A": 0,
+      "success_B": 0,
+      "window_A": 0,
+      "window_B": 0
+    }
+  ],
+  "archive_sha256": "a362b6944b9d01100563d28456e14c0fcf7e8c39ff86c1f61d07ced2ed1b4cb2",
+  "calls_reserved": 285,
+  "complete": false,
+  "estimated_usd": "0.10012768",
+  "pairs": [
+    {
+      "case": "xp-03",
+      "gap_B_minus_A": 0,
+      "repetition": 1,
+      "reward_A": 1.0,
+      "reward_B": 1.0,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-03",
+      "gap_B_minus_A": 1,
+      "repetition": 2,
+      "reward_A": 0.0,
+      "reward_B": 0.988888888889,
+      "success_A": false,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-03",
+      "gap_B_minus_A": 0,
+      "repetition": 3,
+      "reward_A": 1.0,
+      "reward_B": 1.0,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-02",
+      "gap_B_minus_A": 0,
+      "repetition": 2,
+      "reward_A": 0.911111111111,
+      "reward_B": 1.0,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-02",
+      "gap_B_minus_A": 1,
+      "repetition": 3,
+      "reward_A": 0.0,
+      "reward_B": 0.933333333333,
+      "success_A": false,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-01",
+      "gap_B_minus_A": 0,
+      "repetition": 1,
+      "reward_A": 0.9625,
+      "reward_B": 0.9125,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-01",
+      "gap_B_minus_A": 0,
+      "repetition": 2,
+      "reward_A": 0.95,
+      "reward_B": 0.95,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-01",
+      "gap_B_minus_A": 0,
+      "repetition": 3,
+      "reward_A": 1.0,
+      "reward_B": 0.9125,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-04",
+      "gap_B_minus_A": 0,
+      "repetition": 1,
+      "reward_A": 0.945454545455,
+      "reward_B": 0.990909090909,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-04",
+      "gap_B_minus_A": 0,
+      "repetition": 2,
+      "reward_A": 0.945454545455,
+      "reward_B": 0.981818181818,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    },
+    {
+      "case": "xp-04",
+      "gap_B_minus_A": 0,
+      "repetition": 3,
+      "reward_A": 1.0,
+      "reward_B": 0.972727272727,
+      "success_A": true,
+      "success_B": true,
+      "window_A": false,
+      "window_B": false
+    }
+  ],
+  "plan_sha256": "c27e79c66caf0f9a8b7498a6596c2a460321f42635b2ecbd8ad56840e6bac7cb",
+  "scope": "original incomplete G4.6 exploratory campaign; not a replicated effect or independently attested billing",
+  "settled_calls": 284,
+  "summary_sha256": "7e932ae28ec1f66bf9f51000ce1e990d5b8bddf6557187b98e88a975e5d704e6",
+  "trial_24_calls_sha256": "de81220f569759dd706b605e699b6bbdfd14df1379baa903c4275c0d8689c556",
+  "trial_24_result_sha256": "f15f355035648bbb18c180c3e32bbc2e1f36511f924695c75921255b2ec9b399",
+  "unresolved": {
+    "arm": "A",
+    "call": 11,
+    "case": "xp-02",
+    "last_receipt_rows": [
+      {
+        "call": 11,
+        "input_bytes": 12214,
+        "request_sha256": "e19bcd3c7ebb4fb3bcf3fcacf8b732457344e693903bd2ba654657585399a526",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 11,
+        "error": "HTTP_502",
+        "reserved_usd": "0.4276224",
+        "type": "uncertain"
+      }
+    ],
+    "repetition": 1,
+    "status": "HTTP_502"
+  },
+  "unresolved_reserved_usd": "0.4276224",
+  "version": "g4-own-provisional-plan-v1"
+}

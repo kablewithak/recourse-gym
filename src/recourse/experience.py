@@ -194,9 +194,9 @@ class Campaign:
         self.response_ids: set[str] = set()
         self.active: Meter | None = None
 
-    def meter(self, root: Path, calls: int) -> Meter:
+    def meter(self, root: Path, calls: int, *, protocol: str = NATIVE_VERSION) -> Meter:
         require(self.active is None and not self.pending and self.spent + RESERVATION <= self.cap, "CAMPAIGN_RESERVATION_LIMIT")
-        self.active = Meter(root, min(TRIAL_CAP, self.cap-self.spent), calls, protocol=NATIVE_VERSION, response_ids=self.response_ids)
+        self.active = Meter(root, min(TRIAL_CAP, self.cap-self.spent), calls, protocol=protocol, response_ids=self.response_ids)
         return self.active
 
     def close(self, meter: Meter) -> dict:
