@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
 import { test } from 'e2e';
 
 test('G4-01: offline Savant protocol, metering and public gateway recovery', async ({ app }) => {
@@ -20,4 +21,12 @@ test('G4-01: offline Savant protocol, metering and public gateway recovery', asy
   assert.equal(report.live_model_calls, 0);
   assert.equal(report.actual_spend_usd, '0');
   assert.equal(report.valid, true);
+  const study = JSON.parse(execFileSync(process.env.RECOURSE_PYTHON!, [
+    '-m', 'recourse.qualification', 'study', join(process.env.RECOURSE_G4_EVIDENCE!, 'study'),
+  ], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024, timeout: 120000 }));
+  assert.equal(study.valid, true, JSON.stringify(study.checks));
+  assert.equal(study.fake_trials, 6);
+  assert.equal(study.fake_pairs, 3);
+  assert.equal(study.model_calls, 0);
+  assert.equal(study.actual_spend_usd, '0');
 });
