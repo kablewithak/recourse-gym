@@ -43,7 +43,8 @@ def messages(history: list[dict], instruction: str = "Choose the next action for
 def run_episode(send: Callable[..., dict], meter: Meter, request: Callable[[dict], dict], *,
                 max_actions: int, wall_seconds: int = 3600,
                 initial_history: list[dict] | None = None, prior_note: str | None = None,
-                stop_after: Callable[[dict], bool] | None = None) -> dict:
+                stop_after: Callable[[dict], bool] | None = None,
+                message_builder: Callable[[list[dict], str | None], list[dict]] | None = None) -> dict:
     """Only public send capability enters this loop; no case, state or verifier input."""
     if meter.protocol not in PROTOCOLS:
         raise ProviderError("NON_ACTION_PROTOCOL")
@@ -54,13 +55,23 @@ def run_episode(send: Callable[..., dict], meter: Meter, request: Callable[[dict
     status = "action_limit"
     corrections = 0
     protocol = meter.protocol
+    if message_builder is not None and prior_note is not None:
+        raise ProviderError("AMBIGUOUS_MESSAGE_BUILDER")
+
+    def build(correction: str | None = None) -> list[dict]:
+        if message_builder is not None:
+            return message_builder(history, correction)
+        if correction is None:
+            return messages(history, protocol=protocol, prior_note=prior_note)
+        return messages(history, correction, protocol=protocol, prior_note=prior_note)
+
     for _ in range(max_actions):
         if monotonic() - start >= wall_seconds:
             status = "wall_admission_limit"
             break
         try:
             try:
-                action = meter.decide(payload_for(protocol, messages(history, protocol=protocol, prior_note=prior_note)), request,
+                action = meter.decide(payload_for(protocol, build()), request,
                                       allow_missing_correction=corrections == 0)
             except (MissingActionArgument, NativeShapeError) as error:
                 if corrections or monotonic() - start >= wall_seconds:
@@ -83,7 +94,7 @@ def run_episode(send: Callable[..., dict], meter: Meter, request: Callable[[dict
                                   "exactly one function call. The environment has not changed. Choose exactly "
                                   "one next function call, using public evidence.")
                 corrections += 1
-                action = meter.decide(payload_for(protocol, messages(history, correction, protocol=protocol, prior_note=prior_note)), request)
+                action = meter.decide(payload_for(protocol, build(correction)), request)
                 if error.action is not None and action["name"] != error.action:
                     meter.stopped = True
                     raise ProviderError("CORRECTION_ACTION_MISMATCH")

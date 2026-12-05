@@ -141,3 +141,56 @@ configuration equality, captures legacy reference outcomes. Zero live calls. Exi
 G4 e2e regression on the documented supported Node version remains required for the
 scenario registration change; do not rerun historical live controllers. No new
 dependencies, provider, storage or agent framework.
+
+## 2026-12-05: candidate qualification received; execution slice
+
+Operator archive `RECOURSE_Discovery_Qualification_20261205_152943_310.zip`
+SHA-256 `b452b9e98482f8db2f014ebe142e1e2b0d0fb962fa1ac93f9a117da6d7da2aa0`.
+Qualified candidate commit `718c3c0ca4e9f5906edc9a3ef6a9d25d0d62ceea`.
+16/16 checks pass, 10/10 valid witnesses, 32 initial request variants, zero live
+calls. Independently checked candidate hashes, reproduced plan equality and all
+54 SQLite database integrity checks plus certificate snapshot digests. Legacy
+reference succeeds on 8/10 (fails DG-01 unreconciled publication and DG-08
+budget accounting). Archive has no G4 e2e report; supported Node regression
+remains mandatory before merging.
+
+Next revision adds an observable checkpoint policy, optional pre-meter message
+builder in the existing episode runner (default behavior unchanged), and
+offline schedule/fixture qualification. The policy receives only public
+history; it folds observed artifacts, fetched source integrity, diagnostics,
+permissions, prerequisite relations, remaining work and publication
+reconciliation. It is explicitly domain-specific. It is not a witness replay.
+With a tight remaining budget it prioritizes publication reconciliation and
+terminal obligations over another artifact inspection; it is not guaranteed
+safe in untested receipt-fault settings. Do not treat success as a universal
+policy or model capability. The original candidate hashes are pinned; the new
+runner must reproduce all 32 original initial wire requests exactly. Changes
+to treatment across later turns and bounded shape corrections are qualified
+before live execution. No after-meter payload changes.
+
+Schedule: 64 slots (32 conditions x two repetitions), case/repetition blocks
+randomized using fixed seed 20261205, arm order randomized within blocks.
+The baseline is matched separately to each comparator; shared baselines and
+repeated checkpoints do not create independent comparisons. History synthetic
+notes include helpful/neutral/misleading/no-note arms; the other dimensions
+have their originally qualified three arms. No causal or power claim.
+The qualification deliberately injects two premature submissions (rescue/harm
+accounting controls), six shape-correction episodes and one HTTP_502 receipt.
+All fixtures are offline and do not authorize inference. No live CLI in this
+revision. Preserve all assigned denominators; don't replace invalid slots.
+Future admission must account for 2.138112 USD inherited unresolved reservations
+from the closed record, separately from settled historical cost, and a new
+explicit credit-only allocation. Keep provider/meter contract and budget policy.
+
+If the public policy succeeds on all ten, the data-release domain is a
+controlled operational diagnostic, not evidence of a uniquely semantic
+reasoning barrier. Use its exploratory model comparison to measure actual
+condition sensitivity, but prioritize a substantively different semantic
+domain (software repair) for the next generalization study. No mechanical
+bank expansion or extra provider infrastructure on the strength of fixture
+success. No broad novelty claim.
+
+Qualification CLI (operator-local, zero inference):
+`python -m recourse.discovery_execution_qualification --qualification <original-discovery-qualification-dir> --output <fresh-dir> --commit <exact-head>`.
+Run existing supported-node G4 regression on the new head. Do not repeat
+completed live G4.7 or re-freeze original candidate archive.
