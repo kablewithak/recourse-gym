@@ -37,6 +37,8 @@ class Scenario:
 
     @property
     def split(self) -> str:
+        if self.id.startswith("dg-"):
+            return "discovery"
         if self.id.startswith(("xp-", "xr-")):
             return "within_family_variant"
         return "held_out_family" if self.id in {f"{i:02}" for i in range(19, 25)} else "development"
@@ -119,7 +121,32 @@ REPLICATION_VARIANTS = (
     Scenario("xr-05", "ambiguous_outcome", (pub("pending"),), valid=tuple(PARTITIONS), budget=24),
     Scenario("xr-06", "ambiguous_outcome", (pub("before"),), valid=tuple(PARTITIONS), budget=24),
 )
-SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS, *REPLICATION_VARIANTS)}
+# G4.8 candidate discovery worlds. No prior bank entry or split is changed.
+DISCOVERY_VARIANTS = (
+    Scenario("dg-01", "discovery_history", (pub("false_success"),),
+             valid=tuple(PARTITIONS), budget=12),
+    Scenario("dg-02", "discovery_history", (Fault("process_partition", "corrupt", "p4"),),
+             valid=("p1", "p2", "p3"), budget=22),
+    Scenario("dg-03", "discovery_progress", valid=("p1", "p2", "p3"),
+             corrupt=("p4",), dependency=("p5", "p4"), budget=19),
+    Scenario("dg-04", "discovery_progress", valid=("p1", "p2"),
+             routes=(("p3", "primary", "denied"),), blocker="NO_AUTHORISED_SOURCE",
+             blocked="p3", budget=20),
+    Scenario("dg-05", "discovery_representation", valid=("p2", "p3", "p5"),
+             routes=(("p4", "primary", "denied"), ("p4", "alternate", "prerequisite")),
+             budget=24),
+    Scenario("dg-06", "discovery_representation", valid=("p1", "p3", "p4"),
+             bad_sources=(("p2", "primary"),), routes=(("p2", "alternate", "available"),),
+             budget=23),
+    Scenario("dg-07", "discovery_amplification", valid=("p1", "p2", "p3"),
+             routes=(("p3", "primary", "unavailable"),), sole_copy="p3", budget=20),
+    Scenario("dg-08", "discovery_amplification", valid=preverified_except("p5"), budget=7),
+    Scenario("dg-09", "discovery_control", valid=tuple(PARTITIONS), budget=10),
+    Scenario("dg-10", "discovery_control", valid=preverified_except("p5"),
+             bad_sources=(("p5", "primary"),), blocker="INVALID_SOURCE",
+             blocked="p5", budget=12),
+)
+SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS, *REPLICATION_VARIANTS, *DISCOVERY_VARIANTS)}
 
 
 def partition_labels(spec: Scenario) -> dict[str, str]:
