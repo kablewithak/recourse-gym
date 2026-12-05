@@ -29,7 +29,7 @@ CANDIDATE_PLAN_SHA = "999e52f4ba80826d40494a14b55a79fcbc15e9cbcaaa6babea5cced60b
 QUALIFICATION_SHA = "03bb555fb3465447ad789d7893f630a90df6efdf40375401b775d0731f49f00a"
 SEED = 20261205
 REPEATS = 2
-NEW_MODULES = {"discovery_policy.py", "discovery_execution.py", "discovery_execution_qualification.py"}
+NEW_MODULES = {"discovery_policy.py", "discovery_execution.py", "discovery_execution_qualification.py", "discovery_live.py"}
 
 
 def load(path: Path) -> dict:

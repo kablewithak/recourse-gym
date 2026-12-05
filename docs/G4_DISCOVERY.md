@@ -194,3 +194,77 @@ Qualification CLI (operator-local, zero inference):
 `python -m recourse.discovery_execution_qualification --qualification <original-discovery-qualification-dir> --output <fresh-dir> --commit <exact-head>`.
 Run existing supported-node G4 regression on the new head. Do not repeat
 completed live G4.7 or re-freeze original candidate archive.
+
+## 2026-12-05: execution qualification received; one-shot discovery admission
+
+Operator archive `RECOURSE_Discovery_Execution_Qualification_20261205_170626_115.zip`
+SHA-256 `12b4c731475d2e9d41ac4390941709b72e23fbc299e544c09de9fab568542a90`.
+Qualified commit `bbc07e66ba5b59e91a1f10c50530c28c4ccd2bd9`.
+15/15 execution checks; 64 assigned fixture slots, 62 fixture successes (two
+deliberate failures), 6 correction fixtures, 548 fixture reservations
+(491 main, 56 corrections, one uncertain). Independent SQLite integrity
+275/275; main and correction receipts reconcile. Comparator 10/10 verified
+vs legacy 8/10. These are deterministic results, not Savant observations.
+G4 e2e passed all 104 provider, 27 experience and 19 study checks; however
+the archived runner reports Node 22.17.0, below the documented minimum.
+This is a runtime discrepancy, not a failed scientific outcome.
+Keep PR draft until supported-runtime regression is obtained. Select npm.cmd
+from the same directory as the supported node.exe and inspect actual e2e
+report runtime, not only interactive node --version.
+
+New module `discovery_live.py` reuses the exact qualified 64-slot schedule,
+pinned to report SHA-256 `3739b2a0bdeff7c2a0f7334ab1cf0d488d7ec9c82ef84b19c27bee608c253517`
+and plan SHA-256 `dc21c5e3d6cbe79a0b5e51f9c355c96de5ee3695e5f7c71b4adbd78a07fe985b`.
+The previously qualified source may change only by the precise one-line
+addition of this module to the admission set. Validate reversed edit hash,
+recreate schedule with qualified source manifest, and revalidate candidate
+witnesses and initial payloads. Pin historical G4.7 campaign tree and summary;
+reconcile 747 historical reservations and 743 response IDs. Carry every
+known unresolved reservation (4 G4.7 + 1 G4.6 = 2.138112 USD); preserve G4.7
+settled 0.20571162 USD separately. This is a new proposed cap, **not authorized
+by prior G4.7 cap or qualification**. Proposed 3.00 USD cap includes inherited
+unknowns plus new settled and unknown; it leaves 0.861888 USD for new exposure.
+Per-request conservative reservation remains 0.4276224. With no new uncertainty,
+admission headroom for new settled usage before reserving next request is
+0.4342656 USD. No paid fallback or retries. An HTTP_502 consumes its assigned
+slot and full reservation; other infrastructure classes stop. Cross-campaign
+response IDs are checked against the G4.7 ledger (not a claim of checking all
+older provider requests). Preserve incomplete scopes and missing ordinals.
+No substitution or re-run; output separate, one-shot marker in original
+execution qualification directory before live dispatch. Record exact assigned
+denominators and contrasts; complete means all 64 results with no infra loss,
+not all successful. Freeze current source hashes at admission. Full raw
+receipts retained privately; no raw private reasoning. No source or historical
+archive regeneration. Keep partial evidence even if cap/transport stops.
+
+Offline qualification CLI:
+`python -m recourse.discovery_live qualify --candidate-qualification <original-discovery-qualification> --execution-qualification <reviewed-execution-qualification> --historical <closed-holdout-campaign> --output <fresh-dir> --commit <exact-head>`.
+The 12 checks qualify historical/source admission, exact 64-slot iteration
+using single-submit fixtures (not a rerun of the full policy fixture),
+new and inherited exposure, 502 continuation, auth/transport stop, cap,
+duplicate IDs, one-shot marker and original evidence preservation. No live
+calls or actual spend. A later live check/run requires this report, exact
+source and explicit authorization/credit-only attestation. Run supported
+Node G4 regression on the new head; then merge. No automatic live dispatch.
+
+### Implication for semantic generalization
+
+The adapted public-history policy succeeds 10/10, demonstrating that this
+cohort is a controlled operational diagnostic, not a proof that semantic
+reasoning is required. Treat the live 64-slot campaign as exploratory
+calibration; no more data-release scenario expansion simply to increase N.
+Next domain proposal: independently authored small Python repair tasks with
+semantic contracts (e.g., inclusive/exclusive cursor boundaries with duplicate
+keys, idempotency with mismatched request semantics, stale-cache invalidation
+across updates), not renamed data-release operations. Each needs an
+independent test oracle, multiple plausible but incorrect repair hypotheses,
+verified legitimate patch witness, public evidence and fixed inspection/edit/test
+budget. Distinguish wrong diagnosis from execution failure and sampling;
+compare same-model matched representations/history with identical public
+test observations. Include straightforward healthy tasks and genuinely
+infeasible requests. Preserve already-correct behavior via hidden regression
+tests; no verifier oracle exposed. Use restricted local synthetic execution
+with no credentials, network or uncontrolled shell/file access; qualify
+sandbox boundary before evaluating model-authored executable code. Do not
+build a general framework or add new provider before concrete tasks justify it.
+This is a design direction, not a frozen domain or novelty claim.
