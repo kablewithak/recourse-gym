@@ -32,6 +32,8 @@ NATIVE_VERSION = "subq-native-single-action-v2"
 PROTOCOLS = (VERSION, NATIVE_VERSION)
 # Assessment is host-only, not an operational CLI protocol.
 ASSESSMENT_PROTOCOL = "subq-native-experience-assessment-v1"
+# Host-only semantic repair; never enter the original data-release CLI protocols.
+SEMANTIC_PROTOCOL = "subq-native-semantic-repair-v1"
 
 
 class ProviderError(RuntimeError):
@@ -234,6 +236,9 @@ def payload_for(protocol: str, messages: list[dict]) -> dict:
     if protocol == ASSESSMENT_PROTOCOL:
         from .assessment import assessment_payload
         return assessment_payload(messages)
+    if protocol == SEMANTIC_PROTOCOL:
+        from .semantic_protocol import semantic_payload
+        return semantic_payload(messages)
     if protocol != NATIVE_VERSION:
         raise ProviderError("UNKNOWN_PROTOCOL")
     return {"model": MODEL, "messages": messages, "reasoning_effort": "low", "max_tokens": OUTPUT_LIMIT,
@@ -384,7 +389,7 @@ class Meter:
     """Single-process one-shot run. Durable reserve before I/O; no transport retry or resume."""
     def __init__(self, root: Path, cap: Decimal, max_calls: int, *, protocol: str = VERSION,
                  response_ids: set[str] | None = None) -> None:
-        if protocol not in (*PROTOCOLS, ASSESSMENT_PROTOCOL):
+        if protocol not in (*PROTOCOLS, ASSESSMENT_PROTOCOL, SEMANTIC_PROTOCOL):
             raise BudgetError("UNKNOWN_PROTOCOL")
         self.protocol = protocol
         if cap_value(str(cap)) != cap or type(max_calls) is not int or not 1 <= max_calls <= 34:
@@ -450,6 +455,9 @@ class Meter:
             elif self.protocol == ASSESSMENT_PROTOCOL:
                 from .assessment import parse_assessment
                 action, native_id = parse_assessment(response)
+            elif self.protocol == SEMANTIC_PROTOCOL:
+                from .semantic_protocol import parse_semantic_decision
+                action, native_id = parse_semantic_decision(response)
             else:
                 action = parse_decision(response)
         except ProviderError as error:
