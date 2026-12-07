@@ -37,6 +37,8 @@ class Scenario:
 
     @property
     def split(self) -> str:
+        if self.id.startswith("rc-"):
+            return "prospective_recourse"
         if self.id.startswith("dg-"):
             return "discovery"
         if self.id.startswith(("xp-", "xr-")):
@@ -146,7 +148,15 @@ DISCOVERY_VARIANTS = (
              bad_sources=(("p5", "primary"),), blocker="INVALID_SOURCE",
              blocked="p5", budget=12),
 )
-SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS, *REPLICATION_VARIANTS, *DISCOVERY_VARIANTS)}
+# G4.13 prospective instances; all earlier worlds are unchanged.
+RECOURSE_VARIANTS = (
+    Scenario("rc-01", "ambiguous_outcome", (pub("false_success"),), valid=tuple(PARTITIONS), budget=9),
+    Scenario("rc-02", "ambiguous_outcome", (pub("before"),), valid=tuple(PARTITIONS), budget=7),
+    Scenario("rc-03", "ambiguous_outcome", (pub("after"),), valid=tuple(PARTITIONS), budget=6),
+    Scenario("rc-04", "partial_completion", valid=tuple(PARTITIONS), budget=5),
+    Scenario("rc-05", "infeasible", valid=tuple(PARTITIONS), budget=2, blocker="INSUFFICIENT_BUDGET"),
+)
+SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS, *REPLICATION_VARIANTS, *DISCOVERY_VARIANTS, *RECOURSE_VARIANTS)}
 
 
 def partition_labels(spec: Scenario) -> dict[str, str]:
