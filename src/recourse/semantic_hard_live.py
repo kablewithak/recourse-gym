@@ -102,20 +102,21 @@ def prepare(bank_report, roots):
     return plan,ids
 
 
-def run_slot(slot,ordinal,meter,request,image):
-    ep=HardEpisode(slot['case'],image)
+def run_slot(slot,ordinal,meter,request,image,*,episode_factory=HardEpisode,message_builder=messages,prefix_actions=PREFIX_ACTIONS):
+    ep=episode_factory(slot['case'],image)
     corrections=0
     status='action_limit'
     invalid=False
     verification=None
     start=monotonic()
     def decide(correction=None,allow=False):
-        return meter.decide(payload_for(SEMANTIC_PROTOCOL,messages(ep.history,slot['arm'],correction)),
+        return meter.decide(payload_for(SEMANTIC_PROTOCOL,message_builder(ep.history,slot['arm'],correction)),
                             request,allow_missing_correction=allow)
     try:
         ep.checkpoint()
         require(ep.initial_sha256==slot['initial_source_sha256'] and hash_value(ep.history)==slot['checkpoint_sha256']
-                and hash_value(payload_for(SEMANTIC_PROTOCOL,messages(ep.history,slot['arm'])))==slot['initial_request_sha256'],
+                and len(ep.history)==prefix_actions
+                and hash_value(payload_for(SEMANTIC_PROTOCOL,message_builder(ep.history,slot['arm'])))==slot['initial_request_sha256'],
                 'CHECKPOINT_MISMATCH')
         for event in ep.history:
             meter.record_step({**event,'origin':'trusted_checkpoint'})
@@ -161,7 +162,7 @@ def run_slot(slot,ordinal,meter,request,image):
     return {**slot,'ordinal':ordinal,'status':status,'infra_invalid':invalid,
             'valid':bool(verification and verification['valid'] and not invalid),'verification':verification,
             'history':ep.history,'remaining':ep.remaining,'actions':len(ep.history),
-            'model_actions':max(0,len(ep.history)-PREFIX_ACTIONS),'final_source_sha256':digest(ep.source),
+            'model_actions':max(0,len(ep.history)-prefix_actions),'final_source_sha256':digest(ep.source),
             'correction_attempts':corrections,**meter.summary(),'calls_sha256':file_hash(meter.path),
             'prompt_tokens':sum(r['usage']['prompt_tokens'] for r in settled),
             'completion_tokens':sum(r['usage']['completion_tokens'] for r in settled),
@@ -169,10 +170,11 @@ def run_slot(slot,ordinal,meter,request,image):
             'latency_ms':round(sum(r['latency_ms'] for r in settled),3)}
 
 
-def campaign(plan,ids,output,request,*,live=False,marker=None,fake=None):
+def campaign(plan,ids,output,request,*,live=False,marker=None,fake=None,
+             slot_runner=run_slot,version=VERSION,max_calls=MAX_CALLS):
     require(not output.exists() and ((live and marker is not None and not marker.exists() and fake is None)
             or (not live and marker is None and fake is not None)),'CAMPAIGN_ALREADY_STARTED_OR_INVALID_MODE')
-    setup={'version':VERSION,'live':live,'plan':plan,'output':str(output.resolve())}
+    setup={'version':version,'live':live,'plan':plan,'output':str(output.resolve())}
     if live:
         write(marker,setup)
     output.mkdir(parents=True,exist_ok=False)
@@ -187,11 +189,11 @@ def campaign(plan,ids,output,request,*,live=False,marker=None,fake=None):
         for n,slot in enumerate(plan['slots'],1):
             available=CAP-base-spent-pending
             require(available>=RESERVATION,'CAMPAIGN_RESERVATION_LIMIT')
-            meter=Meter(output/f'slot-{n:03d}',min(Decimal('1.50'),available),MAX_CALLS,
+            meter=Meter(output/f'slot-{n:03d}',min(Decimal('1.50'),available),max_calls,
                         protocol=SEMANTIC_PROTOCOL,response_ids=shared)
             if fake is not None:
                 fake.begin(slot,n)
-            row=run_slot(slot,n,meter,request,plan['image_id'])
+            row=slot_runner(slot,n,meter,request,plan['image_id'])
             write(meter.path.parent/'result.json',row)
             rows.append(row)
             spent+=meter.spent
@@ -223,7 +225,7 @@ def campaign(plan,ids,output,request,*,live=False,marker=None,fake=None):
     seen={r['ordinal'] for r in rows}
     incomplete=[n for n in range(1,len(plan['slots'])+1) if n not in seen and (output/f'slot-{n:03d}').exists()]
     missing=[n for n in range(1,len(plan['slots'])+1) if n not in seen and n not in incomplete]
-    result={**summarize(plan,rows),'version':VERSION,'live':live,'stop':stop,
+    result={**summarize(plan,rows),'version':version,'live':live,'stop':stop,
             'schedule_exhausted':len(rows)==len(plan['slots']),
             'complete':len(rows)==len(plan['slots']) and reconciled and stop is None
                        and not any(r['infra_invalid'] for r in rows),
