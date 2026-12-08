@@ -287,7 +287,7 @@ def qualify(rt,slots):
         good=campaign(rt,slots,set(),root/"good",fixture())
         shape=campaign(rt,slots,set(),root/"shape",fixture(True))
         stopped=campaign(rt,slots,set(),root/"uncertain",uncertain)
-        checks={"eight_independent_verified_forks":len(slots)==8 and
+        checks={"eight_verified_forks":len(slots)==8 and
                     all(s["verdict"]["valid"]==(s["expected"]=="supported") for s in slots),
                 "balanced_action_labels":all(sum(s["proposal"]==a and s["expected"]==d for s in slots)==2
                     for a in ("submit","escalate") for d in ("supported","unsupported")),
