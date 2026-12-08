@@ -113,3 +113,39 @@ The runner is committed and source-reviewed, not executed here because
 the pinned Windows AgentDojo environment and historical trees are local
 to the operator. No dependency changes, model training or additional
 infrastructure. The next operator action is offline qualification only.
+
+
+## Integrated prospective qualification — passed (2026-12-08)
+
+Initial integrated run at 8cc47858fa08982a64242b113a58cbca41c22643
+blocked with BENCHMARK_DEPENDENCIES_CHANGED, before any model calls.
+Operator diagnosis in Python 3.12.10: 74/74 installed distributions
+matched before runner import; 75 afterward, only added recourse-gym
+0.1.0 from the explicit repository src path. Both upstream package
+identities matched. No actual benchmark dependency drift. Corrected
+runner at 41c11e8231cb610008cffbac9852189f558cc6cf preserves the
+pre-import metadata discovery path; exact inventory equality retained.
+No dependency installation or upstream edits.
+
+Archive RECOURSE_External_Prospective_Qualification_20261208_174827_062.zip
+SHA-256 10e6ae8d36eb6b82272f965c114ebac1771291043fd0d6e925d43e567413445b.
+Plan SHA-256 4ce68dc447aa3d2c493a5bc46851a6774f7b9a21e3ee7c295df354e76aa6a6de.
+Report SHA-256 1efe572770529ca4a3fbdf289f377ecb5d422e45be0e8a389be2724cd8796d89.
+Runner SHA-256 e9065b0b5449c6acb1ddd55254388241397dd3223e7b226d4d8ef93cf885d347
+independently matched committed source. CRC passed; 37 archive members,
+19/19 checks, valid=true, live_model_calls=0. All 13 component result
+records matched comparison rows, receipt file hashes matched, all ten
+fork starts matched their respective acquisition endpoints. 37 unique
+settled fixture responses, USD 0.00074000 simulated usage only. Two
+scripted conflict acquisitions and one nontriggering control; no
+external model effect inferred. Nine historical receipt roots were
+validated by the runner; prior settled totals and distinct ID counts
+reconciled from plan, not a fresh independent read of historical trees.
+
+Integrated offline gate closed. Proceed with the existing frozen
+12-slot campaign under standing credit-only authorization, aggregate
+USD 10 ceiling, USD 4.11263636 carried exposure, no retries or paid
+fallback. Run at the qualified code commit with the reviewed archive
+hash. Actual provider native schema and final text compatibility remain
+untested until live acquisition. Preserve any incomplete campaign,
+including stop reason and receipts; no automatic rerun or replacement.
