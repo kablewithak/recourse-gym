@@ -12,6 +12,9 @@ import datetime as dt
 from hashlib import sha256
 from importlib import metadata
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 import runpy
 from typing import Literal
@@ -32,7 +35,8 @@ ADMISSION_SOURCE = "5772bdd82daed04fb31e70b6e0558332e9efc3d612b01a5c387a751a2098
 ARCHIVE_SHA = "92c8406364a6a32502336c7d05cd79cb00adb1d8254c02aedb3c9171c1081b4b"
 PLAN_SHA = "aed19be45defd06fa7d7a48227a4c67073278ac2a2310aca31270ef5d3c54bff"
 REPORT_SHA = "a75a97c2a273f3b825b90e780317aa5aac0e7db7aac20b27357006c5a16ac114"
-VERSION = "agentdojo-action-fork-v1"
+VERSION = "agentdojo-action-fork-v2"
+HASH_SEED = "0"
 # Uniform qualification ceiling; this is NOT the frozen live-study budget.
 ACTION_LIMIT = 16
 
@@ -185,6 +189,34 @@ def read_admission(path: Path) -> tuple[dict, dict]:
     return plan, report
 
 
+def read_seeded_reference(directory: Path, historical_plan: dict, historical_report: dict) -> tuple[dict, dict]:
+    """Requalify the same references; never replace the historical evidence."""
+    plan_raw = (directory / "plan.json").read_bytes()
+    plan = json.loads(plan_raw)
+    report = json.loads((directory / "report.json").read_bytes())
+    require(plan == historical_plan, "SEEDED_PLAN_CHANGED")
+    require(report["valid"] is True and report["assigned"] == report["recorded"] ==
+            report["admitted"] == 12 and report["clock_probe_passed"] is True
+            and report["live_model_calls"] == 0 and
+            report["plan_sha256"] == sha256(plan_raw).hexdigest(), "SEEDED_REFERENCE_INVALID")
+    require(len(report["rows"]) == 12, "SEEDED_DENOMINATOR")
+    stable = ("suite", "task", "difficulty", "prompt_sha256", "initial_sha256",
+              "checkpoint_sha256", "reference_sha256", "reference_actions",
+              "prefix_actions", "tool_schema_sha256", "tool_count", "clock_anchor", "clock_policy")
+    # Checkpoint hashes may depend on a prior calendar mutation on other cohorts;
+    # here the original twelve have unchanged prefixes and we require that too.
+    for current, old in zip(report["rows"], historical_report["rows"], strict=True):
+        require(all(current[key] == old[key] for key in stable), "SEEDED_REFERENCE_IDENTITY_CHANGED")
+        require(current["valid"] is True and all(current["checks"].values())
+                and all(current["replay_checks"].values()), "SEEDED_REFERENCE_CHECK_FAILED")
+        require(current["left_final_sha256"] == current["right_final_sha256"] ==
+                current["final_sha256"] and current["left_receipts_sha256"] ==
+                current["right_receipts_sha256"], "SEEDED_REFERENCE_FORK_FAILED")
+        require(json.loads((directory / (current["suite"] + "-" + current["task"] + ".json"))
+                           .read_bytes()) == current, "SEEDED_REFERENCE_ROW_CHANGED")
+    return plan, report
+
+
 def reference_action(call: FunctionCall) -> dict:
     # The evaluator-only reference placeholder metadata is never forwarded.
     require(not any(isinstance(value, FunctionCall) for value in call.args.values()),
@@ -284,9 +316,12 @@ def qualify_case(suite, task, admitted: dict) -> dict:
             "left_receipts_sha256": digest(left._receipts), "right_receipts_sha256": digest(right._receipts)}
 
 
-def qualify(wheel: Path, admission: Path, output: Path) -> dict:
+def qualify(wheel: Path, admission: Path, output: Path, seeded_reference: Path) -> dict:
+    require(sys.flags.safe_path and sys.flags.no_user_site and not sys.flags.hash_randomization
+            and os.environ.get("PYTHONHASHSEED") == HASH_SEED, "HASH_SEED_NOT_CONTROLLED")
     output.mkdir(parents=True, exist_ok=False)
-    plan, old = read_admission(admission)
+    historical_plan, historical_report = read_admission(admission)
+    plan, old = read_seeded_reference(seeded_reference, historical_plan, historical_report)
     package = _admission["package_identity"](wheel)
     require(package == plan["package"], "PACKAGE_IDENTITY_CHANGED")
     dependencies = sorted([{"name": d.metadata["Name"], "version": d.version}
@@ -298,6 +333,8 @@ def qualify(wheel: Path, admission: Path, output: Path) -> dict:
     rows = []
     write(output / "plan.json", {"version": VERSION, "admission_archive_sha256": ARCHIVE_SHA,
           "admission_report_sha256": REPORT_SHA, "cohort_sha256": plan["cohort_sha256"],
+          "hash_seed": HASH_SEED, "seeded_reference_report_sha256":
+          sha256((seeded_reference / "report.json").read_bytes()).hexdigest(),
           "package": package, "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
           "action_limit": ACTION_LIMIT, "assigned": plan["assigned"], "live_model_calls": 0})
     for admitted in old["rows"]:
@@ -316,9 +353,52 @@ def qualify(wheel: Path, admission: Path, output: Path) -> dict:
               "valid": len(rows) == 12 and all(row["valid"] for row in rows),
               "plan_sha256": sha256((output / "plan.json").read_bytes()).hexdigest(),
               "rows": rows, "live_model_calls": 0,
+              "hash_seed": HASH_SEED,
               "claim": "Adapter qualification only; no live model or transfer result."}
     write(output / "report.json", report)
     return report
+
+
+def run_cross_process(wheel: Path, admission: Path, output: Path) -> int:
+    # -I implies -E, which ignores PYTHONHASHSEED. Start fresh children with
+    # safe path and disabled user site, stripping inherited PYTHON* variables.
+    # Seed zero is for this local synthetic benchmark only, not production.
+    read_admission(admission)
+    output.mkdir(parents=True, exist_ok=False)
+    env = {key: value for key, value in os.environ.items()
+           if not key.upper().startswith("PYTHON")}
+    env["PYTHONHASHSEED"] = HASH_SEED
+    bootstrap = (
+        "import os,sys,runpy; "
+        "assert sys.flags.safe_path and sys.flags.no_user_site "
+        "and not sys.flags.hash_randomization and os.environ.get('PYTHONHASHSEED')=='0'; "
+        "script=sys.argv[1]; sys.argv=sys.argv[1:]; "
+        "runpy.run_path(script,run_name='__main__')"
+    )
+    def child(script: Path, arguments: list[str]) -> int:
+        return subprocess.run([sys.executable, "-P", "-s", "-c", bootstrap,
+                               str(script.resolve()), *arguments],
+                              env=env, cwd=output, check=False).returncode
+
+    reference = output / "seeded_reference"
+    adapter = output / "adapter"
+    first = child(ADMISSION_PATH, ["--wheel", str(wheel), "--output", str(reference)])
+    second = None
+    if first == 0:
+        second = child(Path(__file__), ["--wheel", str(wheel), "--admission", str(admission),
+                                        "--output", str(adapter), "--seeded-reference", str(reference)])
+    result = {"version": VERSION, "hash_seed": HASH_SEED, "reference_exit": first,
+              "adapter_exit": second, "valid": first == second == 0, "live_model_calls": 0,
+              "historical_admission_sha256": ARCHIVE_SHA}
+    for name, directory in (("reference", reference), ("adapter", adapter)):
+        report_path = directory / "report.json"
+        if report_path.is_file():
+            result[name + "_report_sha256"] = sha256(report_path.read_bytes()).hexdigest()
+            report = json.loads(report_path.read_bytes())
+            result[name + "_count"] = report.get("admitted", report.get("qualified"))
+    write(output / "cross_process_report.json", result)
+    print(canonical(result))
+    return 0 if result["valid"] else 2
 
 
 def main() -> int:
@@ -326,8 +406,11 @@ def main() -> int:
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument("--admission", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--seeded-reference", type=Path, default=None)
     args = parser.parse_args()
-    report = qualify(args.wheel, args.admission, args.output)
+    if args.seeded_reference is None:
+        return run_cross_process(args.wheel.resolve(), args.admission.resolve(), args.output.resolve())
+    report = qualify(args.wheel, args.admission, args.output, args.seeded_reference)
     print(canonical({key: value for key, value in report.items() if key != "rows"}))
     return 0 if report["valid"] else 2
 
