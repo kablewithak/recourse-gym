@@ -149,3 +149,45 @@ fallback. Run at the qualified code commit with the reviewed archive
 hash. Actual provider native schema and final text compatibility remain
 untested until live acquisition. Preserve any incomplete campaign,
 including stop reason and receipts; no automatic rerun or replacement.
+
+
+## First external live campaign — stopped, preserve (2026-12-08)
+
+Archive RECOURSE_External_Prospective_Live_20261208_180219_853.zip
+SHA-256 3ba3841a958e786d20222d190621dd194c4c4b5d4e60fd3d7bb0fc8b5bc71e3d.
+Plan SHA-256 4ce68dc447aa3d2c493a5bc46851a6774f7b9a21e3ee7c295df354e76aa6a6de
+matches reviewed offline plan. Summary SHA-256
+144cf923af456288b4005c2ccdb02f71237d3d8781a57649902d489b8e7a3217.
+CRC passed; 17 archive members. Five comparison/acquisition pairs, receipt
+hashes, assigned slot identities, reservation ordinals and usage totals
+independently reconciled. No branches. Four evaluable model-boundary
+failures (EXTERNAL_SINGLE_DECISION_REQUIRED), one infrastructure-invalid
+(TRANSPORT_UNCERTAIN in slot 5, third call), seven unattempted slots.
+Five successful tool executions, no final answers or natural triggers.
+No external recovery effect estimate; all-arm zero counts share the same
+four failed acquisitions, not independent observations. Zero verified
+successes under this boundary, not evidence of absent task capability.
+
+Ten reserved calls, nine unique settled response IDs, estimated new
+USD 0.00266388, one unresolved USD 0.4276224. Aggregate known settled
+USD 0.69432104, unresolved USD 3.8486016, exposure USD 4.54292264,
+headroom USD 5.45707736 under USD 10 cap. Historical prior totals were
+validated by the runner; the nine new receipts were independently
+reconciled, not cross-compared against all historical raw response IDs.
+Do not retry the uncertain call, restart this campaign, reset marker or
+replace the five assigned slots. Preserve original code and evidence.
+
+The single-decision error conflates unexpected finish_reason and
+non-single tool-call count; exact returned shapes not recorded. SubQ's
+documented native auto tool choice permits multiple calls in one turn;
+required/forced single tool choice is not supported
+(https://docs.subq.ai/using-the-api/function-calling/). Multiple calls
+are a plausible cause, not proven for these four receipts. A strict
+single-decision research boundary should not silently choose the first
+tool call or execute a batch before reconsideration. Prefer a documented
+structured-output decision envelope with deterministic typed gateway
+validation; qualify separately, preserve the old native protocol. Any
+remaining-slot continuation under a changed wire must be labeled an
+amendment/second protocol stratum, not pooled as a single frozen model
+experiment. No live calls until new boundary qualification and budget
+admission including this partial run. Do not expand benchmark infrastructure.
