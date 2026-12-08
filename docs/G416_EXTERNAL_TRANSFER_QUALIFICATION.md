@@ -291,3 +291,28 @@ exercises the narrow skip, no retry, valid subsequent task and transport
 stop. Source committed; actual Windows qualification pending. No further
 protocol redesign or repeated benchmark admission. Close this exploratory
 pilot after the tail and reassess scientific value.
+
+
+## G4.17 final four-slot continuation qualification — passed (2026-12-08)
+
+Archive RECOURSE_Structured_Tail_Qualification_20261208_221215_934.zip
+SHA-256 0238aaba167d77b9bacb3f2a90a102d70845a08313bc846a6924408217bc452f.
+Plan SHA-256 2296a8ed835f555a0df29e5a1f03523cc988b3a5cf328e0184496e02414cb914.
+Report SHA-256 247587809d0c3618fc8e43373e138fa52e3a8d0c062a8f8ee4c088d5ae83bbb9.
+Qualified checkout 2d1f23a5bb0942d73e10ca26b25eb76b95e072a8.
+Plan records tail source SHA-256 2ddf026aa90e6df9f892b43fa0da4b2fa866ecb605b9e2c6cf00c8a2d7af02cd.
+CRC passed; 13 files, 9/9 checks, valid=true, live_model_calls=0.
+Independently compared all three acquisition records, receipt hashes,
+public observations, reservation sequence, three distinct settled fixture
+IDs and usage-derived costs. Shape fixture: first slot settled invalid
+after one request and no actions, second slot verified success after two
+requests and one action, no retries, incomplete despite schedule exhausted.
+Transport fixture: first slot stopped with one simulated unresolved
+reservation, no second slot. Simulated USD 0.00006000 settled and
+USD 0.4276224 unresolved are fixture values, not actual exposure.
+No scientific effect measured. Prior exposure in the plan USD 4.54908204;
+historical raw evidence not reread independently in this review.
+Original ordinals 9–12 and their branch orders preserved. Admit the
+reviewed qualification archive at the qualified executable checkout,
+credit-only, original $10 aggregate cap. Close pilot after this tail
+even if no natural triggers occur. No further automatic continuations.
