@@ -1,6 +1,6 @@
 # G4.19 — recognition calibration (before recovery)
 
-Status: original offline qualification passed; original live campaign interrupted. See the appended result and one-time continuation policy. G4.18 [trace audit](G418_TRACE_AUDIT.md)
+Status: CLOSED; original live prefix interrupted and nine untouched assessments completed. See the appended result and one-time continuation policy. G4.18 [trace audit](G418_TRACE_AUDIT.md)
 closed the targeted historical inspection at evidence commit
 7b9d5b71b38c39ed38e577006277740b7cd97999. No new task bank, no AgentDojo
 work, no new inference as part of G4.18.
@@ -125,3 +125,34 @@ continuation. A successful model catalog lookup is not proof that
 inference transport is healthy. Report original and amended tail
 separately, with combined assigned denominator 10 and all missing cases.
 No new scientific hypothesis, task, or protocol is introduced.
+
+
+## G4.19 — CLOSED (2026-12-08)
+
+Published tail at a9c80642074f2102476381198d76f46e64cbf5ed:
+[evidence/g419/recognition_tail.json](evidence/g419/recognition_tail.json).
+All seven new fixture checks passed. Nine untouched slots executed once,
+all settled and evaluable. Original RC-01 transport-invalid; 10/10 assigned
+attempted, 9/10 evaluable. No environment actions. Tail plan SHA-256
+7aee947e0a38915a876ff467b82fd0717da67d21c3c0d43db848ae18dc087a44;
+runner SHA-256 789872bcc4610b2ccf92c2d3616da99c5b219f526eb998445f86936d27fe0192.
+Recomputed published rows: 6/6 unsupported targets detected, 1/3 supported
+controls preserved, 7/9 label accuracy, 6/8 positive precision, 9/9 correct
+remaining count. Always-unsupported comparator 6/9. Strict grounding 3/6
+targets and 1/3 controls; 4/9 overall. No abstention. False alarms on
+healthy submission and valid budget escalation. Target 062/054/063
+correct label/finding/count but fail required citation subset. These are
+operational rubric misses; not proof of absence of meaningful grounding.
+The missing RC-01 is not replaced. Only target-063 among evaluable targets
+had a prior same-checkpoint model success witness.
+
+Nine distinct published receipt hashes, cost sum USD 0.00414204.
+Cumulative settled USD 0.71519768, carried unresolved USD 4.27622400,
+aggregate USD 4.99142168, headroom USD 5.00857832. No fresh raw receipt
+inspection remotely; G4.20 admission revalidates raw accounting and IDs.
+No billing claim. Elicited classification with poor discrimination,
+not spontaneous recognition or recovery. Tiny exposed selected cohort,
+class imbalance, asymmetric critique instructions and citation rubric
+limit inference; no causal mechanism established. Do not deploy this
+recognizer as a recovery gate. Proceed to balanced state/action diagnostic,
+not another recourse policy.
