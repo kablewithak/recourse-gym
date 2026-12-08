@@ -191,3 +191,38 @@ remaining-slot continuation under a changed wire must be labeled an
 amendment/second protocol stratum, not pooled as a single frozen model
 experiment. No live calls until new boundary qualification and budget
 admission including this partial run. Do not expand benchmark infrastructure.
+
+
+## G4.17 structured boundary and live compatibility — passed (2026-12-08)
+
+Offline boundary at f6dd8dd2152026e8f00c6dd92dedcb0ee62d362b: 15/15
+operator-reported checks, no inference. Initial probe at 2f4e31f failed
+before dispatch due to missing fixture request argument; corrected at
+4d3737d6e8ad6d09f65bbf6a39c052dbfecfddc9.
+
+Archive RECOURSE_Structured_Probe_20261208_212834_417.zip SHA-256
+13ab5629fa57e12e089ac71f73afc90568e90cc3d8c050c89bdc16b9bff69597.
+Tree SHA-256 aef1e8fff82a8f46b81aeedb5b808bf77f15ca83f43afc10c6a1e5950dbed054.
+Report SHA-256 96f765936fd00ada27e79b5e6cf14bf292d200b5d2a721889ea3f7a6a59c3ae7.
+CRC passed; two reserved/settled unique receipts, successful exact
+get_channels read and exact terminal acknowledgement, zero unresolved.
+New estimated spend USD 0.00016280. Aggregate known settled USD
+0.69448384, carried unresolved USD 3.8486016, exposure USD 4.54308544.
+Headroom USD 5.45691456; no provider billing assertion.
+Probe is basic compatibility only, not a scientific recovery trial.
+
+Amended continuation at 935b5d9e9c3969c0e158bb0503f081d1306ed938:
+only original ordinals 6–12, original branch orders, original selector,
+action/call budgets, utility, metering, five arms and stop semantics.
+The structured response envelope and associated system instructions change
+the wire; report separately from native stratum (5 recorded, 4 evaluable).
+No restart or replacement, no forced trigger, no claim of comparability
+across different task/protocol strata. Prior archive trees pinned and
+historical receipts reconciled including original and probe IDs. New
+controller adapts public messages before metering and reuses original
+component and campaign loop. Newly encountered unclassified protocol
+errors still stop conservatively. The 12-check integrated fixture gate
+must pass before admission; it is offline and uses known reference
+decisions, never live tasks. The implementation is committed and
+source-reviewed, not yet execution-qualified. No new inference authorized
+by this document alone.
