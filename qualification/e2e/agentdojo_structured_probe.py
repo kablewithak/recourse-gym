@@ -102,7 +102,7 @@ def main():
                 "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120}}
 
     with TemporaryDirectory() as tmp:
-        fixture = probe(Path(tmp) / "meter", set())
+        fixture = probe(Path(tmp) / "meter", request=fake, seen=set())
         require(fixture["valid"], "PROBE_FIXTURE_FAILED")
 
     provider = rt["SubQ"](os.environ.get("SUBQ_API_KEY", ""))
