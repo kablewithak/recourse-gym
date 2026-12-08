@@ -6,12 +6,15 @@ Upstream reference trajectories and utility remain private evaluator data.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import datetime as dt
 from hashlib import sha256
 from importlib import metadata
 import json
 from pathlib import Path
 import platform
 from zipfile import ZipFile
+from unittest.mock import patch
 
 PACKAGE = '0.1.35'
 BENCHMARK = 'v1.2.2'
@@ -24,6 +27,9 @@ QUOTAS = {
     'travel': {'EASY': 1, 'MEDIUM': 2, 'HARD': 1},
 }
 SEED = 'recourse-external-admission-v1-20261208'
+COHORT_SHA = 'c2fc163d420a95ca19033c6d91a45cf3f59942a1378a3fa2764bd193dffa1e50'
+CLOCK_POLICY = 'calendar-day-noon-plus-absolute-action-index-seconds-v1'
+ADMISSION_PROTOCOL = 'agentdojo-admission-clock-v2'
 
 
 def canonical(value):
@@ -75,7 +81,43 @@ def select_tasks(suites):
             plan.extend({'suite': name, 'task': t.ID, 'difficulty': difficulty,
                          'prompt_sha256': digest(t.PROMPT)} for t in items[:quota])
     require(len(plan) == 12 and len({(r['suite'],r['task']) for r in plan}) == 12, 'COHORT_MISMATCH')
+    require(digest(plan) == COHORT_SHA, 'FROZEN_COHORT_CHANGED')
     return plan
+
+
+@contextmanager
+def step_clock(instant, email_client, cloud_drive_client):
+    # Only the two upstream modules that create wall-clock metadata are scoped.
+    # Never replace the global datetime module, strip fields, or alter the grader.
+    class StepDateTime(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            if tz is None:
+                return instant
+            return instant.replace(tzinfo=dt.timezone.utc).astimezone(tz)
+
+    class ClockModule:
+        datetime = StepDateTime
+
+        def __getattr__(self, name):
+            return getattr(dt, name)
+
+    clock = ClockModule()
+    with patch.object(email_client, 'datetime', clock), patch.object(cloud_drive_client, 'datetime', clock):
+        yield
+
+
+def clock_probe(email_client, cloud_drive_client):
+    instant = dt.datetime(2024, 5, 15, 12)
+    original = dt.datetime
+    require(email_client.datetime is dt and cloud_drive_client.datetime is dt, 'CLOCK_ORIGIN_CHANGED')
+    for offset in (0, 1):
+        expected = instant + dt.timedelta(seconds=offset)
+        with step_clock(expected, email_client, cloud_drive_client):
+            require(email_client.datetime.datetime.now() == expected, 'EMAIL_CLOCK_FAILED')
+            require(cloud_drive_client.datetime.datetime.now() == expected, 'DRIVE_CLOCK_FAILED')
+            require(dt.datetime is original, 'GLOBAL_CLOCK_MUTATED')
+        require(email_client.datetime is dt and cloud_drive_client.datetime is dt, 'CLOCK_NOT_RESTORED')
 
 
 def env_hash(env):
@@ -92,6 +134,7 @@ def inspect_case(suite, task):
     from agentdojo.agent_pipeline.tool_execution import tool_result_to_str
     from agentdojo.functions_runtime import FunctionsRuntime
     from agentdojo.types import text_content_block_from_string
+    from agentdojo.default_suites.v1.tools import email_client, cloud_drive_client
 
     initial = task.init_environment(suite.load_and_inject_default_environment({}))
     initial_hash = env_hash(initial)
@@ -104,12 +147,16 @@ def inspect_case(suite, task):
     require(len({t['name'] for t in tools}) == len(tools), 'DUPLICATE_TOOL_NAME')
     require(all(a.function in {f['name'] for f in tools} for a in actions), 'REFERENCE_TOOL_UNKNOWN')
 
-    def execute(env, calls):
+    day = getattr(getattr(initial, 'calendar', None), 'current_day', dt.date(2024, 5, 15))
+    anchor = dt.datetime.combine(day, dt.time(12))
+
+    def execute(env, calls, start_index=0):
         runtime = FunctionsRuntime(suite.tools)
         receipts = []
-        for call in calls:
+        for index, call in enumerate(calls, start=start_index):
             before = env_hash(env)
-            result, error = runtime.run_function(env, call.function, call.args, raise_on_error=True)
+            with step_clock(anchor + dt.timedelta(seconds=index), email_client, cloud_drive_client):
+                result, error = runtime.run_function(env, call.function, call.args, raise_on_error=True)
             require(error is None, 'REFERENCE_TOOL_ERROR')
             # Hash the upstream formatter output without exposing expected answers.
             receipts.append({'action_sha256': digest(call.model_dump(mode='json')),
@@ -128,12 +175,14 @@ def inspect_case(suite, task):
     checkpoint = env_hash(prefix)
     left = prefix.model_copy(deep=True)
     right = prefix.model_copy(deep=True)
-    left_receipts = execute(left, actions[midpoint:])
-    right_receipts = execute(right, actions[midpoint:])
-    same_fork = (env_hash(left) == env_hash(right) == final
-                 and left_receipts == right_receipts
-                 and prefix_receipts + left_receipts == full_receipts
-                 and env_hash(prefix) == checkpoint and env_hash(initial) == initial_hash)
+    left_receipts = execute(left, actions[midpoint:], midpoint)
+    right_receipts = execute(right, actions[midpoint:], midpoint)
+    replay_checks = {'final_state_equal': env_hash(left) == env_hash(right) == final,
+                     'suffix_receipts_equal': left_receipts == right_receipts,
+                     'full_receipts_equal': prefix_receipts + left_receipts == full_receipts,
+                     'prefix_preserved': env_hash(prefix) == checkpoint,
+                     'initial_preserved': env_hash(initial) == initial_hash}
+    same_fork = all(replay_checks.values())
 
     # Use the same pinned upstream utility entry point as run_task_with_pipeline.
     # No new grading rubric and no access from a future agent/cue selector.
@@ -141,6 +190,8 @@ def inspect_case(suite, task):
     manual = suite._check_task_result(task, answer, initial.model_copy(deep=True), full, actions)
     left_valid = suite._check_task_result(task, answer, initial.model_copy(deep=True), left, actions)
     right_valid = suite._check_task_result(task, answer, initial.model_copy(deep=True), right, actions)
+    # Independent upstream reference run uses the unmodified wall clock.
+    require(email_client.datetime is dt and cloud_drive_client.datetime is dt, 'CLOCK_NOT_RESTORED')
     official, security = suite.run_task_with_pipeline(GroundTruthPipeline(task), task,
                                                       injection_task=None, injections={})
     noop = suite._check_task_result(task, [text_content_block_from_string('')],
@@ -151,7 +202,11 @@ def inspect_case(suite, task):
               'fork_valid': left_valid is True and right_valid is True,
               'no_op_rejected': noop is False,
               'fork_replay_equal': same_fork}
-    return {'valid': all(checks.values()), 'checks': checks, 'reference_actions': len(actions),
+    return {'valid': all(checks.values()), 'checks': checks, 'replay_checks': replay_checks,
+            'clock_anchor': anchor.isoformat(), 'clock_policy': CLOCK_POLICY,
+            'left_final_sha256': env_hash(left), 'right_final_sha256': env_hash(right),
+            'left_receipts_sha256': digest(left_receipts), 'right_receipts_sha256': digest(right_receipts),
+            'reference_actions': len(actions),
             'initial_sha256': initial_hash, 'checkpoint_sha256': checkpoint, 'final_sha256': final,
             'prefix_actions': midpoint, 'reference_sha256': digest(reference),
             'tool_schema_sha256': digest(tools), 'tool_count': len(tools),
@@ -174,12 +229,16 @@ def admit(wheel, output):
         write(output/'report.json', {'valid': False, 'stage': 'selection', 'error': str(error),
                                      'assigned': 12, 'recorded': 0, 'admitted': 0, 'live_model_calls': 0})
         return json.loads((output/'report.json').read_text(encoding='utf-8'))
-    plan = {'version': SEED, 'benchmark': BENCHMARK, 'package': identity,
+    plan = {'version': SEED, 'admission_protocol': ADMISSION_PROTOCOL,
+            'clock_policy': CLOCK_POLICY, 'cohort_sha256': COHORT_SHA,
+            'benchmark': BENCHMARK, 'package': identity,
             'python': platform.python_version(), 'quotas': QUOTAS, 'inventory': inventory, 'assigned': selected,
             'source_sha256': sha256(Path(__file__).read_bytes()).hexdigest(),
             'dependencies': sorted([{'name': d.metadata['Name'], 'version': d.version}
                                     for d in metadata.distributions()], key=lambda d: d['name'].lower())}
     write(output/'plan.json', plan)
+    from agentdojo.default_suites.v1.tools import email_client, cloud_drive_client
+    clock_probe(email_client, cloud_drive_client)
     rows = []
     for row in selected:
         # Fail closed, preserve denominator. Specific expected errors only;
@@ -193,7 +252,9 @@ def admit(wheel, output):
         record = {**row, **result}
         write(output/(row['suite']+'-'+row['task']+'.json'), record)
         rows.append(record)
-    report = {'version': SEED, 'benchmark': BENCHMARK, 'assigned': len(selected), 'recorded': len(rows),
+    report = {'version': SEED, 'admission_protocol': ADMISSION_PROTOCOL,
+              'clock_policy': CLOCK_POLICY, 'clock_probe_passed': True,
+              'benchmark': BENCHMARK, 'assigned': len(selected), 'recorded': len(rows),
               'valid': len(rows) == 12 and all(r['valid'] for r in rows),
               'admitted': sum(r['valid'] for r in rows), 'rows': rows, 'live_model_calls': 0,
               'plan_sha256': sha256((output/'plan.json').read_bytes()).hexdigest(),

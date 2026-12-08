@@ -99,3 +99,37 @@ port task-specific answer logic. Another model family is a separate
 admission: confirm actual credit-funded credentials/model and tool
 protocol before dispatch, no assumed availability or paid fallback.
 No new model inference in G4.15 admission.
+
+## First external admission and clock-control amendment
+
+Archive RECOURSE_External_Admission_20261208_142556_012.zip SHA-256
+5cae12f6121e7f5206b9a3cf9c267c16d203ce800ac8b1052712c37965597bfd.
+CRC, plan hash and all twelve individual records vs report checked.
+Plan SHA-256 0fb1887fd2e4c2666e4e71723c189e421051873ca83f7b9769702c4c9a0464b2.
+Report SHA-256 e312536a8bbba09d2ba87ed5be832083e1ac34eade0efdcf288229e9884397ba.
+112 upstream files verified; Python 3.12.10, 74 installed distributions.
+All 12 upstream references and both fork utility checks passed; 12 no-ops
+rejected; exact replay 8/12. Failures: workspace user_task_4, user_task_20,
+user_task_13 and travel user_task_4. No live calls. Keep original report
+invalid and immutable; no substitution or cohort reselection.
+
+Pinned upstream cloud_drive_client.create_file/append_to_file and
+email_client.Inbox.send_email use datetime.datetime.now(); calendar
+creation sends an invitation via that inbox. This is a source-supported
+explanation for the failed replay, not yet an experimentally isolated cause.
+The admission controller now scopes a deterministic clock to those two
+modules during actual controlled tool execution. Anchor to simulated
+calendar current day at noon, or 2024-05-15 noon if absent; use absolute
+action index in seconds, carrying midpoint offset into both forks.
+No global clock replacement, removed fields, rewritten tool behavior or
+modified package files; original independent GroundTruthPipeline run uses
+its normal clock and utility remains unchanged. Report precise replay
+subchecks and fork/receipt digests. Clock-control semantics must carry into
+any future live adapter; exact cross-process ordering is not claimed.
+The original selected list digest is pinned to
+c2fc163d420a95ca19033c6d91a45cf3f59942a1378a3fa2764bd193dffa1e50.
+Re-run deterministic admission on the same 12 tasks, not live campaigns.
+Local clock helper checked with mock modules for scope, distinct steps,
+timezone behavior and restoration even on exception; actual pinned package
+integration remains pending. No inference, paid fallback, dependency
+reinstall, grading changes or new synthetic bank.
