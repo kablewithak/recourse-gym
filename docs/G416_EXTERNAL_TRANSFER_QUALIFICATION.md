@@ -43,3 +43,27 @@ Fixed hash seed is for a sequential local synthetic benchmark only.
 Future live execution must inherit the same controlled process policy.
 No live evaluation before all twelve qualify and the provider boundary
 and reservation guard are separately qualified.
+
+
+## Corrected cross-process qualification — passed (2026-12-08)
+
+Archive RECOURSE_External_Transfer_Seeded_20261208_153718_046.zip
+SHA-256 1866817f5b5ffba69fbca362f2a75ce9e3239704b5ec3b6ceca0d1743f7d2693.
+Cross-process report SHA-256 932fa04ed7a42df7eac2f2497106a8d6c7411e1ba248dade26ea164def20ef29.
+Seeded reference report SHA-256 668adafa8a9f91c6c27d26c1dd1eda406c74a185590fcb6785c8a172d5e3ec8c.
+Adapter report SHA-256 ae39eabd133d4bad43c4ad3aa234c83cb0c74f4b093c9f461abb0f8a1e738418.
+Adapter plan SHA-256 d5273e09f0d463f9ed4ba4fc35f466e9d95cc9a22608f32d404a0fcd84c548d5.
+Reported adapter source SHA-256 4ed87191be4b4118d19a522ff285a2336a171e5bf5b764e9c7643a5e497a3f21.
+CRC passed; 30 members. Both report and plan hashes, canonical cohort
+digest, all 24 individual task records, receipt equality and cross-process
+checkpoint/final digests checked independently. Seeded reference plan
+byte hash matches the original admission plan. Reference exit 0, adapter
+exit 0, hash seed 0; all 12 references and 12 adapter rows valid, 132/132
+adapter checks passed. No model calls. Package identity unchanged.
+The previously unsuccessful workspace task now matches the seeded
+reference exactly. This qualifies the frozen external adapter under
+the recorded clock and interpreter policy, not arbitrary runtimes.
+Historical invalid runs remain intact. No external model performance
+or recovery effect measured. G4.16 adapter qualification closed;
+next qualify external model decision and financial boundary, then
+prospective evaluation on the same cohort.
