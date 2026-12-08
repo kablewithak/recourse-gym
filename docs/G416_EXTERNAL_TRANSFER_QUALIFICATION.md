@@ -226,3 +226,25 @@ must pass before admission; it is offline and uses known reference
 decisions, never live tasks. The implementation is committed and
 source-reviewed, not yet execution-qualified. No new inference authorized
 by this document alone.
+
+
+## G4.17 integrated structured continuation qualification — passed (2026-12-08)
+
+Archive RECOURSE_Structured_Qualification_20261208_214433_764.zip
+SHA-256 de9ed4d574a2ad2f080303d5a18b929f3229e604429b14336e829ff49d5ac36e.
+Plan SHA-256 f2d2c7c0ce0fc8c2a6fc6ccb8b114a707f2ec5be3c2069f6f669fe76f2079426.
+Report SHA-256 9a424e865060bcb0e498f7f7fe629de9c47a406bf5f8109da3e4a2a04f6edea3.
+Operator checkout ce9f2f3227222b345330fdccd0690e8f3f886be1.
+Plan records continuation SHA-256
+05408200df3aeb084755fdeeeaaf8dabe0bed28b57c2a7a81334b30c778a8ada.
+CRC passed; 32 files, 12/12 checks, valid=true, zero live model calls.
+Independently compared 13 component records with comparison rows and receipt
+hashes; all ten fork starts equal their acquisition endpoints. 37 distinct
+settled fixture IDs with reconciled reservation sequence and estimated
+fixture cost USD 0.00074000, not actual expenditure. Two scripted conflicts
+and one control; generic, grounded and adaptive each 3/3, baseline and
+deterministic each 1/3. No scientific recovery effect inferred.
+Remaining ordinals 6–12 and carried exposure USD 4.54308544 preserved.
+Proceed directly with reviewed archive SHA and qualified checkout, credit-only,
+original stop policy, no retries/replacements. This is a separate protocol
+stratum; do not pool with the five original native acquisitions.
