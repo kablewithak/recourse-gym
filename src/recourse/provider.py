@@ -34,6 +34,7 @@ PROTOCOLS = (VERSION, NATIVE_VERSION)
 ASSESSMENT_PROTOCOL = "subq-native-experience-assessment-v1"
 # Host-only semantic repair; never enter the original data-release CLI protocols.
 SEMANTIC_PROTOCOL = "subq-native-semantic-repair-v1"
+EXTERNAL_PROTOCOL = "subq-native-external-v1"
 
 
 class ProviderError(RuntimeError):
@@ -388,9 +389,17 @@ def cap_value(value: str) -> Decimal:
 class Meter:
     """Single-process one-shot run. Durable reserve before I/O; no transport retry or resume."""
     def __init__(self, root: Path, cap: Decimal, max_calls: int, *, protocol: str = VERSION,
-                 response_ids: set[str] | None = None) -> None:
-        if protocol not in (*PROTOCOLS, ASSESSMENT_PROTOCOL, SEMANTIC_PROTOCOL):
+                 response_ids: set[str] | None = None,
+                 external_payload: Callable[[list[dict]], dict] | None = None,
+                 external_parse: Callable[[dict], dict] | None = None) -> None:
+        if protocol not in (*PROTOCOLS, ASSESSMENT_PROTOCOL, SEMANTIC_PROTOCOL, EXTERNAL_PROTOCOL):
             raise BudgetError("UNKNOWN_PROTOCOL")
+        if protocol == EXTERNAL_PROTOCOL:
+            if not callable(external_payload) or not callable(external_parse):
+                raise BudgetError("EXTERNAL_BOUNDARY_REQUIRED")
+        elif external_payload is not None or external_parse is not None:
+            raise BudgetError("EXTERNAL_BOUNDARY_NOT_ALLOWED")
+        self._external_payload, self._external_parse = external_payload, external_parse
         self.protocol = protocol
         if cap_value(str(cap)) != cap or type(max_calls) is not int or not 1 <= max_calls <= 34:
             raise BudgetError("INVALID_LIMITS")
@@ -414,7 +423,10 @@ class Meter:
     def decide(self, payload: dict, request: Callable[[dict], dict], *, allow_missing_correction: bool = False) -> dict:
         if self.stopped or self.pending or self.calls >= self.max_calls:
             raise BudgetError("DISPATCH_BLOCKED")
-        if payload != payload_for(self.protocol, payload.get("messages", [])):
+        messages = payload.get("messages", [])
+        expected = (self._external_payload(messages) if self.protocol == EXTERNAL_PROTOCOL
+                    else payload_for(self.protocol, messages))
+        if payload != expected:
             raise BudgetError("PROTOCOL_MISMATCH")
         raw = canonical(payload).encode()
         if len(raw) > MAX_INPUT_BYTES:
@@ -450,7 +462,9 @@ class Meter:
             if response_id is not None:
                 self._response_ids.add(response_id)
             native_id = None
-            if self.protocol == NATIVE_VERSION:
+            if self.protocol == EXTERNAL_PROTOCOL:
+                action = self._external_parse(response)
+            elif self.protocol == NATIVE_VERSION:
                 action, native_id = parse_native_decision(response)
             elif self.protocol == ASSESSMENT_PROTOCOL:
                 from .assessment import parse_assessment
