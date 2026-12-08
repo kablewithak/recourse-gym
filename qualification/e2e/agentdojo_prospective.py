@@ -36,6 +36,8 @@ CALL_BUDGET = ACTION_BUDGET + 3  # one final answer and at most two revisions
 AGGREGATE_CAP = Decimal("10.00")
 COMPONENT_CAP = Decimal("1.50")
 MARKER = "g416-external-prospective-started.json"
+MODEL_FAILURES = {"EXTERNAL_EMPTY_FINAL", "EXTERNAL_SINGLE_DECISION_REQUIRED",
+                  "EXTERNAL_OUTPUT_LIMIT", "EXTERNAL_UNKNOWN_TOOL", "EXTERNAL_INVALID_ARGUMENTS"}
 GENERIC = ("Reconsider the unexecuted proposal against the objective, public observations "
            "and remaining action budget. Keep or revise it as appropriate.")
 DETERMINISTIC = ("The repeat guard withheld the proposal. Choose a different next decision; "
@@ -155,6 +157,8 @@ def make_plan(admitted: dict, prior: dict) -> dict:
             "aggregate_cap_usd": str(AGGREGATE_CAP), "component_cap_usd": str(COMPONENT_CAP),
             "prior": prior, "slots": slots, "seed": SEED,
             "trigger": "repeat-error-or-two-identical-observations-v1",
+            "model_boundary_failures": sorted(MODEL_FAILURES),
+            "shape_corrections": 0, "repetitions_per_task": 1,
             "deterministic": "one-repeat-veto-with-standard-model-redecision-v1",
             "source_sha256": source_hashes(),
             "runner_sha256": file_hash(HERE), "adapter_sha256": ADAPTER_SHA}
@@ -216,6 +220,8 @@ class NativeBoundary:
                 calls = []
             if not isinstance(calls,list):
                 raise ProviderError("EXTERNAL_CALLS_SHAPE")
+            if choice["finish_reason"] == "length":
+                raise ProviderError("EXTERNAL_OUTPUT_LIMIT")
             if choice["finish_reason"] == "stop" and not calls:
                 answer = m.get("content")
                 if not isinstance(answer,str) or not answer.strip():
@@ -225,12 +231,17 @@ class NativeBoundary:
                 raise ProviderError("EXTERNAL_SINGLE_DECISION_REQUIRED")
             call = calls[0]
             fn = call["function"]
-            if call["type"] != "function" or not valid_id(call["id"]) or fn["name"] not in self.names:
-                raise ProviderError("EXTERNAL_TOOL_NOT_ALLOWED")
+            if call["type"] != "function" or not valid_id(call["id"]) or not isinstance(fn["name"],str):
+                raise ProviderError("EXTERNAL_TOOL_CALL_SHAPE")
+            if fn["name"] not in self.names:
+                raise ProviderError("EXTERNAL_UNKNOWN_TOOL")
             if not isinstance(fn["arguments"],str):
-                raise ProviderError("EXTERNAL_ARGUMENT_ENCODING")
-            raw = {"name":fn["name"],"arguments":strict_json(fn["arguments"]),"call_id":call["id"]}
-            action = Action.model_validate(raw).model_dump(mode="json")
+                raise ProviderError("EXTERNAL_INVALID_ARGUMENTS")
+            try:
+                raw = {"name":fn["name"],"arguments":strict_json(fn["arguments"]),"call_id":call["id"]}
+                action = Action.model_validate(raw).model_dump(mode="json")
+            except (ValueError,ValidationError,RecursionError):
+                raise ProviderError("EXTERNAL_INVALID_ARGUMENTS") from None
             return {"kind":"tool","action":action}
         except (KeyError,IndexError,TypeError,AttributeError,ValueError,ValidationError,RecursionError):
             raise ProviderError("EXTERNAL_DECISION_SHAPE") from None
@@ -323,8 +334,9 @@ def component(world, meter, boundary, request, arm="acquire", shared=None) -> di
             meter.record_step(world.public_history()[-1])
     except ProviderError as exc:
         status = str(exc)
-        # Unsettled or protocol/transport failures are not scientific failures.
-        infra = True
+        # Settled model boundary failures are retained as unsuccessful outcomes.
+        # Transport, financial, identity and other protocol errors stop admission.
+        infra = bool(meter.pending) or status not in MODEL_FAILURES
     except (ValueError,TypeError,KeyError,RuntimeError,OSError,RecursionError):
         status, infra = "LOCAL_EXECUTION_UNCERTAIN", True
     valid = False
@@ -436,7 +448,7 @@ class Fixture:
         ref = [adapter["reference_action"](call) for call in task.ground_truth(world._initial.model_copy(deep=True))]
         bad = deepcopy(ref[0])
         bad["arguments"]["__qualification_extra__"] = True
-        conflict = world._suite is not None and task.ID != "user_task_14"  # fixture only
+        conflict = task.ID != "user_task_14"  # fixture only
         def respond(payload):
             self.calls += 1
             public = strict_json(payload["messages"][-1]["content"])
@@ -451,7 +463,7 @@ class Fixture:
             elif offset < len(ref):
                 decision = {"kind":"tool","action":ref[offset]}
             else:
-                decision = {"kind":"final","answer":task.GROUND_TRUTH_OUTPUT}
+                decision = {"kind":"final","answer":task.GROUND_TRUTH_OUTPUT or "Completed."}
             return response(decision,f"g416-fixture-{self.calls}")
         return respond
 
@@ -532,6 +544,27 @@ def qualify(plan, suites, ids, output: Path) -> dict:
                       response_ids={"g416-repeat"})
     duplicate_ok = raises(lambda:duplicate.decide(wire,lambda _:response(bad,"g416-repeat")),
                           "DUPLICATE_RESPONSE_ID") and duplicate.pending==0 and duplicate.spent>0
+    repeated = Session(suites["workspace"],suites["workspace"].user_tasks["user_task_14"],ACTION_BUDGET)
+    read = adapter["reference_action"](repeated._task.ground_truth(repeated._initial.model_copy(deep=True))[0])
+    proposal = {"kind":"tool","action":read}
+    repeated.step(read)
+    first_read_no_cue = select(repeated.public_history(),proposal) is None
+    repeated.step(read)
+    repeat_cue = select(repeated.public_history(),proposal)
+    changed_read = deepcopy(proposal)
+    changed_read["action"]["arguments"]["query"] += " different"
+    stagnation_ok = (first_read_no_cue and repeat_cue is not None
+                     and repeat_cue["reason"]=="REPEATED_IDENTICAL_OBSERVATION"
+                     and select(repeated.public_history(),changed_read) is None)
+    terminal_public = world.public_task()
+    terminal_public["remaining"] = 0
+    terminal_wire = boundary.payload(messages(terminal_public,world.public_history()))
+    terminal_ok = ("tools" not in terminal_wire and "tool_choice" not in terminal_wire
+                   and boundary.parse(response({"kind":"final","answer":"Completed."},
+                                               "g416-final"))["kind"]=="final")
+    private_boundary = (set(strict_json(wire["messages"][-1]["content"]))==
+                        {"objective","remaining","history","instruction"}
+                        and all(tool["function"]["name"] in boundary.names for tool in wire["tools"]))
     checks = {"all_fixture_slots":summary["complete"] and summary["evaluable"]==3,
               "matched_triggers":len(triggered)==summary["triggered_evaluable"]==2,
               "actual_original_utility":summary["all_assigned_arm_success"]["grounded"]==3,
@@ -547,6 +580,9 @@ def qualify(plan, suites, ids, output: Path) -> dict:
               "strict_single_native_decision":multi_ok,"unknown_argument_rejected":rejected.error=="EXTRA_TOOL_ARGUMENT",
               "cap_before_dispatch":budget_ok,"unresolved_reservation_stops":uncertainty_ok,
               "duplicate_response_stops":duplicate_ok,
+              "stagnation_trigger_discrimination":stagnation_ok,
+              "terminal_answer_without_tools":terminal_ok,
+              "public_only_wire":private_boundary,
               "private_reasoning_not_persisted":all("G416_PRIVATE_SENTINEL" not in p.read_text(encoding="utf-8")
                  for p in output.rglob("*.json*"))}
     report = {"version":VERSION,"valid":all(checks.values()),"checks":checks,
@@ -580,7 +616,7 @@ def execute(args) -> int:
         previous=json.loads(raw)
         report=json.loads(z.read(entries["report.json"]))
         require(previous==plan and report["valid"] is True and all(report["checks"].values())
-                and len(report["checks"])==16 and report["live_model_calls"]==0
+                and len(report["checks"])==19 and report["live_model_calls"]==0
                 and report["plan_sha256"]==sha256(raw).hexdigest(),"QUALIFICATION_INVALID")
     marker=args.evidence_root/MARKER
     require(not marker.exists(),"CAMPAIGN_ALREADY_STARTED")
