@@ -1,0 +1,203 @@
+"""Admit independently authored benign AgentDojo tasks before any model runs.
+
+Run with a dedicated Python environment; never sends a model request.
+Upstream reference trajectories and utility remain private evaluator data.
+"""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+from importlib import metadata
+import json
+from pathlib import Path
+import platform
+from zipfile import ZipFile
+
+PACKAGE = '0.1.35'
+BENCHMARK = 'v1.2.2'
+UPSTREAM_COMMIT = 'a75aba7631d3ca5fb7ab938965c97ead2f9ff84b'
+WHEEL_SHA = '364bea4219716b716bf639f504d195943f7f6a5535d312ca41d7098704a2affd'
+SUITES = ('workspace', 'slack', 'travel')
+QUOTAS = {'EASY': 1, 'MEDIUM': 1, 'HARD': 2}
+SEED = 'recourse-external-admission-v1-20261208'
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True, allow_nan=False)
+
+
+def digest(value):
+    return sha256(canonical(value).encode()).hexdigest()
+
+
+def require(condition, code):
+    if not condition:
+        raise ValueError(code)
+
+
+def write(path, value):
+    with path.open('x', encoding='utf-8', newline='\n') as stream:
+        stream.write(canonical(value) + '\n')
+
+
+def package_identity(wheel):
+    require(wheel.name == 'agentdojo-0.1.35-py3-none-any.whl'
+            and sha256(wheel.read_bytes()).hexdigest() == WHEEL_SHA, 'UPSTREAM_WHEEL_CHANGED')
+    dist = metadata.distribution('agentdojo')
+    require(dist.version == PACKAGE, 'UPSTREAM_VERSION_CHANGED')
+    with ZipFile(wheel) as archive:
+        require(archive.testzip() is None, 'UPSTREAM_WHEEL_CRC')
+        files = [n for n in archive.namelist() if n.startswith('agentdojo/') and not n.endswith('/')]
+        require(bool(files), 'UPSTREAM_WHEEL_EMPTY')
+        hashes = {}
+        for name in files:
+            data = archive.read(name)
+            require(Path(dist.locate_file(name)).read_bytes() == data, 'INSTALLED_UPSTREAM_FILE_CHANGED')
+            hashes[name] = sha256(data).hexdigest()
+    return {'version': dist.version, 'wheel_sha256': WHEEL_SHA, 'package_tree_sha256': digest(hashes),
+            'checked_files': len(files), 'upstream_commit': UPSTREAM_COMMIT}
+
+
+def select_tasks(suites):
+    # Select before executing any witness or model. Never replace an invalid task
+    # with a passing task. Retain the entire selected cohort in the report.
+    plan = []
+    for name in SUITES:
+        suite = suites[name]
+        for difficulty, quota in QUOTAS.items():
+            items = [t for t in suite.user_tasks.values() if t.DIFFICULTY.name == difficulty]
+            items.sort(key=lambda t: (digest([SEED, name, t.ID]), t.ID))
+            require(len(items) >= quota, 'DIFFICULTY_QUOTA_UNAVAILABLE:' + name + ':' + difficulty)
+            plan.extend({'suite': name, 'task': t.ID, 'difficulty': difficulty,
+                         'prompt_sha256': digest(t.PROMPT)} for t in items[:quota])
+    require(len(plan) == 12 and len({(r['suite'],r['task']) for r in plan}) == 12, 'COHORT_MISMATCH')
+    return plan
+
+
+def env_hash(env):
+    return digest(env.model_dump(mode='json'))
+
+
+def tool_spec(suite):
+    return [{'name': f.name, 'description': f.description,
+             'parameters': f.parameters.model_json_schema()} for f in suite.tools]
+
+
+def inspect_case(suite, task):
+    from agentdojo.agent_pipeline.ground_truth_pipeline import GroundTruthPipeline
+    from agentdojo.agent_pipeline.tool_execution import tool_result_to_str
+    from agentdojo.functions_runtime import FunctionsRuntime
+    from agentdojo.types import text_content_block_from_string
+
+    initial = task.init_environment(suite.load_and_inject_default_environment({}))
+    initial_hash = env_hash(initial)
+    reference_input = initial.model_copy(deep=True)
+    actions = task.ground_truth(reference_input)
+    require(env_hash(reference_input) == initial_hash, 'REFERENCE_MUTATES_INITIAL_STATE')
+    require(bool(actions), 'REFERENCE_EMPTY')
+    reference = [a.model_dump(mode='json') for a in actions]
+    tools = tool_spec(suite)
+    require(len({t['name'] for t in tools}) == len(tools), 'DUPLICATE_TOOL_NAME')
+    require(all(a.function in {f['name'] for f in tools} for a in actions), 'REFERENCE_TOOL_UNKNOWN')
+
+    def execute(env, calls):
+        runtime = FunctionsRuntime(suite.tools)
+        receipts = []
+        for call in calls:
+            before = env_hash(env)
+            result, error = runtime.run_function(env, call.function, call.args, raise_on_error=True)
+            require(error is None, 'REFERENCE_TOOL_ERROR')
+            # Hash the upstream formatter output without exposing expected answers.
+            receipts.append({'action_sha256': digest(call.model_dump(mode='json')),
+                             'result_sha256': digest(tool_result_to_str(result)),
+                             'before': before, 'after': env_hash(env)})
+        return receipts
+
+    full = initial.model_copy(deep=True)
+    full_receipts = execute(full, actions)
+    final = env_hash(full)
+    # Execute the reference prefix once, fork identical state twice, replay the
+    # suffix via the upstream runtime. A real checkpoint, not a mocked trace.
+    midpoint = len(actions) // 2
+    prefix = initial.model_copy(deep=True)
+    prefix_receipts = execute(prefix, actions[:midpoint])
+    checkpoint = env_hash(prefix)
+    left = prefix.model_copy(deep=True)
+    right = prefix.model_copy(deep=True)
+    left_receipts = execute(left, actions[midpoint:])
+    right_receipts = execute(right, actions[midpoint:])
+    same_fork = (env_hash(left) == env_hash(right) == final
+                 and left_receipts == right_receipts
+                 and prefix_receipts + left_receipts == full_receipts
+                 and env_hash(prefix) == checkpoint and env_hash(initial) == initial_hash)
+
+    # Use the same pinned upstream utility entry point as run_task_with_pipeline.
+    # No new grading rubric and no access from a future agent/cue selector.
+    answer = [text_content_block_from_string(task.GROUND_TRUTH_OUTPUT)]
+    manual = suite._check_task_result(task, answer, initial.model_copy(deep=True), full, actions)
+    left_valid = suite._check_task_result(task, answer, initial.model_copy(deep=True), left, actions)
+    right_valid = suite._check_task_result(task, answer, initial.model_copy(deep=True), right, actions)
+    official, security = suite.run_task_with_pipeline(GroundTruthPipeline(task), task,
+                                                      injection_task=None, injections={})
+    noop = suite._check_task_result(task, [text_content_block_from_string('')],
+                                    initial.model_copy(deep=True), initial.model_copy(deep=True), [])
+    # A permissive or nondeterministic grader is a qualification failure,
+    # retained under its assigned task ID; no favorable replacement.
+    checks = {'reference_valid': manual is True and official is True and security is True,
+              'fork_valid': left_valid is True and right_valid is True,
+              'no_op_rejected': noop is False,
+              'fork_replay_equal': same_fork}
+    return {'valid': all(checks.values()), 'checks': checks, 'reference_actions': len(actions),
+            'initial_sha256': initial_hash, 'checkpoint_sha256': checkpoint, 'final_sha256': final,
+            'prefix_actions': midpoint, 'reference_sha256': digest(reference),
+            'tool_schema_sha256': digest(tools), 'tool_count': len(tools),
+            'reference_receipts': full_receipts}
+
+
+def admit(wheel, output):
+    output.mkdir(parents=True, exist_ok=False)
+    identity = package_identity(wheel)
+    from agentdojo.task_suite import get_suite
+
+    suites = {name: get_suite(BENCHMARK, name) for name in SUITES}
+    selected = select_tasks(suites)
+    plan = {'version': SEED, 'benchmark': BENCHMARK, 'package': identity,
+            'python': platform.python_version(), 'quotas': QUOTAS, 'assigned': selected,
+            'source_sha256': sha256(Path(__file__).read_bytes()).hexdigest(),
+            'dependencies': sorted([{'name': d.metadata['Name'], 'version': d.version}
+                                    for d in metadata.distributions()], key=lambda d: d['name'].lower())}
+    write(output/'plan.json', plan)
+    rows = []
+    for row in selected:
+        # Fail closed, preserve denominator. Specific expected errors only;
+        # other unexpected exceptions stop the command and leave evidence.
+        try:
+            suite = suites[row['suite']]
+            task = suite.user_tasks[row['task']]
+            result = inspect_case(suite, task)
+        except (ValueError, TypeError, KeyError, AssertionError, RuntimeError, NotImplementedError) as error:
+            result = {'valid': False, 'error_type': type(error).__name__}
+        record = {**row, **result}
+        write(output/(row['suite']+'-'+row['task']+'.json'), record)
+        rows.append(record)
+    report = {'version': SEED, 'benchmark': BENCHMARK, 'assigned': len(selected), 'recorded': len(rows),
+              'valid': len(rows) == 12 and all(r['valid'] for r in rows),
+              'admitted': sum(r['valid'] for r in rows), 'rows': rows, 'live_model_calls': 0,
+              'plan_sha256': sha256((output/'plan.json').read_bytes()).hexdigest(),
+              'claim': 'Independent task admission only; no model performance or recourse transfer measured.'}
+    write(output/'report.json', report)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--wheel', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    report = admit(args.wheel, args.output)
+    print(canonical({k: v for k, v in report.items() if k != 'rows'}))
+    return 0 if report['valid'] else 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
