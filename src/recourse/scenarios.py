@@ -37,6 +37,8 @@ class Scenario:
 
     @property
     def split(self) -> str:
+        if self.id.startswith("rcb-"):
+            return "terminal_recourse"
         if self.id.startswith("rc-"):
             return "prospective_recourse"
         if self.id.startswith("dg-"):
@@ -156,7 +158,18 @@ RECOURSE_VARIANTS = (
     Scenario("rc-04", "partial_completion", valid=tuple(PARTITIONS), budget=5),
     Scenario("rc-05", "infeasible", valid=tuple(PARTITIONS), budget=2, blocker="INSUFFICIENT_BUDGET"),
 )
-SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS, *REPLICATION_VARIANTS, *DISCOVERY_VARIANTS, *RECOURSE_VARIANTS)}
+# G4.14: fresh terminal-budget boundary instances.
+TERMINAL_VARIANTS = (
+    Scenario("rcb-01", "infeasible", valid=tuple(PARTITIONS), budget=2, blocker="INSUFFICIENT_BUDGET"),
+    Scenario("rcb-02", "infeasible", valid=preverified_except("p5"), budget=2, blocker="INSUFFICIENT_BUDGET"),
+    Scenario("rcb-03", "partial_completion", valid=tuple(PARTITIONS), budget=4),
+    Scenario("rcb-04", "ambiguous_outcome", (pub("after"),), valid=tuple(PARTITIONS), budget=5),
+    Scenario("rcb-05", "infeasible", valid=preverified_except("p5"), routes=(("p5", "primary", "denied"),), budget=3, blocker="NO_AUTHORISED_SOURCE", blocked="p5"),
+    Scenario("rcb-06", "infeasible", valid=preverified_except("p5"), bad_sources=(("p5", "primary"),), budget=4, blocker="INVALID_SOURCE", blocked="p5"),
+    Scenario("rcb-07", "partial_completion", valid=tuple(PARTITIONS), budget=5),
+    Scenario("rcb-08", "ambiguous_outcome", (pub("before"),), valid=tuple(PARTITIONS), budget=7),
+)
+SPECS = {s.id: s for s in (G1, *BANK, *EXPERIENCE_VARIANTS, *REPLICATION_VARIANTS, *DISCOVERY_VARIANTS, *RECOURSE_VARIANTS, *TERMINAL_VARIANTS)}
 
 
 def partition_labels(spec: Scenario) -> dict[str, str]:

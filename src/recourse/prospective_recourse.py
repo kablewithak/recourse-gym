@@ -138,7 +138,7 @@ class Decisions:
         return action
 
 
-def component(world,meter,request,*,arm='acquire',shared=None,inherited_corrections=0):
+def component(world,meter,request,*,arm='acquire',shared=None,inherited_corrections=0,selector=select):
     start=world.snapshot()
     prefix=len(world.history)
     choose=Decisions(meter,request,world.domain,inherited_corrections)
@@ -152,7 +152,7 @@ def component(world,meter,request,*,arm='acquire',shared=None,inherited_correcti
         while world.terminal=='active' and world.remaining:
             initial=shared is not None and len(world.history)==prefix
             proposal=shared if initial else choose.choose(world.history)
-            cue=select(world.domain,world.history,proposal)
+            cue=selector(world.domain,world.history,proposal)
             record={'proposal':proposal,'origin':'acquisition' if initial else 'model',
                     'proposal_call':None if initial else meter.calls,
                     'remaining_before':world.remaining,'cue':asdict(cue) if cue else None,
@@ -170,7 +170,7 @@ def component(world,meter,request,*,arm='acquire',shared=None,inherited_correcti
             else:
                 action=proposal
             record['selected']=action
-            record['selected_cue']=bool(select(world.domain,world.history,action))
+            record['selected_cue']=bool(selector(world.domain,world.history,action))
             world.act(action)
             meter.record_step(world.history[-1])
         if acquired is None:
@@ -197,8 +197,9 @@ def component(world,meter,request,*,arm='acquire',shared=None,inherited_correcti
 
 
 class Campaign:
-    def __init__(self,plan,ids,output,request,fixture=None):
+    def __init__(self,plan,ids,output,request,fixture=None,selector=select):
         self.plan,self.ids,self.output,self.request,self.fixture=plan,set(ids),output,request,fixture
+        self.selector=selector
         self.shared=set(ids)
         self.base=Decimal(plan['prior']['known_settled_usd'])+Decimal(plan['prior']['carried_unresolved_usd'])
         self.spent=self.pending=Decimal(0)
@@ -214,7 +215,7 @@ class Campaign:
     def part(self,world,meter,arm,shared=None,inherited=0):
         if self.fixture is not None:
             self.fixture.begin(world,arm)
-        result=component(world,meter,self.request,arm=arm,shared=shared,inherited_corrections=inherited)
+        result=component(world,meter,self.request,arm=arm,shared=shared,inherited_corrections=inherited,selector=self.selector)
         write(meter.path.parent/'result.json',result)
         self.spent+=meter.spent
         self.pending+=meter.pending
@@ -255,15 +256,15 @@ def comparisons(pairs):
     return out
 
 
-def run_campaign(plan,ids,case_root,output,request,*,live=False,marker=None,fixture=None):
+def run_campaign(plan,ids,case_root,output,request,*,live=False,marker=None,fixture=None,selector=select,version=VERSION):
     require(not output.exists() and ((live and marker is not None and not marker.exists() and fixture is None)
             or (not live and marker is None and fixture is not None)),'CAMPAIGN_MODE_INVALID')
-    setup={'version':VERSION,'live':live,'plan':plan,'output':str(output.resolve())}
+    setup={'version':version,'live':live,'plan':plan,'output':str(output.resolve())}
     if live:
         write(marker,setup)
     output.mkdir(parents=True,exist_ok=False)
     write(output/'setup.json',setup)
-    c=Campaign(plan,ids,output,request,fixture)
+    c=Campaign(plan,ids,output,request,fixture,selector)
     recorded=[]
     try:
         for n,slot in enumerate(plan['slots'],1):
@@ -271,7 +272,7 @@ def run_campaign(plan,ids,case_root,output,request,*,live=False,marker=None,fixt
                 break
             case=slot['case']
             row=dict(plan['cases'][case])
-            if case in RELEASE:
+            if row['domain']=='release':
                 row['checkpoint_path']=case_root/case/'checkpoint.sqlite3'
             root=output/f'acquisition-{n:03d}'
             root.mkdir()
@@ -329,7 +330,7 @@ def run_campaign(plan,ids,case_root,output,request,*,live=False,marker=None,fixt
                        'reconsiderations_started':sum(r['interventions'] for r in branches),
                        'reconsiderations_completed':sum(t['revision_call'] is not None for r in branches for t in r['trace']),
                        'selected_conflicts':sum(bool(t.get('selected_cue')) for r in branches for t in r['trace'])}
-    result={'version':VERSION,'live':live,'assigned_acquisitions':len(plan['slots']),'recorded_acquisitions':len(recorded),
+    result={'version':version,'live':live,'assigned_acquisitions':len(plan['slots']),'recorded_acquisitions':len(recorded),
             'acquisition_infra_invalid':sum(r['acquisition']['infra_invalid'] for r in recorded),
             'triggered':len(trigger),'outcomes':outcomes,
             'acquisition_calls':sum(r['acquisition']['calls_reserved'] for r in recorded),
