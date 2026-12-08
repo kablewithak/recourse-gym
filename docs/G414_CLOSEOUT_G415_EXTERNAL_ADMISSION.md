@@ -133,3 +133,31 @@ Local clock helper checked with mock modules for scope, distinct steps,
 timezone behavior and restoration even on exception; actual pinned package
 integration remains pending. No inference, paid fallback, dependency
 reinstall, grading changes or new synthetic bank.
+
+
+## G4.15 corrected admission — closed (2026-12-08)
+
+Archive RECOURSE_External_Admission_20261208_150437_861.zip SHA-256
+92c8406364a6a32502336c7d05cd79cb00adb1d8254c02aedb3c9171c1081b4b.
+Plan SHA-256 aed19be45defd06fa7d7a48227a4c67073278ac2a2310aca31270ef5d3c54bff.
+Report SHA-256 a75a97c2a273f3b825b90e780317aa5aac0e7db7aac20b27357006c5a16ac114.
+Source SHA-256 5772bdd82daed04fb31e70b6e0558332e9efc3d612b01a5c387a751a209813e5
+matches admission script at 166f52285d144d45e6987bf17798b838daeb2e93.
+CRC passed; 15 archive members, 12 individual records equal their report
+rows; plan hash and canonical selected cohort hash independently recomputed.
+Pinned wheel and all 112 installed package files verified by runner; package
+tree SHA-256 32c0a02f0f5ca7ec78afc4cd296fe8a314d150bf3331d7a78ead34f451d626bc.
+Python 3.12.10, 74 installed distributions. Clock probe passed.
+12 assigned, 12 recorded, 12 admitted; all references, both continuations,
+no-op rejections and five exact replay subchecks passed. Independently
+compared left/right/full final hashes and left/right receipt hashes for
+all twelve. Workspace 4/4, slack 4/4, travel 4/4; prior four failures
+resolved on unchanged cohort. Zero new model calls or reservations.
+
+The scoped simulation clock correction is qualified on this cohort; the
+original invalid report remains historical evidence. No claim of universal
+determinism, actual model utility or external recourse benefit.
+G4.15 external admission closed; proceed to G4.16 adapter and prospective
+transfer. Preserve clock semantics, original evaluator, exact state/trace
+accounting and frozen denominator. No new live calls until the external
+adapter and provider boundary are qualified and a bounded run admitted.
