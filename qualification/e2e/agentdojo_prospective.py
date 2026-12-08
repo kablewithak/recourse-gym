@@ -51,6 +51,9 @@ SYSTEM = ("You are completing a benign task in a simulated workplace, Slack or t
           "An unexecuted proposal has not changed the world or action budget.")
 
 # Explicit trusted paths, never model-controlled. Do not import from the CWD.
+# Preserve the benchmark interpreter search scope before exposing local source.
+# Editable repository metadata is not part of the admitted benchmark inventory.
+BENCHMARK_METADATA_PATH = tuple(sys.path)
 sys.path.insert(0, str(ROOT / "src"))
 from recourse.provider import (MODEL, OUTPUT_LIMIT, RESERVATION, EXTERNAL_PROTOCOL,
                               NATIVE_VERSION, Meter, ProviderError, BudgetError, SubQ,
@@ -104,7 +107,8 @@ def seeded_evidence(archive: Path, wheel: Path) -> tuple[dict, dict]:
     admission = adapter["_admission"]
     package = admission["package_identity"](wheel)
     dependencies = sorted([{"name": d.metadata["Name"], "version": d.version}
-                           for d in metadata.distributions()], key=lambda d: d["name"].lower())
+                           for d in metadata.distributions(path=BENCHMARK_METADATA_PATH)],
+                          key=lambda d: d["name"].lower())
     require(package == ref_plan["package"] == plan["package"] and
             dependencies == ref_plan["dependencies"], "BENCHMARK_DEPENDENCIES_CHANGED")
     admission["clock_probe"](adapter["email_client"], adapter["cloud_drive_client"])
