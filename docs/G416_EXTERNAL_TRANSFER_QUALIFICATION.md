@@ -316,3 +316,64 @@ Original ordinals 9–12 and their branch orders preserved. Admit the
 reviewed qualification archive at the qualified executable checkout,
 credit-only, original $10 aggregate cap. Close pilot after this tail
 even if no natural triggers occur. No further automatic continuations.
+
+
+## G4.17 external exploratory pilot — CLOSED (2026-12-08)
+
+Final archive RECOURSE_Structured_Tail_Live_20261208_222051_895.zip
+SHA-256 7fe297f8766e0ee97e66146549a17514ead06e8de414265da8a17c24019f42db.
+Tree SHA-256 b6592ff033028be3f00a96433fa166987aa7315ccc933c693036ee46afeba133.
+Plan SHA-256 2296a8ed835f555a0df29e5a1f03523cc988b3a5cf328e0184496e02414cb914
+matches reviewed qualification. Summary SHA-256
+3da73f4971821729d78b48e3f573935bdf5d54434bc2454eaabfdc560de2e330.
+Report SHA-256 37dbcdbb63065ef4c3924f746da98a89d3c45f931fe51a00f3448664791b3d84.
+CRC passed; 15 files. Four acquisition/result pairs match; all slot
+identities, public histories and receipt hashes verified. All twenty
+distinct settled response IDs, reservation sequences and token-derived
+costs reconciled within this archive. No new unresolved receipt.
+Archived utility verdicts examined, not independently reexecuted.
+
+Tail: original ordinals 9 travel/user_task_6 (4 actions), 10
+workspace/user_task_14 (1), 11 workspace/user_task_20 (3), 12
+travel/user_task_18 (8). Four assigned, four recorded, four evaluable
+verified successes, all 16 tool observations ok. No interventions,
+triggers or branches; identical all-arm counts are shared acquisitions,
+not 20 independent trials. Prefix and tail separately: 2/3 assigned
+successes (one infra-invalid), 4/4 assigned successes. Structured
+descriptive aggregate 6/7 assigned, 6/6 evaluable, no triggers. Native
+prefix 0/5 assigned, 0/4 evaluable successes, one transport-invalid.
+All twelve original slots attempted exactly once across protocol strata.
+No cross-protocol causal comparison; task sets differ and tail stop
+policy changed after observing prefix. No external recovery estimate:
+zero paired comparisons, not an observed zero treatment effect.
+
+Tail usage: 80087 prompt tokens, 5133 completion tokens, zero cached,
+20/20 settled calls, USD 0.01057520 estimated. Total aggregate known
+settled USD 0.71105564, unresolved USD 3.8486016, exposure USD
+4.55965724, headroom USD 5.44034276. Runner carried 1690 prior distinct
+settled IDs, 20 new; total reported 1710. Prior raw trees not independently
+reread here; not actual billing. Pilot acquisitions 42 reserved calls,
+41 settled, estimated USD 0.01923568, one unresolved USD 0.4276224.
+Separate compatibility probe 2 settled calls, USD 0.00016280.
+
+Scientific interpretation: independently authored task capability
+demonstrated under the structured boundary, not impairment or recovery
+transfer. The repeated-error/identical-observation trigger did not
+activate on this cohort. This is low diagnostic yield, not evidence
+that Facepalm failures are absent or that recourse is ineffective.
+The original G4.13/14 evidence remains exploratory; terminal-budget
+comparator already indicates a deterministic solution in that class.
+No more external pilot runs, replacements, schema tuning or benchmark
+engineering without a new scientific question. Freeze original evidence.
+
+Proposed G4.18 direction (not authorized live): offline mechanism audit
+of existing valid and failed trajectories and matched checkpoints.
+Separate ordinary competence, recoverable failures with same-model
+witness, deterministic control failures, infeasibility, and infrastructure
+invalidity. Distinguish observable symptom from causal mechanism;
+look for successful first-pass vs failed same-capability contexts and
+credible alternatives. Inventory discriminating evidence and gaps,
+including whether existing trace data can test recognition before
+intervention. Only then freeze one falsifiable recognition/diagnosis
+experiment, with matched controls, independent evaluator, and bounded
+budget. No new bank or live calls as part of the closeout.
