@@ -1,6 +1,6 @@
 # G4.19 — recognition calibration (before recovery)
 
-Status: proposed, not live-qualified. G4.18 [trace audit](G418_TRACE_AUDIT.md)
+Status: original offline qualification passed; original live campaign interrupted. See the appended result and one-time continuation policy. G4.18 [trace audit](G418_TRACE_AUDIT.md)
 closed the targeted historical inspection at evidence commit
 7b9d5b71b38c39ed38e577006277740b7cd97999. No new task bank, no AgentDojo
 work, no new inference as part of G4.18.
@@ -88,3 +88,40 @@ This design is not evidence of execution, provider compatibility or
 approved live reservation; standing credit-only operator authorization
 and explicit admission remain required. New report should be published
 as compact structured evidence in Git, raw records remain ignored.
+
+
+## Original live prefix — 2026-12-08
+
+Published result at a7b2b3ffb188fbc048180c20d688022db44c33a1:
+[evidence/g419/recognition.json](evidence/g419/recognition.json).
+Nine offline checks passed; 1/10 assigned attempted, 0 evaluable,
+0 settled responses, 0 environment actions. RC-01 ordinal 1 ended
+TRANSPORT_UNCERTAIN. Estimated new settled USD 0; one unresolved
+reservation USD 0.4276224. Original plan SHA-256
+3f069167c5c0eb2e2d8177a5882a127bcc3f51bc910f77bf8f750c4c55d1669d;
+receipt SHA-256 a35ef4cf14d76b449140b2ff57d13b954ebda6cd63ee0130602dc35d82fdc0de.
+Compact published report reviewed; original raw receipt not independently
+read remotely. No recognition estimate; no implication of model failure
+or actual provider charge. Total known settled USD 0.71105564, carried
+unresolved USD 4.27622400, exposure USD 4.98727964, headroom USD 5.01272036.
+
+## One-time continuation amendment (post-interruption)
+
+Implementation b2b136e24cabbc4fbe713d6830eaeb1eadcaf735.
+Only original ordinals 2–10, original order, unchanged model, payload,
+rubric and per-slot budget. Six unsupported proposals and three supported
+controls remain. RC-01 is permanently missing; no retry or replacement.
+Reconstruct exact original plan and check its marker, original four-file
+scope, published summary, receipt hash, request hash, and settlement
+arithmetic before admission. Existing historical receipt revalidation
+and nine qualification checks retained. Seven additional fixture checks
+exercise the exact tail loop, including malformed settled report,
+uncertain stop, and no retry. Local execution qualification pending.
+Separate marker and report recognition_tail.json. Maximum nine requests,
+USD 3.8486016 new reservation ceiling; aggregate worst case USD 8.83588124.
+Credit-only explicit admission, no paid fallback. If another uncertain
+transport occurs, close this calibration as incomplete; no further
+continuation. A successful model catalog lookup is not proof that
+inference transport is healthy. Report original and amended tail
+separately, with combined assigned denominator 10 and all missing cases.
+No new scientific hypothesis, task, or protocol is introduced.
