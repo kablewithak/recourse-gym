@@ -71,8 +71,12 @@ their exact installed versions and package file hashes. A successful
 install is not assumed until checked.
 
 Frozen selection before reference outcomes: workspace, slack, travel;
-1 easy, 1 medium, 2 hard per suite by stable SHA ranking over task ID,
-suite and fixed seed. Twelve assigned; preserve failed admissions,
+workspace and slack: 1 easy, 1 medium, 2 hard each; travel: 1 easy,
+2 medium, 1 hard, because pinned travel contains only one HARD task.
+Stable SHA ranking over task ID, suite and unchanged fixed seed.
+The original uniform quota failed before any witness or model evaluation;
+this availability-only correction preserves the assigned denominator and
+all prior suite selections. Record available counts before selection. Twelve assigned; preserve failed admissions,
 never replace based on witness or model results. Public benchmark
 means training exposure is unknown; independent authorship does not
 mean a training-data holdout. No attack or security claims.

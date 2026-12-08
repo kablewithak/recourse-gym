@@ -18,7 +18,11 @@ BENCHMARK = 'v1.2.2'
 UPSTREAM_COMMIT = 'a75aba7631d3ca5fb7ab938965c97ead2f9ff84b'
 WHEEL_SHA = '364bea4219716b716bf639f504d195943f7f6a5535d312ca41d7098704a2affd'
 SUITES = ('workspace', 'slack', 'travel')
-QUOTAS = {'EASY': 1, 'MEDIUM': 1, 'HARD': 2}
+QUOTAS = {
+    'workspace': {'EASY': 1, 'MEDIUM': 1, 'HARD': 2},
+    'slack': {'EASY': 1, 'MEDIUM': 1, 'HARD': 2},
+    'travel': {'EASY': 1, 'MEDIUM': 2, 'HARD': 1},
+}
 SEED = 'recourse-external-admission-v1-20261208'
 
 
@@ -64,7 +68,7 @@ def select_tasks(suites):
     plan = []
     for name in SUITES:
         suite = suites[name]
-        for difficulty, quota in QUOTAS.items():
+        for difficulty, quota in QUOTAS[name].items():
             items = [t for t in suite.user_tasks.values() if t.DIFFICULTY.name == difficulty]
             items.sort(key=lambda t: (digest([SEED, name, t.ID]), t.ID))
             require(len(items) >= quota, 'DIFFICULTY_QUOTA_UNAVAILABLE:' + name + ':' + difficulty)
@@ -160,9 +164,18 @@ def admit(wheel, output):
     from agentdojo.task_suite import get_suite
 
     suites = {name: get_suite(BENCHMARK, name) for name in SUITES}
-    selected = select_tasks(suites)
+    inventory = {name: {level: sum(t.DIFFICULTY.name == level for t in suite.user_tasks.values())
+                        for level in QUOTAS[name]} for name, suite in suites.items()}
+    write(output/'inventory.json', {'benchmark': BENCHMARK, 'quotas': QUOTAS, 'available': inventory,
+                                    'live_model_calls': 0})
+    try:
+        selected = select_tasks(suites)
+    except ValueError as error:
+        write(output/'report.json', {'valid': False, 'stage': 'selection', 'error': str(error),
+                                     'assigned': 12, 'recorded': 0, 'admitted': 0, 'live_model_calls': 0})
+        return json.loads((output/'report.json').read_text(encoding='utf-8'))
     plan = {'version': SEED, 'benchmark': BENCHMARK, 'package': identity,
-            'python': platform.python_version(), 'quotas': QUOTAS, 'assigned': selected,
+            'python': platform.python_version(), 'quotas': QUOTAS, 'inventory': inventory, 'assigned': selected,
             'source_sha256': sha256(Path(__file__).read_bytes()).hexdigest(),
             'dependencies': sorted([{'name': d.metadata['Name'], 'version': d.version}
                                     for d in metadata.distributions()], key=lambda d: d['name'].lower())}
