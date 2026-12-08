@@ -67,3 +67,49 @@ Historical invalid runs remain intact. No external model performance
 or recovery effect measured. G4.16 adapter qualification closed;
 next qualify external model decision and financial boundary, then
 prospective evaluation on the same cohort.
+
+
+## Prospective external campaign — implemented, not qualified
+
+The current runner is qualification/e2e/agentdojo_prospective.py.
+One acquisition per frozen task (12 total), randomised slot/arm order
+from seed 20261208, 16 tool attempts plus a final answer, at most two
+adaptive reconsiderations. No task replacement or injected failure in
+live acquisition. At the first naturally proposed repeated failed action
+or a third identical action after two identical public observations,
+freeze before execution, fork all five arms and retain the common
+prefix/proposal. Baseline executes the proposal. Generic and grounded
+get one reconsideration of the same proposal. Adaptive may intervene
+at one additional public cue. Deterministic comparator vetoes a repeated
+proposal and requests a standard model redecision; an identical
+revision is blocked. It is deterministic control plus the same model,
+not a model-free task solver. Nontriggered acquisitions are shared
+outcomes, not extra independent observations. No claim of mechanism
+necessity, causal history impairment or generalisation from this pilot.
+Matched action budgets and reconsideration opportunities, not matched
+token use or realised compute. All outcomes use original utility with
+actual final answers. Retain model boundary failures; separate transport,
+accounting and uncertain execution failures. No prompt injection tests.
+
+The existing Meter gained an opt-in explicit external protocol and
+trusted request/response callbacks; legacy protocol paths are unchanged.
+Old exact-source qualification manifests remain bound to their original
+commits, not this new source tree. Reconcile all nine immutable historical
+campaign receipt trees and distinct response IDs before dispatch; carry
+USD 4.11263636 prior exposure under USD 10 aggregate ceiling. Reserve each
+call before I/O, no retries, stop on uncertain billing/execution; require
+credit-only confirmation, reviewed qualification ZIP hash and one-shot
+marker before run. Estimated usage is not provider billing. No live calls
+made by implementation. First external live acquisition still has to
+demonstrate actual provider compatibility with upstream optional schemas
+and final text answers. This is not guaranteed by a fake transport.
+
+Offline qualification covers three real task environments, two deliberately
+scripted fixture conflicts and one no-trigger control, five matched arms,
+original utility, receipt audit, deterministic veto, public stagnation
+discrimination, terminal answer, native parsing and financial/legacy
+boundary checks. The 19-check report must pass before live admission.
+The runner is committed and source-reviewed, not executed here because
+the pinned Windows AgentDojo environment and historical trees are local
+to the operator. No dependency changes, model training or additional
+infrastructure. The next operator action is offline qualification only.
