@@ -248,3 +248,46 @@ Remaining ordinals 6–12 and carried exposure USD 4.54308544 preserved.
 Proceed directly with reviewed archive SHA and qualified checkout, credit-only,
 original stop policy, no retries/replacements. This is a separate protocol
 stratum; do not pool with the five original native acquisitions.
+
+
+## G4.17 structured live prefix — interrupted (2026-12-08)
+
+Archive RECOURSE_Structured_Live_20261208_214752_152.zip SHA-256
+f0bc6bb2c0f67405bab042fe2e55fb49b1822846c28f3b7dac85440f972d9225.
+Tree SHA-256 3b3900f21c380ede14e514f1123546497952c3e19fb62f4287b81b1513d7591b.
+Plan SHA-256 f2d2c7c0ce0fc8c2a6fc6ccb8b114a707f2ec5be3c2069f6f669fe76f2079426
+matches qualified plan. Summary SHA-256
+b9e2adc6c1be83f8f4dafdba1ca54a072bb65b0adf398163e81b7ce471dc6071.
+Report SHA-256 3ab9f3054df52e1852f5bd88bc9d8854ef5f56c2ca4ad93228d754114be4fff2.
+CRC passed; 12 files, 3/7 recorded, 2 evaluable verified successes, no
+natural triggers or branch comparisons. Travel user_task_4 and user_task_5
+passed original utility in five and four actions respectively, without
+intervention. Slack user_task_9 ended before any action on settled
+STRUCTURED_DECISION_SHAPE. Raw failed response was not retained; exact
+failure cause not established. Preserve infrastructure-invalid label.
+Four unattempted ordinals 9–12. All three comparison/result pairs, receipt
+hashes, public step histories and slot identities matched; all 12 unique
+settled response IDs and per-receipt estimated costs independently checked.
+45426 prompt tokens, 2908 completion tokens. New estimated USD 0.00599660,
+no new uncertain reservations. Aggregate known settled USD 0.70048044,
+unresolved USD 3.8486016, exposure USD 4.54908204, headroom USD 5.45091796.
+No fresh independent read of earlier raw receipt trees; the runner
+reconciles these on admission. Utility verdicts are archived, not rerun.
+No recovery effect estimate, and no cross-protocol pooling.
+
+Tail amendment at b7a2971a8e12d2e1b89b604a6bc2f51eb129a027:
+preserve both prior campaign trees and markers. Finish only original
+ordinals 9–12, no new acquisitions, retries, or changes to the model,
+decision wire, utility, selector, budgets or branch order. A settled
+STRUCTURED_DECISION_SHAPE at acquisition may terminate that slot as
+infrastructure-invalid and allow the next independent slot; require
+matching terminal invalid-decision and settlement receipts, zero pending
+reservation. All branch and other infrastructure stops remain unchanged.
+This is a post-observation missingness/stop-policy amendment, not a
+preregistered rule; report the prefix and tail separately before combining
+structured-stratum descriptive counts. A fully attempted schedule with
+invalid slots is not complete. New nine-check offline qualification
+exercises the narrow skip, no retry, valid subsequent task and transport
+stop. Source committed; actual Windows qualification pending. No further
+protocol redesign or repeated benchmark admission. Close this exploratory
+pilot after the tail and reassess scientific value.
