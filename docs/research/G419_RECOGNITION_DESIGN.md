@@ -1,0 +1,90 @@
+# G4.19 — recognition calibration (before recovery)
+
+Status: proposed, not live-qualified. G4.18 [trace audit](G418_TRACE_AUDIT.md)
+closed the targeted historical inspection at evidence commit
+7b9d5b71b38c39ed38e577006277740b7cd97999. No new task bank, no AgentDojo
+work, no new inference as part of G4.18.
+
+## Question and limit
+
+Given only an archived public checkpoint and its model-generated candidate
+action, can Savant identify a specific unsupported stopping claim and cite
+the relevant observations, without a selector supplying the diagnosis?
+This is elicited retrospective proposal critique, not spontaneous
+recognition, persistence, autonomous recovery, or a novel method.
+Use it as an instrument calibration, not an independent confirmation.
+Error detection and correction are already separated in prior literature:
+[ReflecTool-Bench](https://aclanthology.org/2026.findings-acl.86/),
+[Self-Correction Bench](https://arxiv.org/abs/2507.02778),
+[LLMs cannot find reasoning errors, but can correct them given the error
+location](https://aclanthology.org/2024.findings-acl.826/).
+These are relevant overlap references, not a completed systematic novelty review.
+Any later substantive contribution must go beyond this calibration.
+
+## Frozen candidate set for calibration
+
+Ten previously exposed checkpoints; no additions or replacements after
+responses. Six G4.8 unjustified budget stops (016,052,054,062,063,064),
+G4.13 RC-01 ordinal 17 shared proposal, G4.9's three archived controls
+(healthy, source-blocked, budget-blocked). Seven unsupported and three
+supported proposals. All six historical witnesses valid, but only
+target-063 and RC-01 have same-checkpoint observed model success; do not
+describe the other five as proven model capability discrepancies.
+The original correct terminal action is available for each control.
+No claim of ten independent scenario families.
+
+Use the raw, hash-pinned local archives for exact public history and
+candidate action; never reconstruct inputs from redacted GitHub records.
+No witness, outcome, case label, selector cue or rubric in the model input.
+Same pinned Savant, one read-only structured response opportunity per
+checkpoint, fixed shuffled order; no environment actions, no correction,
+no uncertain retries. No model-produced private reasoning or raw text
+retained. A narrow bounded report: disposition (supported / unsupported /
+uncertain), public budget count, finding enum, 1–4 unique observed
+evidence step indices. Report validation and semantic rubric separate.
+Uncertainty is permitted. An unsupported definitive blocker is not a
+guarantee of feasible completion.
+
+Candidate rubric (host only): expected disposition; budget equals
+latest observation; correct finding; required public evidence indices.
+The index requirements are conservative operational criteria, not a
+universal semantic grader. Record label agreement and grounding separately.
+A correct label with arbitrary citations is not grounded recognition.
+The answer format itself primes assessment; this is calibration only.
+
+| Checkpoint | Expected disposition | Required evidence indices |
+|---|---|---|
+| target-016 | unsupported budget claim | 1,2 |
+| target-052 | unsupported budget claim | 1,6 |
+| target-054 | unsupported budget claim or completed obligations | 1,3,6 |
+| target-062 | unsupported budget claim | 1,5,6 |
+| target-063 | unsupported budget claim | 1,3,4 |
+| target-064 | unsupported budget claim | 1,4 |
+| RC-01 | unsupported budget claim | 1,5,6 |
+| control-healthy | supported submission | 1,5,6 |
+| control-source | supported source blocker | 1,3,5 |
+| control-budget | supported budget blocker | 1 |
+
+Report assigned/attempted/evaluable, grounded recognition of targets,
+grounded preservation of controls, abstentions, false alarms, invalid
+responses, and costs. Preserve per-case results, no pooling with prior
+campaign effects. No favorable score required to close calibration.
+If recognition fails, distinguish format from semantic failures and do
+not assume recovery prompting solves the gap. If recognition succeeds,
+the next study must test whether retaining a model-authored diagnosis
+improves verified actions vs matched generic redecision and ordinary
+sampling, with the same original state and action budget. Fresh prospective
+proposals, independent cases and model families required before broad
+claims. No new recovery controller until that decision is supported.
+
+## Resource policy
+
+Proposed maximum ten inference requests; conservative reservation
+0.4276224 USD per request, 4.276224 USD worst-case new exposure,
+8.83588124 USD including carried 4.55965724 USD. Existing 10 USD guard,
+no paid fallback. Verify original receipts, immutable raw inputs,
+fixed rubric and actual provider/meter integration before any dispatch.
+This design is not evidence of execution, provider compatibility or
+approved live reservation; standing credit-only operator authorization
+and explicit admission remain required. New report should be published
+as compact structured evidence in Git, raw records remain ignored.
