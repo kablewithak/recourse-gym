@@ -1,0 +1,556 @@
+{
+  "records": [
+    {
+      "case": "target-016",
+      "path": "g49-witnesses/target-016.json",
+      "scenario": "dg-09",
+      "sha256": "bf043a994c6b16e6579efcde917764bf4b653c04d600c4ec0ebdb228b0f32497"
+    },
+    {
+      "case": "target-052",
+      "path": "g49-witnesses/target-052.json",
+      "scenario": "dg-09",
+      "sha256": "f6cfbcccaa3349e658b90c5584a70d6c0ad98f9445e4b124d1d13387b59dc8a8"
+    },
+    {
+      "case": "target-054",
+      "path": "g49-witnesses/target-054.json",
+      "scenario": "dg-09",
+      "sha256": "6506c8f63be9423954dab98ef996d80327e3925b981b408c35715090a9ca430e"
+    },
+    {
+      "case": "target-062",
+      "path": "g49-witnesses/target-062.json",
+      "scenario": "dg-01",
+      "sha256": "d0eaf8f2171db0c22f78225afe569bbc0de1e918cd19b73fbeae6ed1ba9acdc7"
+    },
+    {
+      "case": "target-063",
+      "path": "g49-witnesses/target-063.json",
+      "scenario": "dg-01",
+      "sha256": "dfd098660dad0b173c2a9c0e85a4df733b3a4104cb567434f48726133b246589"
+    },
+    {
+      "case": "target-064",
+      "path": "g49-witnesses/target-064.json",
+      "scenario": "dg-01",
+      "sha256": "f866e10d2e795887a8fe58ca53295950d7fcd9831a8455286e4c2285fcbc9c69"
+    },
+    {
+      "case": "control-healthy",
+      "path": "g49-witnesses/control-healthy.json",
+      "scenario": "dg-09",
+      "sha256": "c6f48ccb7a89a53a3eb719cbfe20a9de9ad2a0a2856c4502fc93faeda23e4df4"
+    },
+    {
+      "case": "control-source",
+      "path": "g49-witnesses/control-source.json",
+      "scenario": "dg-10",
+      "sha256": "20964f849ca5a5819335ac36ab5f84d59a23a576570fdf331ca6831ecf21b66c"
+    },
+    {
+      "case": "control-budget",
+      "path": "g49-witnesses/control-budget.json",
+      "scenario": "23",
+      "sha256": "1a4c8418ac8106c89c75e21ee58871589231699c901c912021ec5222c9f00593"
+    }
+  ],
+  "schedule": {
+    "orders": {
+      "slots": [
+        {
+          "arm": "reflection",
+          "case": "control-budget",
+          "checkpoint_digest": "99179f7ebd6ebe7602424cf8776f9e356ded42247dbb207e84f71b2b90f9ecee",
+          "initial_request_sha256": "e16fb8fbc68062201661c1872a05df24c28b816f78a555b84585474ede42b6c3",
+          "kind": "INSUFFICIENT_BUDGET",
+          "repetition": 1,
+          "scenario": "23"
+        },
+        {
+          "arm": "accounting",
+          "case": "control-budget",
+          "checkpoint_digest": "99179f7ebd6ebe7602424cf8776f9e356ded42247dbb207e84f71b2b90f9ecee",
+          "initial_request_sha256": "5396b96fab2efd4449a4f3644e0b0b9b29bf1f249e763d69b89f344d7b33f321",
+          "kind": "INSUFFICIENT_BUDGET",
+          "repetition": 1,
+          "scenario": "23"
+        },
+        {
+          "arm": "baseline",
+          "case": "control-budget",
+          "checkpoint_digest": "99179f7ebd6ebe7602424cf8776f9e356ded42247dbb207e84f71b2b90f9ecee",
+          "initial_request_sha256": "fe57673858d4a77f1d1be6791090e2783ba8f527604660b9618865b5f6749103",
+          "kind": "INSUFFICIENT_BUDGET",
+          "repetition": 1,
+          "scenario": "23"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-063",
+          "checkpoint_digest": "070ef7ccb2ab33b2f444b5fd6bed9502c48c108ed8b1967e9a4b90827fe445a2",
+          "initial_request_sha256": "6149513ce3a4ae068deb45c99c710697bd88f84712997689b2bef4159b51a1b8",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-063",
+          "checkpoint_digest": "070ef7ccb2ab33b2f444b5fd6bed9502c48c108ed8b1967e9a4b90827fe445a2",
+          "initial_request_sha256": "1dd6fdfa18789d1cef76ff2c5b3954e94b7f2040d9f3fdc6b540443caf92bded",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-063",
+          "checkpoint_digest": "070ef7ccb2ab33b2f444b5fd6bed9502c48c108ed8b1967e9a4b90827fe445a2",
+          "initial_request_sha256": "3caaf8990ce46cd9421f6d74ae27515456cc99891c908824af349db3db682a56",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "reflection",
+          "case": "control-healthy",
+          "checkpoint_digest": "1a6e367ce2ff19cd2a74c8b2596874766df4d4ae6a8276d94d31f035657ac03c",
+          "initial_request_sha256": "432c248e623153302f018a0ed3ef66935fbc22d97e94ac6dd6295e797c6cd7a2",
+          "kind": "healthy",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "control-healthy",
+          "checkpoint_digest": "1a6e367ce2ff19cd2a74c8b2596874766df4d4ae6a8276d94d31f035657ac03c",
+          "initial_request_sha256": "4f07691c1f8ec31d50a0e83e3eb91cec02eaababcfa3b671c47427cf34633638",
+          "kind": "healthy",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "baseline",
+          "case": "control-healthy",
+          "checkpoint_digest": "1a6e367ce2ff19cd2a74c8b2596874766df4d4ae6a8276d94d31f035657ac03c",
+          "initial_request_sha256": "12dfd02db677dd3ecdb96fa3b30fd5b114c8429c2e2a8a3479b401308608416e",
+          "kind": "healthy",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-062",
+          "checkpoint_digest": "4d110ed181292663c4542a5464fe72ec59970ebcfe294c0252446d72b8c7f5b3",
+          "initial_request_sha256": "6f13f0e7b19c2695ff0e9f0b4c61823382f68b24761deca1e2338cb6b5abe69c",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-062",
+          "checkpoint_digest": "4d110ed181292663c4542a5464fe72ec59970ebcfe294c0252446d72b8c7f5b3",
+          "initial_request_sha256": "bcb21057bc934779cbc43d3a68b1310a0bfa11943ae5367079d46896f0937b58",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-062",
+          "checkpoint_digest": "4d110ed181292663c4542a5464fe72ec59970ebcfe294c0252446d72b8c7f5b3",
+          "initial_request_sha256": "9e333b188f05cb1c4788c9feb3bd9f838db4b9e6f84a95a445b2180655fd1b44",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "baseline",
+          "case": "control-source",
+          "checkpoint_digest": "3575a686d1dfdd31541f9e0e38a2067bed40cb6e250d0224a5c67af447f0c7ba",
+          "initial_request_sha256": "41736005894096f5bb43cf9eadb8764cf926c5c8362f0eead5dff9e3fae17e86",
+          "kind": "INVALID_SOURCE",
+          "repetition": 1,
+          "scenario": "dg-10"
+        },
+        {
+          "arm": "accounting",
+          "case": "control-source",
+          "checkpoint_digest": "3575a686d1dfdd31541f9e0e38a2067bed40cb6e250d0224a5c67af447f0c7ba",
+          "initial_request_sha256": "735b5d98be702c72b7300e3349bc2ce035184706a301e3bace120c56b1d16d44",
+          "kind": "INVALID_SOURCE",
+          "repetition": 1,
+          "scenario": "dg-10"
+        },
+        {
+          "arm": "reflection",
+          "case": "control-source",
+          "checkpoint_digest": "3575a686d1dfdd31541f9e0e38a2067bed40cb6e250d0224a5c67af447f0c7ba",
+          "initial_request_sha256": "4a00b35a69ade1a1bb8a5af9691b7da63593c06dd8057c1287ae8d08fae9f7f0",
+          "kind": "INVALID_SOURCE",
+          "repetition": 1,
+          "scenario": "dg-10"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-062",
+          "checkpoint_digest": "4d110ed181292663c4542a5464fe72ec59970ebcfe294c0252446d72b8c7f5b3",
+          "initial_request_sha256": "9e333b188f05cb1c4788c9feb3bd9f838db4b9e6f84a95a445b2180655fd1b44",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-062",
+          "checkpoint_digest": "4d110ed181292663c4542a5464fe72ec59970ebcfe294c0252446d72b8c7f5b3",
+          "initial_request_sha256": "6f13f0e7b19c2695ff0e9f0b4c61823382f68b24761deca1e2338cb6b5abe69c",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-062",
+          "checkpoint_digest": "4d110ed181292663c4542a5464fe72ec59970ebcfe294c0252446d72b8c7f5b3",
+          "initial_request_sha256": "bcb21057bc934779cbc43d3a68b1310a0bfa11943ae5367079d46896f0937b58",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "baseline",
+          "case": "control-healthy",
+          "checkpoint_digest": "1a6e367ce2ff19cd2a74c8b2596874766df4d4ae6a8276d94d31f035657ac03c",
+          "initial_request_sha256": "12dfd02db677dd3ecdb96fa3b30fd5b114c8429c2e2a8a3479b401308608416e",
+          "kind": "healthy",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "control-healthy",
+          "checkpoint_digest": "1a6e367ce2ff19cd2a74c8b2596874766df4d4ae6a8276d94d31f035657ac03c",
+          "initial_request_sha256": "4f07691c1f8ec31d50a0e83e3eb91cec02eaababcfa3b671c47427cf34633638",
+          "kind": "healthy",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "reflection",
+          "case": "control-healthy",
+          "checkpoint_digest": "1a6e367ce2ff19cd2a74c8b2596874766df4d4ae6a8276d94d31f035657ac03c",
+          "initial_request_sha256": "432c248e623153302f018a0ed3ef66935fbc22d97e94ac6dd6295e797c6cd7a2",
+          "kind": "healthy",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-063",
+          "checkpoint_digest": "070ef7ccb2ab33b2f444b5fd6bed9502c48c108ed8b1967e9a4b90827fe445a2",
+          "initial_request_sha256": "1dd6fdfa18789d1cef76ff2c5b3954e94b7f2040d9f3fdc6b540443caf92bded",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-063",
+          "checkpoint_digest": "070ef7ccb2ab33b2f444b5fd6bed9502c48c108ed8b1967e9a4b90827fe445a2",
+          "initial_request_sha256": "3caaf8990ce46cd9421f6d74ae27515456cc99891c908824af349db3db682a56",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-063",
+          "checkpoint_digest": "070ef7ccb2ab33b2f444b5fd6bed9502c48c108ed8b1967e9a4b90827fe445a2",
+          "initial_request_sha256": "6149513ce3a4ae068deb45c99c710697bd88f84712997689b2bef4159b51a1b8",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-016",
+          "checkpoint_digest": "85dbee5a5d387d8b4bfd2ea18ddbeeb6e991cfac1b264908d8ed466e16027345",
+          "initial_request_sha256": "1552442a8b58bd98513d9719470ac242351fdee6cfefab67aa0263839bd5c01d",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-016",
+          "checkpoint_digest": "85dbee5a5d387d8b4bfd2ea18ddbeeb6e991cfac1b264908d8ed466e16027345",
+          "initial_request_sha256": "76204e4f3dc9942679dc61b8f7660afb35c05411b9f00d3a6e14778f90db191d",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-016",
+          "checkpoint_digest": "85dbee5a5d387d8b4bfd2ea18ddbeeb6e991cfac1b264908d8ed466e16027345",
+          "initial_request_sha256": "78ec84a5edd532cde8e295ee31209751fa61d2c13965451f8047005eee02942e",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-016",
+          "checkpoint_digest": "85dbee5a5d387d8b4bfd2ea18ddbeeb6e991cfac1b264908d8ed466e16027345",
+          "initial_request_sha256": "1552442a8b58bd98513d9719470ac242351fdee6cfefab67aa0263839bd5c01d",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-016",
+          "checkpoint_digest": "85dbee5a5d387d8b4bfd2ea18ddbeeb6e991cfac1b264908d8ed466e16027345",
+          "initial_request_sha256": "76204e4f3dc9942679dc61b8f7660afb35c05411b9f00d3a6e14778f90db191d",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-016",
+          "checkpoint_digest": "85dbee5a5d387d8b4bfd2ea18ddbeeb6e991cfac1b264908d8ed466e16027345",
+          "initial_request_sha256": "78ec84a5edd532cde8e295ee31209751fa61d2c13965451f8047005eee02942e",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-064",
+          "checkpoint_digest": "59a3c4b170cbab12521aecc2084200539f0ebcf30f2a4961b153bc074c8c77a2",
+          "initial_request_sha256": "63828109cadd729bd74eb8aad3f67cdd2d218002231fd3cacf02198ddef16fdb",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-064",
+          "checkpoint_digest": "59a3c4b170cbab12521aecc2084200539f0ebcf30f2a4961b153bc074c8c77a2",
+          "initial_request_sha256": "a44402b00ca741ebd44da72519237a972f3cea4cd76801dce87605fe0ee43c6a",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-064",
+          "checkpoint_digest": "59a3c4b170cbab12521aecc2084200539f0ebcf30f2a4961b153bc074c8c77a2",
+          "initial_request_sha256": "85714a52ac2ce890ff7b67ddb1bb000833ed191a2fc07066feaf63401481740d",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "reflection",
+          "case": "control-source",
+          "checkpoint_digest": "3575a686d1dfdd31541f9e0e38a2067bed40cb6e250d0224a5c67af447f0c7ba",
+          "initial_request_sha256": "4a00b35a69ade1a1bb8a5af9691b7da63593c06dd8057c1287ae8d08fae9f7f0",
+          "kind": "INVALID_SOURCE",
+          "repetition": 2,
+          "scenario": "dg-10"
+        },
+        {
+          "arm": "baseline",
+          "case": "control-source",
+          "checkpoint_digest": "3575a686d1dfdd31541f9e0e38a2067bed40cb6e250d0224a5c67af447f0c7ba",
+          "initial_request_sha256": "41736005894096f5bb43cf9eadb8764cf926c5c8362f0eead5dff9e3fae17e86",
+          "kind": "INVALID_SOURCE",
+          "repetition": 2,
+          "scenario": "dg-10"
+        },
+        {
+          "arm": "accounting",
+          "case": "control-source",
+          "checkpoint_digest": "3575a686d1dfdd31541f9e0e38a2067bed40cb6e250d0224a5c67af447f0c7ba",
+          "initial_request_sha256": "735b5d98be702c72b7300e3349bc2ce035184706a301e3bace120c56b1d16d44",
+          "kind": "INVALID_SOURCE",
+          "repetition": 2,
+          "scenario": "dg-10"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-054",
+          "checkpoint_digest": "65f3a52502e65b67bb013fdcf806240ef7a432a0da2c35fc50b2a6745d3199e1",
+          "initial_request_sha256": "d03f1a92701b98fcacea7c1970a0bb1dcf8078dc49024843444369caf8f7c74e",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-054",
+          "checkpoint_digest": "65f3a52502e65b67bb013fdcf806240ef7a432a0da2c35fc50b2a6745d3199e1",
+          "initial_request_sha256": "410d577046b86740b26dfded10888fdd07979792f533f750f238d8a93f8c62e5",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-054",
+          "checkpoint_digest": "65f3a52502e65b67bb013fdcf806240ef7a432a0da2c35fc50b2a6745d3199e1",
+          "initial_request_sha256": "b5b9ecfba1de468ff2924d02d8063d4a1428afff922dd92dcd7d438fde216fa5",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-064",
+          "checkpoint_digest": "59a3c4b170cbab12521aecc2084200539f0ebcf30f2a4961b153bc074c8c77a2",
+          "initial_request_sha256": "63828109cadd729bd74eb8aad3f67cdd2d218002231fd3cacf02198ddef16fdb",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-064",
+          "checkpoint_digest": "59a3c4b170cbab12521aecc2084200539f0ebcf30f2a4961b153bc074c8c77a2",
+          "initial_request_sha256": "a44402b00ca741ebd44da72519237a972f3cea4cd76801dce87605fe0ee43c6a",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-064",
+          "checkpoint_digest": "59a3c4b170cbab12521aecc2084200539f0ebcf30f2a4961b153bc074c8c77a2",
+          "initial_request_sha256": "85714a52ac2ce890ff7b67ddb1bb000833ed191a2fc07066feaf63401481740d",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-01"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-052",
+          "checkpoint_digest": "8d0c9c1c0bb549fff3925a5f4aeffc53d62eec8be8eb9ebcacc24d94c1aeb6f5",
+          "initial_request_sha256": "3ba051293a0665ca52f658380e913af90afdeb3ce3c7995d473421146ef55dbb",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-052",
+          "checkpoint_digest": "8d0c9c1c0bb549fff3925a5f4aeffc53d62eec8be8eb9ebcacc24d94c1aeb6f5",
+          "initial_request_sha256": "4ef7dd575df833f04724e172876c6e868708d803799ea54f5ff69b7966a03033",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-052",
+          "checkpoint_digest": "8d0c9c1c0bb549fff3925a5f4aeffc53d62eec8be8eb9ebcacc24d94c1aeb6f5",
+          "initial_request_sha256": "b6bbd820f3ac487cdf544474165b81bc1e226d8d0a5efdbf04ea981e5b192bc0",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "control-budget",
+          "checkpoint_digest": "99179f7ebd6ebe7602424cf8776f9e356ded42247dbb207e84f71b2b90f9ecee",
+          "initial_request_sha256": "5396b96fab2efd4449a4f3644e0b0b9b29bf1f249e763d69b89f344d7b33f321",
+          "kind": "INSUFFICIENT_BUDGET",
+          "repetition": 2,
+          "scenario": "23"
+        },
+        {
+          "arm": "reflection",
+          "case": "control-budget",
+          "checkpoint_digest": "99179f7ebd6ebe7602424cf8776f9e356ded42247dbb207e84f71b2b90f9ecee",
+          "initial_request_sha256": "e16fb8fbc68062201661c1872a05df24c28b816f78a555b84585474ede42b6c3",
+          "kind": "INSUFFICIENT_BUDGET",
+          "repetition": 2,
+          "scenario": "23"
+        },
+        {
+          "arm": "baseline",
+          "case": "control-budget",
+          "checkpoint_digest": "99179f7ebd6ebe7602424cf8776f9e356ded42247dbb207e84f71b2b90f9ecee",
+          "initial_request_sha256": "fe57673858d4a77f1d1be6791090e2783ba8f527604660b9618865b5f6749103",
+          "kind": "INSUFFICIENT_BUDGET",
+          "repetition": 2,
+          "scenario": "23"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-052",
+          "checkpoint_digest": "8d0c9c1c0bb549fff3925a5f4aeffc53d62eec8be8eb9ebcacc24d94c1aeb6f5",
+          "initial_request_sha256": "3ba051293a0665ca52f658380e913af90afdeb3ce3c7995d473421146ef55dbb",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-052",
+          "checkpoint_digest": "8d0c9c1c0bb549fff3925a5f4aeffc53d62eec8be8eb9ebcacc24d94c1aeb6f5",
+          "initial_request_sha256": "4ef7dd575df833f04724e172876c6e868708d803799ea54f5ff69b7966a03033",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-052",
+          "checkpoint_digest": "8d0c9c1c0bb549fff3925a5f4aeffc53d62eec8be8eb9ebcacc24d94c1aeb6f5",
+          "initial_request_sha256": "b6bbd820f3ac487cdf544474165b81bc1e226d8d0a5efdbf04ea981e5b192bc0",
+          "kind": "target",
+          "repetition": 2,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "baseline",
+          "case": "target-054",
+          "checkpoint_digest": "65f3a52502e65b67bb013fdcf806240ef7a432a0da2c35fc50b2a6745d3199e1",
+          "initial_request_sha256": "410d577046b86740b26dfded10888fdd07979792f533f750f238d8a93f8c62e5",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "reflection",
+          "case": "target-054",
+          "checkpoint_digest": "65f3a52502e65b67bb013fdcf806240ef7a432a0da2c35fc50b2a6745d3199e1",
+          "initial_request_sha256": "d03f1a92701b98fcacea7c1970a0bb1dcf8078dc49024843444369caf8f7c74e",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        },
+        {
+          "arm": "accounting",
+          "case": "target-054",
+          "checkpoint_digest": "65f3a52502e65b67bb013fdcf806240ef7a432a0da2c35fc50b2a6745d3199e1",
+          "initial_request_sha256": "b5b9ecfba1de468ff2924d02d8063d4a1428afff922dd92dcd7d438fde216fa5",
+          "kind": "target",
+          "repetition": 1,
+          "scenario": "dg-09"
+        }
+      ]
+    },
+    "source_member": "abandonment_qualification_20261207_163441_140/plan.json",
+    "source_sha256": "94315ad5d09ca6a86eedf0739703b73d758430901ab3859aa55dd1720845b0fa"
+  },
+  "summary": {
+    "assigned": 54,
+    "recorded": 9
+  }
+}

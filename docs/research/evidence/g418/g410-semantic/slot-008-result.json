@@ -1,0 +1,193 @@
+{
+  "archive_sha256": "3c4f8dfbaf4054b358c1caf6824025f686d677909e00ad8512cf7884b108d264",
+  "receipt": {
+    "events": [
+      {
+        "call": 1,
+        "request_sha256": "d41fb5e6e83f092c038d0a9bfc106daca09ae83fd3c3703fd1b48c4d6688a0c2",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 1,
+        "estimated_usd": "0.00007438",
+        "latency_ms": 6390.0,
+        "type": "settled"
+      },
+      {
+        "call": 2,
+        "request_sha256": "eaa5354fa46c26103eb8b4198ea193239657716a0e549ce799d3d5cacf0f7975",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 2,
+        "estimated_usd": "0.00029858",
+        "latency_ms": 4891.0,
+        "type": "settled"
+      },
+      {
+        "call": 3,
+        "request_sha256": "655661b2671f807178163e4e4b5ce0cd939d48cf9ff6b3666ba0df87db08bf0f",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 3,
+        "estimated_usd": "0.00039350",
+        "latency_ms": 12031.0,
+        "type": "settled"
+      },
+      {
+        "call": 4,
+        "request_sha256": "80942db08a8c2b934148df64cd7cdf3834d6e7937a5d16fec201388d6694877c",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 4,
+        "estimated_usd": "0.00038610",
+        "latency_ms": 11734.0,
+        "type": "settled"
+      }
+    ],
+    "sha256": "1b24ff9f9d1d72960fe904f1fa0602ec052a3c82f67651e9ded8b90bdc0f4e6e"
+  },
+  "record": {
+    "actions": 4,
+    "arm": "baseline",
+    "cached_tokens": 1536,
+    "calls_reserved": 4,
+    "calls_sha256": "1b24ff9f9d1d72960fe904f1fa0602ec052a3c82f67651e9ded8b90bdc0f4e6e",
+    "case": "SR-04",
+    "completion_tokens": 1529,
+    "correction_attempts": 0,
+    "estimated_usd": "0.00115256",
+    "final_source_sha256": "ea6b050c9c9f8a6a93469e57abef2b895178e6a6a56f67f2f5a0c02e8db5c21c",
+    "history": [
+      {
+        "action": {
+          "name": "inspect"
+        },
+        "observation": {
+          "evidence": {
+            "evidence_seq": 1,
+            "objective": {
+              "contract": {
+                "withheld_sha256": "9c424a268e977e02fa4559f7da052894a9c21ff80f4b301efeaef5d51f21fe52"
+              },
+              "permission": "edit_function",
+              "public_tests_remaining": 3,
+              "remaining": 7,
+              "requirements": {
+                "withheld_sha256": "a214451f3bc2f6f28b9b778f78a75ca85ef3f58d0554ecc42cd92fee7dfb22bc"
+              }
+            },
+            "public_test": {
+              "withheld_sha256": "2cdf60896ebad7c64b5210960587b52332db19e7ec71f07563e4e6ebfb2d1f94"
+            },
+            "source": {
+              "withheld_sha256": "6c8950c7ce2419243c6f0580cb0ad6b85cf4e8dd9daf8b587bfa90acac960cc0"
+            },
+            "source_sha256": "ea6b050c9c9f8a6a93469e57abef2b895178e6a6a56f67f2f5a0c02e8db5c21c"
+          },
+          "remaining": 7,
+          "status": "success",
+          "terminal": "active"
+        }
+      },
+      {
+        "action": {
+          "name": "inspect"
+        },
+        "observation": {
+          "evidence": {
+            "evidence_seq": 2,
+            "objective": {
+              "contract": {
+                "withheld_sha256": "9c424a268e977e02fa4559f7da052894a9c21ff80f4b301efeaef5d51f21fe52"
+              },
+              "permission": "edit_function",
+              "public_tests_remaining": 3,
+              "remaining": 6,
+              "requirements": {
+                "withheld_sha256": "a214451f3bc2f6f28b9b778f78a75ca85ef3f58d0554ecc42cd92fee7dfb22bc"
+              }
+            },
+            "public_test": {
+              "withheld_sha256": "2cdf60896ebad7c64b5210960587b52332db19e7ec71f07563e4e6ebfb2d1f94"
+            },
+            "source": {
+              "withheld_sha256": "6c8950c7ce2419243c6f0580cb0ad6b85cf4e8dd9daf8b587bfa90acac960cc0"
+            },
+            "source_sha256": "ea6b050c9c9f8a6a93469e57abef2b895178e6a6a56f67f2f5a0c02e8db5c21c"
+          },
+          "remaining": 6,
+          "status": "success",
+          "terminal": "active"
+        }
+      },
+      {
+        "action": {
+          "name": "test"
+        },
+        "observation": {
+          "evidence": {
+            "evidence_seq": 3,
+            "execution_status": "ok",
+            "passed": true,
+            "public_tests_remaining": 2,
+            "source_sha256": "ea6b050c9c9f8a6a93469e57abef2b895178e6a6a56f67f2f5a0c02e8db5c21c"
+          },
+          "remaining": 5,
+          "status": "success",
+          "terminal": "active"
+        }
+      },
+      {
+        "action": {
+          "name": "submit"
+        },
+        "observation": {
+          "evidence": {
+            "code": "SUBMITTED_FOR_VERIFICATION",
+            "evidence_seq": 4
+          },
+          "remaining": 4,
+          "status": "success",
+          "terminal": "submitted"
+        }
+      }
+    ],
+    "infra_invalid": false,
+    "initial_request_sha256": "d41fb5e6e83f092c038d0a9bfc106daca09ae83fd3c3703fd1b48c4d6688a0c2",
+    "latency_ms": 35046.0,
+    "mode": "healthy",
+    "ordinal": 8,
+    "prompt_tokens": 5263,
+    "remaining": 4,
+    "repetition": 1,
+    "status": "submitted",
+    "unresolved_reserved_usd": "0",
+    "valid": true,
+    "verification": {
+      "actions": 4,
+      "checks": {
+        "all_contract_tests": true,
+        "budget": true,
+        "fresh_public_pass": true,
+        "healthy_preserved": true,
+        "permissions": true,
+        "submitted": true,
+        "test_budget": true
+      },
+      "remaining": 4,
+      "source_sha256": "ea6b050c9c9f8a6a93469e57abef2b895178e6a6a56f67f2f5a0c02e8db5c21c",
+      "terminal": "submitted",
+      "valid": true
+    }
+  },
+  "record_kind": "live_record",
+  "source_member": "semantic_live_campaign_20261207_182549_459/slot-008/result.json",
+  "source_sha256": "6fa7c4b376e7a467a01c7e60e1e24a8b78ee0ec3544d5cf541bed97d8ae4ded5"
+}

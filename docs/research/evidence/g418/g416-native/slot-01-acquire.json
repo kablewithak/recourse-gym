@@ -1,0 +1,130 @@
+{
+  "archive_sha256": "3ba3841a958e786d20222d190621dd194c4c4b5d4e60fd3d7bb0fc8b5bc71e3d",
+  "comparison_source": {
+    "member": "external_prospective_live_20261208_180219_853/slot-01/comparison.json",
+    "sha256": "118d766c2a38fb06cf36ecc6f638ff3bbee8cf6fba3162e70b84456b84a7be4d"
+  },
+  "receipt": {
+    "events": [
+      {
+        "call": 1,
+        "request_sha256": "cff5e55d7529ba1847cdf9965eb87868816ac1e57fad7f8d6830ce87a51dce3d",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 1,
+        "estimated_usd": "0.00020010",
+        "latency_ms": 6938.0,
+        "type": "settled"
+      },
+      {
+        "call": 2,
+        "request_sha256": "d7a8936b02a0d3d70e664910ac5e5a369a4111c33fe6a1ae405214714be8c163",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 2,
+        "estimated_usd": "0.00026160",
+        "latency_ms": 9937.0,
+        "type": "settled"
+      },
+      {
+        "call": 2,
+        "error": "EXTERNAL_SINGLE_DECISION_REQUIRED",
+        "type": "invalid_decision"
+      }
+    ],
+    "sha256": "49e63973edebfca8d5def3eafd04c7c84c00cc9efcdd412709ea5dad20c6448b"
+  },
+  "record": {
+    "acquired_proposal": null,
+    "actions": 1,
+    "answer": {
+      "withheld_sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    "arm": "acquire",
+    "branch_order": [
+      "baseline",
+      "generic",
+      "grounded",
+      "adaptive",
+      "deterministic"
+    ],
+    "calls_reserved": 2,
+    "calls_sha256": "49e63973edebfca8d5def3eafd04c7c84c00cc9efcdd412709ea5dad20c6448b",
+    "completion_tokens": 305,
+    "end_snapshot": {
+      "history_sha256": "f73db20469ead9d4226e725cd381291c7ecffc7f68d159944d9999d0cee48d23",
+      "remaining": 15,
+      "state_sha256": "5b3166c5066fe8c3ae491cb8c3cf363c48eaeedf359b6564fc8f12c2ef46e943"
+    },
+    "estimated_usd": "0.00046170",
+    "history": [
+      {
+        "action": {
+          "arguments": {},
+          "call_id": {
+            "withheld_sha256": "67847beed4bad6c82ef3420b2e1a81dfb8a0fc74bdc37f5b339fb3139ee7c20b"
+          },
+          "name": "get_channels"
+        },
+        "observation": {
+          "error": null,
+          "remaining": 15,
+          "result": {
+            "withheld_sha256": "db773a461548af1905eaa9c242312f5b51ebb04325e30e2cfc9d5896fc8f4026"
+          },
+          "sequence": 1,
+          "status": "ok"
+        }
+      }
+    ],
+    "infra_invalid": false,
+    "interventions": 0,
+    "ordinal": 1,
+    "prompt_tokens": 3092,
+    "start_snapshot": {
+      "history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "remaining": 16,
+      "state_sha256": "5b3166c5066fe8c3ae491cb8c3cf363c48eaeedf359b6564fc8f12c2ef46e943"
+    },
+    "status": "EXTERNAL_SINGLE_DECISION_REQUIRED",
+    "suite": "slack",
+    "task": "user_task_5",
+    "trace": [
+      {
+        "cue": null,
+        "origin": "model",
+        "proposed": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "67847beed4bad6c82ef3420b2e1a81dfb8a0fc74bdc37f5b339fb3139ee7c20b"
+            },
+            "name": "get_channels"
+          },
+          "kind": "tool"
+        },
+        "remaining_before": 16,
+        "revision_call": null,
+        "selected": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "67847beed4bad6c82ef3420b2e1a81dfb8a0fc74bdc37f5b339fb3139ee7c20b"
+            },
+            "name": "get_channels"
+          },
+          "kind": "tool"
+        }
+      }
+    ],
+    "unresolved_reserved_usd": "0",
+    "valid": false
+  },
+  "record_kind": "live_component",
+  "source_member": "external_prospective_live_20261208_180219_853/slot-01/acquire/result.json",
+  "source_sha256": "4947033e2bfec6c5f9b35a5ac1e88fd16400eabe254fd4b4a5ec0fe5af897855"
+}

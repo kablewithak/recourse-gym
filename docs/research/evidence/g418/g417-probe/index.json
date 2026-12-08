@@ -1,0 +1,22 @@
+{
+  "records": [],
+  "schedule": {
+    "orders": {},
+    "source_member": "external_structured_probe_20261208_212834_417/plan.json",
+    "source_sha256": "c3f69392f3705eb6ce185787727faa16bcec9a70284ca69bf82c222b17e00676"
+  },
+  "summary": {
+    "aggregate_exposure_usd": "4.54308544",
+    "calls_reserved": 2,
+    "checks": {
+      "exact_read_proposal": true,
+      "read_succeeded": true,
+      "terminal_answer": true
+    },
+    "error": null,
+    "estimated_usd": "0.00016280",
+    "settled_responses": 2,
+    "unresolved_usd": "0",
+    "valid": true
+  }
+}

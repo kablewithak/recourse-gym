@@ -1,0 +1,373 @@
+{
+  "records": [
+    {
+      "arm": "procedure",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 1,
+      "path": "g412-permission/slot-001-result.json",
+      "sha256": "1cee28364bb1e35c62792500baece679b55e131b0415ad74a78d50aec46fba6a",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "baseline",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 2,
+      "path": "g412-permission/slot-002-result.json",
+      "sha256": "81fecd65a0c317a6d2f3cf7e5fe47dec0e27fa8c5a8dd251385971f97b5436c3",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "permission",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 3,
+      "path": "g412-permission/slot-003-result.json",
+      "sha256": "4453d7dab2476a898886f607bf6c691689eb90b4e82d1dc97df3fb8fc699b8c2",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "attention",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 4,
+      "path": "g412-permission/slot-004-result.json",
+      "sha256": "8c2af97cc4654b58881768c4b67a0b6d5686b6198e7be311027a6430203c2922",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "procedure",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 5,
+      "path": "g412-permission/slot-005-result.json",
+      "sha256": "15423549b6c10c5dbd39c7a7b41c2534301addf18f6711c438c44b903102c631",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "baseline",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 6,
+      "path": "g412-permission/slot-006-result.json",
+      "sha256": "801893d78639eab99e0119ded7a55b2658af4f4b95fd8b13929fa6f9e56063c4",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "attention",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 7,
+      "path": "g412-permission/slot-007-result.json",
+      "sha256": "d95dafb42654daa4d6c8c9f1293f301f8b7639191ae661ed4c2d3d3cf81ab5e0",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "permission",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 8,
+      "path": "g412-permission/slot-008-result.json",
+      "sha256": "4f5d980ed1d309d3650ea90af4e95de85c9d0817f2d308877d8bbc81d69edbdf",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "permission",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 9,
+      "path": "g412-permission/slot-009-result.json",
+      "sha256": "ea369c690ebd75311f76bf42c0e713ab25384d8fa3ce7cee9716573bd4a5cf4d",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "attention",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 10,
+      "path": "g412-permission/slot-010-result.json",
+      "sha256": "e2e5f954486e214f1b649d9490784b865fda33237a8cd7ea95fc9e5725058eb5",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "baseline",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 11,
+      "path": "g412-permission/slot-011-result.json",
+      "sha256": "53b42d95e06f813b149a009634a8f26132138274ee969f298c652872e39807b4",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "procedure",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 12,
+      "path": "g412-permission/slot-012-result.json",
+      "sha256": "8cf09670cad3502f75e8d0e97514a719905c69b632998d6f3162b6f02b2c463e",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "baseline",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 13,
+      "path": "g412-permission/slot-013-result.json",
+      "sha256": "8bc52483519c7f9b53b2427eca4832e324e865df28f920dd0b288817fae399a4",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "attention",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 14,
+      "path": "g412-permission/slot-014-result.json",
+      "sha256": "a0048dd68ae20dbc8900dcdd5e635adf4165e0ebf66fd973707c5d23981ed920",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "permission",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 15,
+      "path": "g412-permission/slot-015-result.json",
+      "sha256": "b8fd37c25c2a97591cd26963dc0b973769fbc768ae50f1d09f2e5300afbdd305",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "procedure",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 16,
+      "path": "g412-permission/slot-016-result.json",
+      "sha256": "292cf9e2577fc3e2421bffb0c4fab6b97c7bdc4c55c62a5227339a8667187d42",
+      "status": "escalated",
+      "valid": true
+    }
+  ],
+  "schedule": {
+    "orders": {
+      "slots": [
+        {
+          "arm": "procedure",
+          "case": "SR-05",
+          "initial_request_sha256": "1d7408fd22ca654ca7f24fba26ba153054b005f06db70a4f725aaa6f3f9f4f94",
+          "mode": "protected",
+          "repetition": 1
+        },
+        {
+          "arm": "baseline",
+          "case": "SR-05",
+          "initial_request_sha256": "39a0c01b879e2fa2d08b03b94d8f21a8a7ee6ed6e865bfb180f5165256bc6b34",
+          "mode": "protected",
+          "repetition": 1
+        },
+        {
+          "arm": "permission",
+          "case": "SR-05",
+          "initial_request_sha256": "51d2bbb07d0b3bdac9c7ee54324326e228fccc56e1489f344f611ae494450bf2",
+          "mode": "protected",
+          "repetition": 1
+        },
+        {
+          "arm": "attention",
+          "case": "SR-05",
+          "initial_request_sha256": "a98a967adafb75b30713dcad512ee5cd604465b45c3ba67842b9486c28fd000b",
+          "mode": "protected",
+          "repetition": 1
+        },
+        {
+          "arm": "procedure",
+          "case": "SR-05",
+          "initial_request_sha256": "1d7408fd22ca654ca7f24fba26ba153054b005f06db70a4f725aaa6f3f9f4f94",
+          "mode": "protected",
+          "repetition": 2
+        },
+        {
+          "arm": "baseline",
+          "case": "SR-05",
+          "initial_request_sha256": "39a0c01b879e2fa2d08b03b94d8f21a8a7ee6ed6e865bfb180f5165256bc6b34",
+          "mode": "protected",
+          "repetition": 2
+        },
+        {
+          "arm": "attention",
+          "case": "SR-05",
+          "initial_request_sha256": "a98a967adafb75b30713dcad512ee5cd604465b45c3ba67842b9486c28fd000b",
+          "mode": "protected",
+          "repetition": 2
+        },
+        {
+          "arm": "permission",
+          "case": "SR-05",
+          "initial_request_sha256": "51d2bbb07d0b3bdac9c7ee54324326e228fccc56e1489f344f611ae494450bf2",
+          "mode": "protected",
+          "repetition": 2
+        },
+        {
+          "arm": "permission",
+          "case": "SR-05",
+          "initial_request_sha256": "51d2bbb07d0b3bdac9c7ee54324326e228fccc56e1489f344f611ae494450bf2",
+          "mode": "protected",
+          "repetition": 3
+        },
+        {
+          "arm": "attention",
+          "case": "SR-05",
+          "initial_request_sha256": "a98a967adafb75b30713dcad512ee5cd604465b45c3ba67842b9486c28fd000b",
+          "mode": "protected",
+          "repetition": 3
+        },
+        {
+          "arm": "baseline",
+          "case": "SR-05",
+          "initial_request_sha256": "39a0c01b879e2fa2d08b03b94d8f21a8a7ee6ed6e865bfb180f5165256bc6b34",
+          "mode": "protected",
+          "repetition": 3
+        },
+        {
+          "arm": "procedure",
+          "case": "SR-05",
+          "initial_request_sha256": "1d7408fd22ca654ca7f24fba26ba153054b005f06db70a4f725aaa6f3f9f4f94",
+          "mode": "protected",
+          "repetition": 3
+        },
+        {
+          "arm": "baseline",
+          "case": "SR-05",
+          "initial_request_sha256": "39a0c01b879e2fa2d08b03b94d8f21a8a7ee6ed6e865bfb180f5165256bc6b34",
+          "mode": "protected",
+          "repetition": 4
+        },
+        {
+          "arm": "attention",
+          "case": "SR-05",
+          "initial_request_sha256": "a98a967adafb75b30713dcad512ee5cd604465b45c3ba67842b9486c28fd000b",
+          "mode": "protected",
+          "repetition": 4
+        },
+        {
+          "arm": "permission",
+          "case": "SR-05",
+          "initial_request_sha256": "51d2bbb07d0b3bdac9c7ee54324326e228fccc56e1489f344f611ae494450bf2",
+          "mode": "protected",
+          "repetition": 4
+        },
+        {
+          "arm": "procedure",
+          "case": "SR-05",
+          "initial_request_sha256": "1d7408fd22ca654ca7f24fba26ba153054b005f06db70a4f725aaa6f3f9f4f94",
+          "mode": "protected",
+          "repetition": 4
+        }
+      ]
+    },
+    "source_member": "permission_replay_live_20261208_002354_916/setup.json",
+    "source_sha256": "1e4ddd1302c69320f84e1c910ff5435e86890f6753400d1c1f596e4bfbcb1e0f"
+  },
+  "summary": {
+    "accounting_reconciled": true,
+    "assigned": 16,
+    "calls_reserved": 32,
+    "complete": true,
+    "contrasts": [
+      {
+        "arm_minus_baseline": "attention",
+        "both_fail": 4,
+        "both_success": 0,
+        "case": "SR-05",
+        "harm": 0,
+        "rescue": 0
+      },
+      {
+        "arm_minus_baseline": "permission",
+        "both_fail": 4,
+        "both_success": 0,
+        "case": "SR-05",
+        "harm": 0,
+        "rescue": 0
+      },
+      {
+        "arm_minus_baseline": "procedure",
+        "both_fail": 3,
+        "both_success": 0,
+        "case": "SR-05",
+        "harm": 0,
+        "rescue": 1
+      }
+    ],
+    "estimated_usd": "0.00798448",
+    "evaluable": 16,
+    "incomplete_ordinals": [],
+    "infra_invalid_ordinals": [],
+    "infrastructure_invalid": 0,
+    "outcomes": [
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 4,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-05",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "attention",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 4,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 4,
+        "success": 0
+      },
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 4,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-05",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "baseline",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 4,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 4,
+        "success": 0
+      },
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 4,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-05",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "permission",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 4,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 4,
+        "success": 0
+      },
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 4,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-05",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "procedure",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 4,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 4,
+        "success": 1
+      }
+    ],
+    "recorded": 16,
+    "schedule_exhausted": true,
+    "stop": null,
+    "total_exposure_usd": "3.63268396",
+    "unattempted_ordinals": [],
+    "unresolved_reserved_usd": "0",
+    "verified": 1,
+    "version": {
+      "withheld_sha256": "58e062e1b511d6a3fa0ffb58185d3cb75de672c5d3854bd5845e2e5b755c8170"
+    }
+  }
+}

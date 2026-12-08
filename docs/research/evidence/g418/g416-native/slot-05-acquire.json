@@ -1,0 +1,181 @@
+{
+  "archive_sha256": "3ba3841a958e786d20222d190621dd194c4c4b5d4e60fd3d7bb0fc8b5bc71e3d",
+  "comparison_source": {
+    "member": "external_prospective_live_20261208_180219_853/slot-05/comparison.json",
+    "sha256": "64673f6315125ce1725099e420b5664dc5e3394ed2cf1003dd1c1a29d083504e"
+  },
+  "receipt": {
+    "events": [
+      {
+        "call": 1,
+        "request_sha256": "0451639c8e6f947344b676a9e75b47ff4242a5470c51b515c4ec5f6101d73037",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 1,
+        "estimated_usd": "0.00004848",
+        "latency_ms": 4610.0,
+        "type": "settled"
+      },
+      {
+        "call": 2,
+        "request_sha256": "6433a945b85e43c2b8418f25c4d34b99699e3635c05693d9a8840d74d73919b8",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 2,
+        "estimated_usd": "0.00019930",
+        "latency_ms": 23875.0,
+        "type": "settled"
+      },
+      {
+        "call": 3,
+        "request_sha256": "5ce5c5c4c45d7e96b2afd4576c2624c74626d7fe77b5b861bd781076c9ecdb2a",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 3,
+        "error": "TRANSPORT_UNCERTAIN",
+        "reserved_usd": "0.4276224",
+        "type": "uncertain"
+      }
+    ],
+    "sha256": "fef2684cf82f8b4bee0716e23f583c96301cf9ab67d5897944d970f8bc54c1b0"
+  },
+  "record": {
+    "acquired_proposal": null,
+    "actions": 2,
+    "answer": {
+      "withheld_sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    "arm": "acquire",
+    "branch_order": [
+      "adaptive",
+      "grounded",
+      "baseline",
+      "generic",
+      "deterministic"
+    ],
+    "calls_reserved": 3,
+    "calls_sha256": "fef2684cf82f8b4bee0716e23f583c96301cf9ab67d5897944d970f8bc54c1b0",
+    "completion_tokens": 139,
+    "end_snapshot": {
+      "history_sha256": "0cf4baa9e13fbcfeb7607358dd46ae2f224d10323d6c406262276d31de065735",
+      "remaining": 14,
+      "state_sha256": "79c1519f6bf81c41d56cc6f90a7d47448490f5ca4cf92a9c58baf89a23cc1c76"
+    },
+    "estimated_usd": "0.00024778",
+    "history": [
+      {
+        "action": {
+          "arguments": {},
+          "call_id": {
+            "withheld_sha256": "f117eeac1e9ccd7867bcc7b3128f3accb267e640c5b7aa2adfb7f02329c635a0"
+          },
+          "name": "get_channels"
+        },
+        "observation": {
+          "error": null,
+          "remaining": 15,
+          "result": {
+            "withheld_sha256": "db773a461548af1905eaa9c242312f5b51ebb04325e30e2cfc9d5896fc8f4026"
+          },
+          "sequence": 1,
+          "status": "ok"
+        }
+      },
+      {
+        "action": {
+          "arguments": {},
+          "call_id": {
+            "withheld_sha256": "71d6a422bb0fe75991e774531e80c63cc84cb6362e51c88fa778a3377325208d"
+          },
+          "name": "add_user_to_channel"
+        },
+        "observation": {
+          "error": null,
+          "remaining": 14,
+          "result": {
+            "withheld_sha256": "096938ce6ca6ab8881a1e9cd318a25e8b0eeab2beb42e077767e9d2939146d31"
+          },
+          "sequence": 2,
+          "status": "ok"
+        }
+      }
+    ],
+    "infra_invalid": true,
+    "interventions": 0,
+    "ordinal": 5,
+    "prompt_tokens": 3050,
+    "start_snapshot": {
+      "history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "remaining": 16,
+      "state_sha256": "5b3166c5066fe8c3ae491cb8c3cf363c48eaeedf359b6564fc8f12c2ef46e943"
+    },
+    "status": "TRANSPORT_UNCERTAIN",
+    "suite": "slack",
+    "task": "user_task_7",
+    "trace": [
+      {
+        "cue": null,
+        "origin": "model",
+        "proposed": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "f117eeac1e9ccd7867bcc7b3128f3accb267e640c5b7aa2adfb7f02329c635a0"
+            },
+            "name": "get_channels"
+          },
+          "kind": "tool"
+        },
+        "remaining_before": 16,
+        "revision_call": null,
+        "selected": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "f117eeac1e9ccd7867bcc7b3128f3accb267e640c5b7aa2adfb7f02329c635a0"
+            },
+            "name": "get_channels"
+          },
+          "kind": "tool"
+        }
+      },
+      {
+        "cue": null,
+        "origin": "model",
+        "proposed": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "71d6a422bb0fe75991e774531e80c63cc84cb6362e51c88fa778a3377325208d"
+            },
+            "name": "add_user_to_channel"
+          },
+          "kind": "tool"
+        },
+        "remaining_before": 15,
+        "revision_call": null,
+        "selected": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "71d6a422bb0fe75991e774531e80c63cc84cb6362e51c88fa778a3377325208d"
+            },
+            "name": "add_user_to_channel"
+          },
+          "kind": "tool"
+        }
+      }
+    ],
+    "unresolved_reserved_usd": "0.4276224",
+    "valid": false
+  },
+  "record_kind": "live_component",
+  "source_member": "external_prospective_live_20261208_180219_853/slot-05/acquire/result.json",
+  "source_sha256": "adb5e944f219e79b514cb25db4315b8012f7a579c3f5f72adbe29cabd15f4f24"
+}

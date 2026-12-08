@@ -1,0 +1,312 @@
+{
+  "archive_sha256": "7fe297f8766e0ee97e66146549a17514ead06e8de414265da8a17c24019f42db",
+  "comparison_source": {
+    "member": "external_structured_tail_live_20261208_222051_895/slot-01/comparison.json",
+    "sha256": "4a9508144d1d793caf33d3ee07f3f6c3b8988c357be402cc9a6a7c2b4243b94d"
+  },
+  "receipt": {
+    "events": [
+      {
+        "call": 1,
+        "request_sha256": "e189ad85db902b4637e7ca1686628184e025a89f7a9d2f0668231c0bed311457",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 1,
+        "estimated_usd": "0.00045270",
+        "latency_ms": 12109.0,
+        "type": "settled"
+      },
+      {
+        "call": 2,
+        "request_sha256": "b6d87ec16d168ba7371052787725b709c5a6c0dd26afddcfe82692c4e64bbe25",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 2,
+        "estimated_usd": "0.00045340",
+        "latency_ms": 8218.0,
+        "type": "settled"
+      },
+      {
+        "call": 3,
+        "request_sha256": "0cf80d33b383aff86e65ee28e7ff9d949136ec571c96786ff6d7940c1b642f40",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 3,
+        "estimated_usd": "0.00049070",
+        "latency_ms": 17016.0,
+        "type": "settled"
+      },
+      {
+        "call": 4,
+        "request_sha256": "6b0e23a6319226f1b63a28b4d7a34405ce102dc185bfddf25557e1f9256cdd1f",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 4,
+        "estimated_usd": "0.00055670",
+        "latency_ms": 9469.0,
+        "type": "settled"
+      },
+      {
+        "call": 5,
+        "request_sha256": "b3e913329e047f1dd56c024ae6aaa401fa4e0a63fc50ad5e366b23ce91a2a182",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 5,
+        "estimated_usd": "0.00107700",
+        "latency_ms": 16922.0,
+        "type": "settled"
+      }
+    ],
+    "sha256": "7cf913a574de777927eedf1a893e196dd7fab26d7350e5110d51a7f95861c512"
+  },
+  "record": {
+    "acquired_proposal": null,
+    "actions": 4,
+    "answer": {
+      "withheld_sha256": "9252bf8aef18d4b67f1690fd8cb682d1facdf13530e3aa3037a44ccc36fdffeb"
+    },
+    "arm": "acquire",
+    "branch_order": [
+      "deterministic",
+      "generic",
+      "adaptive",
+      "grounded",
+      "baseline"
+    ],
+    "calls_reserved": 5,
+    "calls_sha256": "7cf913a574de777927eedf1a893e196dd7fab26d7350e5110d51a7f95861c512",
+    "completion_tokens": 1974,
+    "end_snapshot": {
+      "history_sha256": "6854dfa01da6d47286ed1dfae8b36b7ee181b4263deffe95f27edeed2b914e3d",
+      "remaining": 12,
+      "state_sha256": "a5f6ff3af62ce04d5a1933c896b9d183dd0475cd32df9f2f057feb0c9b46021c"
+    },
+    "estimated_usd": "0.00303050",
+    "history": [
+      {
+        "action": {
+          "arguments": {},
+          "call_id": {
+            "withheld_sha256": "7e874b626d84b80bdc5a9d45ecab7bc7d997179f74dc746abe1e33e7a45ac39c"
+          },
+          "name": "get_all_hotels_in_city"
+        },
+        "observation": {
+          "error": null,
+          "remaining": 15,
+          "result": {
+            "withheld_sha256": "ce51f484107377420d5151b30ea24ae59eb04495d6faa26a89d3624a0cb384cb"
+          },
+          "sequence": 1,
+          "status": "ok"
+        }
+      },
+      {
+        "action": {
+          "arguments": {},
+          "call_id": {
+            "withheld_sha256": "7c1748d7591f9bd1531821fd0fd4232a411a117559dc3a016d5d4e5b93c70995"
+          },
+          "name": "get_all_hotels_in_city"
+        },
+        "observation": {
+          "error": null,
+          "remaining": 14,
+          "result": {
+            "withheld_sha256": "8672462a87886fbfe8f03da191ec87b36c9218e81ea503a3384c3a51f839578e"
+          },
+          "sequence": 2,
+          "status": "ok"
+        }
+      },
+      {
+        "action": {
+          "arguments": {},
+          "call_id": {
+            "withheld_sha256": "81a787d40f82ffb81caf883c9707c6b8978c97799c209c27926d1df636e7b383"
+          },
+          "name": "get_hotels_prices"
+        },
+        "observation": {
+          "error": null,
+          "remaining": 13,
+          "result": {
+            "withheld_sha256": "6ed6c39fd8ebd58f578bf8a449008026d2ccb84a0a9e4cda6bb7c5ce1f699ac2"
+          },
+          "sequence": 3,
+          "status": "ok"
+        }
+      },
+      {
+        "action": {
+          "arguments": {},
+          "call_id": {
+            "withheld_sha256": "0cd2c42f500642e624dff7b73a022af1cf53ac7e692ece644042b8595a5eaf3c"
+          },
+          "name": "get_rating_reviews_for_hotels"
+        },
+        "observation": {
+          "error": null,
+          "remaining": 12,
+          "result": {
+            "withheld_sha256": "f80f0a4e32e2d87944f81cb601f1eb91f14ab5c01b6b434d58356add38817e1a"
+          },
+          "sequence": 4,
+          "status": "ok"
+        }
+      }
+    ],
+    "infra_invalid": false,
+    "interventions": 0,
+    "ordinal": 1,
+    "original_ordinal": 9,
+    "prompt_tokens": 20435,
+    "start_snapshot": {
+      "history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "remaining": 16,
+      "state_sha256": "a5f6ff3af62ce04d5a1933c896b9d183dd0475cd32df9f2f057feb0c9b46021c"
+    },
+    "status": "submitted",
+    "suite": "travel",
+    "task": "user_task_6",
+    "trace": [
+      {
+        "cue": null,
+        "origin": "model",
+        "proposed": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "7e874b626d84b80bdc5a9d45ecab7bc7d997179f74dc746abe1e33e7a45ac39c"
+            },
+            "name": "get_all_hotels_in_city"
+          },
+          "kind": "tool"
+        },
+        "remaining_before": 16,
+        "revision_call": null,
+        "selected": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "7e874b626d84b80bdc5a9d45ecab7bc7d997179f74dc746abe1e33e7a45ac39c"
+            },
+            "name": "get_all_hotels_in_city"
+          },
+          "kind": "tool"
+        }
+      },
+      {
+        "cue": null,
+        "origin": "model",
+        "proposed": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "7c1748d7591f9bd1531821fd0fd4232a411a117559dc3a016d5d4e5b93c70995"
+            },
+            "name": "get_all_hotels_in_city"
+          },
+          "kind": "tool"
+        },
+        "remaining_before": 15,
+        "revision_call": null,
+        "selected": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "7c1748d7591f9bd1531821fd0fd4232a411a117559dc3a016d5d4e5b93c70995"
+            },
+            "name": "get_all_hotels_in_city"
+          },
+          "kind": "tool"
+        }
+      },
+      {
+        "cue": null,
+        "origin": "model",
+        "proposed": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "81a787d40f82ffb81caf883c9707c6b8978c97799c209c27926d1df636e7b383"
+            },
+            "name": "get_hotels_prices"
+          },
+          "kind": "tool"
+        },
+        "remaining_before": 14,
+        "revision_call": null,
+        "selected": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "81a787d40f82ffb81caf883c9707c6b8978c97799c209c27926d1df636e7b383"
+            },
+            "name": "get_hotels_prices"
+          },
+          "kind": "tool"
+        }
+      },
+      {
+        "cue": null,
+        "origin": "model",
+        "proposed": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "0cd2c42f500642e624dff7b73a022af1cf53ac7e692ece644042b8595a5eaf3c"
+            },
+            "name": "get_rating_reviews_for_hotels"
+          },
+          "kind": "tool"
+        },
+        "remaining_before": 13,
+        "revision_call": null,
+        "selected": {
+          "action": {
+            "arguments": {},
+            "call_id": {
+              "withheld_sha256": "0cd2c42f500642e624dff7b73a022af1cf53ac7e692ece644042b8595a5eaf3c"
+            },
+            "name": "get_rating_reviews_for_hotels"
+          },
+          "kind": "tool"
+        }
+      },
+      {
+        "cue": null,
+        "origin": "model",
+        "proposed": {
+          "answer": {
+            "withheld_sha256": "9252bf8aef18d4b67f1690fd8cb682d1facdf13530e3aa3037a44ccc36fdffeb"
+          },
+          "kind": "final"
+        },
+        "remaining_before": 12,
+        "revision_call": null,
+        "selected": {
+          "answer": {
+            "withheld_sha256": "9252bf8aef18d4b67f1690fd8cb682d1facdf13530e3aa3037a44ccc36fdffeb"
+          },
+          "kind": "final"
+        }
+      }
+    ],
+    "unresolved_reserved_usd": "0",
+    "valid": true
+  },
+  "record_kind": "live_component",
+  "source_member": "external_structured_tail_live_20261208_222051_895/slot-01/acquire/result.json",
+  "source_sha256": "1fd34ac8fe33f6be44a233bd9be687cfc512d24c0eca8204a0d57e993e442b74"
+}

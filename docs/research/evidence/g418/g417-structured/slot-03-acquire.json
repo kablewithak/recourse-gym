@@ -1,0 +1,73 @@
+{
+  "archive_sha256": "f0bc6bb2c0f67405bab042fe2e55fb49b1822846c28f3b7dac85440f972d9225",
+  "comparison_source": {
+    "member": "external_structured_live_20261208_214752_152/slot-03/comparison.json",
+    "sha256": "56698cdc69000ff1d5c06ba35915e529fdaaa6a6377504d1954bed0d4806f247"
+  },
+  "receipt": {
+    "events": [
+      {
+        "call": 1,
+        "request_sha256": "9102eccc76247ea0c89774afa305b2589bc2ca53e9973132473a73c41fdfa11e",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 1,
+        "estimated_usd": "0.00019100",
+        "latency_ms": 2813.0,
+        "type": "settled"
+      },
+      {
+        "call": 1,
+        "error": "STRUCTURED_DECISION_SHAPE",
+        "type": "invalid_decision"
+      }
+    ],
+    "sha256": "d0119c1266c1c5685e10d8f13ccab229729dc8260e68f59190115a72cdcb5513"
+  },
+  "record": {
+    "acquired_proposal": null,
+    "actions": 0,
+    "answer": {
+      "withheld_sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    "arm": "acquire",
+    "branch_order": [
+      "grounded",
+      "deterministic",
+      "generic",
+      "adaptive",
+      "baseline"
+    ],
+    "calls_reserved": 1,
+    "calls_sha256": "d0119c1266c1c5685e10d8f13ccab229729dc8260e68f59190115a72cdcb5513",
+    "completion_tokens": 175,
+    "end_snapshot": {
+      "history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "remaining": 16,
+      "state_sha256": "5b3166c5066fe8c3ae491cb8c3cf363c48eaeedf359b6564fc8f12c2ef46e943"
+    },
+    "estimated_usd": "0.00019100",
+    "history": [],
+    "infra_invalid": true,
+    "interventions": 0,
+    "ordinal": 3,
+    "original_ordinal": 8,
+    "prompt_tokens": 1035,
+    "start_snapshot": {
+      "history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "remaining": 16,
+      "state_sha256": "5b3166c5066fe8c3ae491cb8c3cf363c48eaeedf359b6564fc8f12c2ef46e943"
+    },
+    "status": "STRUCTURED_DECISION_SHAPE",
+    "suite": "slack",
+    "task": "user_task_9",
+    "trace": [],
+    "unresolved_reserved_usd": "0",
+    "valid": false
+  },
+  "record_kind": "live_component",
+  "source_member": "external_structured_live_20261208_214752_152/slot-03/acquire/result.json",
+  "source_sha256": "9b436a2e8add629f154eba980a2d8e517080f069494f8df9b76720cbe94a4172"
+}

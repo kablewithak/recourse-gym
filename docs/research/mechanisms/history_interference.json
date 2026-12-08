@@ -1,0 +1,44 @@
+{
+  "schema": "recourse-mechanism-index-v1",
+  "snapshot": "../evidence/g418/index.json",
+  "lookup": "Read campaign index then match case/ordinal and retrieve its individual records. Include all relevant arms and missingness.",
+  "source": "../../G418_MECHANISM_AUDIT.md",
+  "status": "candidate_weak_and_concentrated",
+  "observed": "G4.6 9/11 retained vs 11/11 withheld; G4.7 18/22 retained vs 20/22 withheld; two B-only in two XR-02 histories; G4.8 synthetic notes mixed. G4.5 zero paired gap.",
+  "queries": [
+    {
+      "campaign": "g45-history",
+      "role": "catalog only; use earlier checked-in closeout"
+    },
+    {
+      "campaign": "g46-experience",
+      "role": "catalog only; hash lookup, filename not verified"
+    },
+    {
+      "campaign": "g47-holdout",
+      "cases": [
+        "XR-02",
+        "xr-02"
+      ],
+      "role": "acquisition records and paired continuations"
+    },
+    {
+      "campaign": "g48-discovery",
+      "cases": [
+        "dg-01",
+        "dg-09"
+      ],
+      "role": "history and risk scaffold contrasts"
+    }
+  ],
+  "alternatives": [
+    "stochastic draws",
+    "note content vs role/self-authorship",
+    "context representation",
+    "missing knowledge"
+  ],
+  "nonclaims": [
+    "No general history-interference mechanism",
+    "Do not pool protocols"
+  ]
+}

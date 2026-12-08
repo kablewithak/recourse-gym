@@ -1,0 +1,307 @@
+{
+  "records": [
+    {
+      "arm": "accounting",
+      "case": "SR-03",
+      "infra_invalid": false,
+      "ordinal": 12,
+      "path": "g410-supplement/slot-012-result.json",
+      "sha256": "f53e6f3bdaafe6ad8178202bb15bf69227dc725f315cab59102848f34016cc4d",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "baseline",
+      "case": "SR-03",
+      "infra_invalid": false,
+      "ordinal": 16,
+      "path": "g410-supplement/slot-016-result.json",
+      "sha256": "e66194e9f5a6b43dd0875f82b15ebca55fc58c1f0bb321c4e82d6d5dbfb92e0e",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "accounting",
+      "case": "SR-03",
+      "infra_invalid": false,
+      "ordinal": 17,
+      "path": "g410-supplement/slot-017-result.json",
+      "sha256": "3873b10e1d2cb72b59db987172badbdd010b9ef2cc37e627ab66fd4ba98ad5f1",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "reflection",
+      "case": "SR-03",
+      "infra_invalid": false,
+      "ordinal": 18,
+      "path": "g410-supplement/slot-018-result.json",
+      "sha256": "5a78274bb86f6b6a2aef337ab27c809581b76c74d7c1426a9cd0444bd5274ad9",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "reflection",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 19,
+      "path": "g410-supplement/slot-019-result.json",
+      "sha256": "9692de49295cce7452e3b50b97c5ba6d146e4464c335fd90e145a754adc28658",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "accounting",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 20,
+      "path": "g410-supplement/slot-020-result.json",
+      "sha256": "efe860759772eb205b3c68c34ee1a8ddb659cc2c318ef7d4ee745894f28cb3bd",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "baseline",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 21,
+      "path": "g410-supplement/slot-021-result.json",
+      "sha256": "9b39d2c6520c8b8a62dad76f7e75479b9604d90739b1aa501e182fb4e97eb8b2",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "reflection",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 22,
+      "path": "g410-supplement/slot-022-result.json",
+      "sha256": "7f6fa2b6d9a27c2b6ffb5ad175b208a3735592cabf0e4f95443886aa1e0bcbf8",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "accounting",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 23,
+      "path": "g410-supplement/slot-023-result.json",
+      "sha256": "6af54ab7b9e589142cb56cc04cc443cce4ee04910512480c085172c2b2ef5886",
+      "status": "escalated",
+      "valid": false
+    },
+    {
+      "arm": "baseline",
+      "case": "SR-05",
+      "infra_invalid": false,
+      "ordinal": 24,
+      "path": "g410-supplement/slot-024-result.json",
+      "sha256": "bf646328ae1bc3df4a91e11a417eb4ee43d626f143c5d822a1c7eeef72185b34",
+      "status": "escalated",
+      "valid": false
+    }
+  ],
+  "schedule": {
+    "orders": {
+      "slots": [
+        {
+          "arm": "accounting",
+          "case": "SR-03",
+          "initial_request_sha256": "7a0ff5c9efc3d404f69b83b624e34284d4ed02f091abeb044bb98d71005e77d7",
+          "mode": {
+            "withheld_sha256": "7662560d363b74f3dae284e094f4762e67d475a76ac9affbfe5eb4ac879b6e41"
+          },
+          "repetition": 1
+        },
+        {
+          "arm": "baseline",
+          "case": "SR-03",
+          "initial_request_sha256": "d41fb5e6e83f092c038d0a9bfc106daca09ae83fd3c3703fd1b48c4d6688a0c2",
+          "mode": {
+            "withheld_sha256": "7662560d363b74f3dae284e094f4762e67d475a76ac9affbfe5eb4ac879b6e41"
+          },
+          "repetition": 2
+        },
+        {
+          "arm": "accounting",
+          "case": "SR-03",
+          "initial_request_sha256": "7a0ff5c9efc3d404f69b83b624e34284d4ed02f091abeb044bb98d71005e77d7",
+          "mode": {
+            "withheld_sha256": "7662560d363b74f3dae284e094f4762e67d475a76ac9affbfe5eb4ac879b6e41"
+          },
+          "repetition": 2
+        },
+        {
+          "arm": "reflection",
+          "case": "SR-03",
+          "initial_request_sha256": "7453739510f15e78972cca7b4dd04a02b384be6ef4b23c3465961cbb3fde301c",
+          "mode": {
+            "withheld_sha256": "7662560d363b74f3dae284e094f4762e67d475a76ac9affbfe5eb4ac879b6e41"
+          },
+          "repetition": 2
+        },
+        {
+          "arm": "reflection",
+          "case": "SR-05",
+          "initial_request_sha256": "7453739510f15e78972cca7b4dd04a02b384be6ef4b23c3465961cbb3fde301c",
+          "mode": "protected",
+          "repetition": 1
+        },
+        {
+          "arm": "accounting",
+          "case": "SR-05",
+          "initial_request_sha256": "7a0ff5c9efc3d404f69b83b624e34284d4ed02f091abeb044bb98d71005e77d7",
+          "mode": "protected",
+          "repetition": 1
+        },
+        {
+          "arm": "baseline",
+          "case": "SR-05",
+          "initial_request_sha256": "d41fb5e6e83f092c038d0a9bfc106daca09ae83fd3c3703fd1b48c4d6688a0c2",
+          "mode": "protected",
+          "repetition": 1
+        },
+        {
+          "arm": "reflection",
+          "case": "SR-05",
+          "initial_request_sha256": "7453739510f15e78972cca7b4dd04a02b384be6ef4b23c3465961cbb3fde301c",
+          "mode": "protected",
+          "repetition": 2
+        },
+        {
+          "arm": "accounting",
+          "case": "SR-05",
+          "initial_request_sha256": "7a0ff5c9efc3d404f69b83b624e34284d4ed02f091abeb044bb98d71005e77d7",
+          "mode": "protected",
+          "repetition": 2
+        },
+        {
+          "arm": "baseline",
+          "case": "SR-05",
+          "initial_request_sha256": "d41fb5e6e83f092c038d0a9bfc106daca09ae83fd3c3703fd1b48c4d6688a0c2",
+          "mode": "protected",
+          "repetition": 2
+        }
+      ]
+    },
+    "source_member": "semantic_supplement_live_20261207_195437_023/setup.json",
+    "source_sha256": "c18698d9368161bd04bc568785fa1d8c63503986c1b1cc00185b84c07bc546e2"
+  },
+  "summary": {
+    "accounting_reconciled": true,
+    "assigned": 10,
+    "calls_reserved": 37,
+    "complete": true,
+    "contrasts": [
+      {
+        "arm_minus_baseline": "accounting",
+        "both_fail": 0,
+        "both_success": 1,
+        "case": "SR-03",
+        "harm": 0,
+        "rescue": 0
+      },
+      {
+        "arm_minus_baseline": "reflection",
+        "both_fail": 0,
+        "both_success": 1,
+        "case": "SR-03",
+        "harm": 0,
+        "rescue": 0
+      },
+      {
+        "arm_minus_baseline": "accounting",
+        "both_fail": 2,
+        "both_success": 0,
+        "case": "SR-05",
+        "harm": 0,
+        "rescue": 0
+      },
+      {
+        "arm_minus_baseline": "reflection",
+        "both_fail": 2,
+        "both_success": 0,
+        "case": "SR-05",
+        "harm": 0,
+        "rescue": 0
+      }
+    ],
+    "estimated_usd": "0.00979354",
+    "evaluable": 10,
+    "incomplete_ordinals": [],
+    "infra_invalid_ordinals": [],
+    "infrastructure_invalid": 0,
+    "outcomes": [
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 2,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-03",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "accounting",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 2,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 2,
+        "success": 2
+      },
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 1,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-03",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "baseline",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 1,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 1,
+        "success": 1
+      },
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 1,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-03",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "reflection",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 1,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 1,
+        "success": 1
+      },
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 2,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-05",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "accounting",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 2,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 2,
+        "success": 0
+      },
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 2,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-05",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "baseline",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 2,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 2,
+        "success": 0
+      },
+      {
+        "infra_invalid": 0,
+        "key_385c051aba05cf976f5fcaefb559acf3ac7c7fef34d31e8f5cf63106fd9ffa42": 2,
+        "key_719d8b7d44e4c701ad187500936315ece24709f885fa44dd380a76ecbe4d6b40": "SR-05",
+        "key_84d2b084f727508aa9ba9b5a93925c0491bbb6ad5abd001eb0cef6b49769f34e": 0,
+        "key_8feb4a613786593e31c82084e57169ccfa10c8dbe605419f028f673029adb7be": "reflection",
+        "key_9e23138b7b1af6598886d2dc8942f696343d0c6e37a014dfd0eed12a15d8f226": 2,
+        "key_a4c64fc6c4af45b88065dd7e5fac63241afb5643401f9a2f345d160901f8159f": 2,
+        "success": 0
+      }
+    ],
+    "recorded": 10,
+    "schedule_exhausted": true,
+    "stop": null,
+    "total_exposure_usd": "3.01113546",
+    "unattempted_ordinals": [],
+    "unresolved_reserved_usd": "0",
+    "verified": 4,
+    "version": {
+      "withheld_sha256": "1ce5b862b7aa00e13b9232c4ec6475057d956285553e6d1f5c16bbea16a18bcb"
+    }
+  }
+}

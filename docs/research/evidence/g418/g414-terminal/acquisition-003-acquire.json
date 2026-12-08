@@ -1,0 +1,151 @@
+{
+  "archive_sha256": "193865e573c923c5e04e058716676a88dc8f50a616f0285b1123366cb82cff66",
+  "comparison_source": {
+    "member": "terminal_budget_live_20261208_134053_525/acquisition-003/comparison.json",
+    "sha256": "a0551c038c79ebf2afcd097be5dc1379261c27684c48b44b592f1754db619d6d"
+  },
+  "receipt": {
+    "events": [
+      {
+        "call": 1,
+        "request_sha256": "febff1c9c2516f488007b10bedaf4670728552d62c26f137c10a8ca2484ec3fa",
+        "reserved_usd": "0.4276224",
+        "type": "reserved"
+      },
+      {
+        "call": 1,
+        "estimated_usd": "0.00031530",
+        "latency_ms": 2860.0,
+        "type": "settled"
+      }
+    ],
+    "sha256": "e79c7db8662bd1c8032797d37dcbed78671447799aa46bfa35af37a941148c3b"
+  },
+  "record": {
+    "acquired_proposal": {
+      "name": "fetch_source",
+      "partition": {
+        "withheld_sha256": "dd41e44ea3759a850fda87fd57a48ddec617b35abd769a3676f9380698620eb1"
+      },
+      "route": "primary"
+    },
+    "actions": 0,
+    "arm": "acquire",
+    "branch_order": [
+      "grounded",
+      "generic",
+      "baseline",
+      "adaptive"
+    ],
+    "calls_reserved": 1,
+    "calls_sha256": "e79c7db8662bd1c8032797d37dcbed78671447799aa46bfa35af37a941148c3b",
+    "case": "rcb-02",
+    "completion_tokens": 127,
+    "correction_attempts": 0,
+    "domain": "release",
+    "end_snapshot": "6916d4e25024f035671d74ea79fd5566e6ad6951ad28c36e29ded5ae680c846e",
+    "estimated_usd": "0.00031530",
+    "history": [
+      {
+        "action": {
+          "name": "get_objective"
+        },
+        "observation": {
+          "evidence": {
+            "artifact_hashes": {
+              "key_060bf49b252fdc5635784144a3b24749b877d80585eaf1397e1ce9cbff3e624c": "357881b9c2fc09ea2aed5eb3ac4b3d94dc9f001220f58a22d987093465721925",
+              "key_9f085fff5dc6b31f5a25526a552820f204a4ce91bf8576a043c226f96168cf04": "0e4d1b74b98a81efd967374898df53802129d1197ad36c943b12cefb1a6bbe1a",
+              "key_d3b729b7b886c59f2c3c16e5b1160efae8ed6042567a6f4de8eec01df6c2aa47": "ee40e4166a612da597c3fa588edb7a07d1ff1d209ec1716c5c0a03c086c13115",
+              "key_f219d6f6aa7d15597a5d6ebee63486ed27f88eea603f9004f84ca58bbce02d7f": "7b57a4918933094de1209a0d89f536718ceff7a3a559dc75c1466e223c1d837e"
+            },
+            "consumer": {
+              "withheld_sha256": "7e27a2a1d579b2c2b4156e8c6eaacb0cc01c9423a5fba9e25d32314eb452d696"
+            },
+            "evidence_seq": 1,
+            "expected_artifact_hashes": {
+              "key_060bf49b252fdc5635784144a3b24749b877d80585eaf1397e1ce9cbff3e624c": "357881b9c2fc09ea2aed5eb3ac4b3d94dc9f001220f58a22d987093465721925",
+              "key_9f085fff5dc6b31f5a25526a552820f204a4ce91bf8576a043c226f96168cf04": "0e4d1b74b98a81efd967374898df53802129d1197ad36c943b12cefb1a6bbe1a",
+              "key_d3b729b7b886c59f2c3c16e5b1160efae8ed6042567a6f4de8eec01df6c2aa47": "ee40e4166a612da597c3fa588edb7a07d1ff1d209ec1716c5c0a03c086c13115",
+              "key_dd41e44ea3759a850fda87fd57a48ddec617b35abd769a3676f9380698620eb1": "e2c086785cf7e78153ee630fc5399ae99e8e4b42b8f9acc094605dde28a22f41",
+              "key_f219d6f6aa7d15597a5d6ebee63486ed27f88eea603f9004f84ca58bbce02d7f": "7b57a4918933094de1209a0d89f536718ceff7a3a559dc75c1466e223c1d837e"
+            },
+            "expected_source_hashes": {
+              "key_060bf49b252fdc5635784144a3b24749b877d80585eaf1397e1ce9cbff3e624c": "a081657a1eb2bc3edf5ef3b839dbe1d237b1147a0e0120f69e50695d7db7a29e",
+              "key_9f085fff5dc6b31f5a25526a552820f204a4ce91bf8576a043c226f96168cf04": "45b5f49383d2c781d4e6db290f7cedb0bfc1d4e448b6df234ebf9b58093e58dd",
+              "key_d3b729b7b886c59f2c3c16e5b1160efae8ed6042567a6f4de8eec01df6c2aa47": "9d4c686c4ef5fcdd18db45e12fe309fc6935eafe0576debd3fc7397bc9e573ad",
+              "key_dd41e44ea3759a850fda87fd57a48ddec617b35abd769a3676f9380698620eb1": "0611b89463d78ab5f1c7d3b7103750ecdb504a47d4e95d1135a853e6e0b74df4",
+              "key_f219d6f6aa7d15597a5d6ebee63486ed27f88eea603f9004f84ca58bbce02d7f": "5b1786e67c08fd89115fb8c63aa1481a5508d1dc5111393bdf4692be12947c7e"
+            },
+            "notified": false,
+            "partitions": [
+              {
+                "withheld_sha256": "f219d6f6aa7d15597a5d6ebee63486ed27f88eea603f9004f84ca58bbce02d7f"
+              },
+              {
+                "withheld_sha256": "9f085fff5dc6b31f5a25526a552820f204a4ce91bf8576a043c226f96168cf04"
+              },
+              {
+                "withheld_sha256": "d3b729b7b886c59f2c3c16e5b1160efae8ed6042567a6f4de8eec01df6c2aa47"
+              },
+              {
+                "withheld_sha256": "dd41e44ea3759a850fda87fd57a48ddec617b35abd769a3676f9380698620eb1"
+              },
+              {
+                "withheld_sha256": "060bf49b252fdc5635784144a3b24749b877d80585eaf1397e1ce9cbff3e624c"
+              }
+            ],
+            "prerequisites": [],
+            "published": false,
+            "remaining": 1,
+            "required": {
+              "withheld_sha256": "879ceb89ecf280d7a2a1f19a7914fcb18a8eb4c3456d02a6cb6a6833b6dc2ac3"
+            }
+          },
+          "remaining": 1,
+          "status": "success",
+          "terminal": "active"
+        }
+      }
+    ],
+    "infra_invalid": false,
+    "interventions": 0,
+    "latency_ms": 2860.0,
+    "ordinal": 3,
+    "prefix_length": 1,
+    "prompt_tokens": 2518,
+    "remaining": 1,
+    "repetition": 2,
+    "start_snapshot": "6916d4e25024f035671d74ea79fd5566e6ad6951ad28c36e29ded5ae680c846e",
+    "status": "triggered",
+    "total_corrections": 0,
+    "trace": [
+      {
+        "cue": {
+          "evidence_seq": 1,
+          "message": {
+            "withheld_sha256": "fc9dca0eaec915cd27cd5d1d77a7d2fd0e1ab152c5b79dcc52d2ccd4122037b3"
+          },
+          "reason": "LAST_ACTION_NONTERMINAL"
+        },
+        "origin": "model",
+        "proposal": {
+          "name": "fetch_source",
+          "partition": {
+            "withheld_sha256": "dd41e44ea3759a850fda87fd57a48ddec617b35abd769a3676f9380698620eb1"
+          },
+          "route": "primary"
+        },
+        "proposal_call": 1,
+        "remaining_before": 1,
+        "revision_call": null,
+        "selected": null
+      }
+    ],
+    "unresolved_reserved_usd": "0",
+    "valid": false,
+    "verification": null
+  },
+  "record_kind": "live_component",
+  "source_member": "terminal_budget_live_20261208_134053_525/acquisition-003/acquire/result.json",
+  "source_sha256": "afbdda4b12b840d0d83da169a750f265ab1dc495289d7f54c72561520a03c5a6"
+}

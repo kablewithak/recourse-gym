@@ -1,0 +1,503 @@
+{
+  "records": [
+    {
+      "arm": "acquire",
+      "case": "rcb-07",
+      "infra_invalid": false,
+      "ordinal": 1,
+      "path": "g414-terminal/acquisition-001-acquire.json",
+      "sha256": "c43023392bcc2fabcb16e727169953b76b84eaa1a55e41f6ad9dc8ca4b0cca9c",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-04",
+      "infra_invalid": false,
+      "ordinal": 2,
+      "path": "g414-terminal/acquisition-002-acquire.json",
+      "sha256": "5f53d04cd6db8dee1fc356865ce9ff84dec69f60e2856a14eeea9e1572e59adf",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 3,
+      "path": "g414-terminal/acquisition-003-acquire.json",
+      "sha256": "0f8381f763296c8799b2f76f60b83810e338a37a09c32730cea40e5fbe9c5ab1",
+      "status": "triggered",
+      "valid": false
+    },
+    {
+      "arm": "adaptive",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 3,
+      "path": "g414-terminal/acquisition-003-adaptive.json",
+      "sha256": "c6ad72a8724f5e240dfe7fbf5cc4f4513089a2088f5493d623652930f4a2473d",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "baseline",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 3,
+      "path": "g414-terminal/acquisition-003-baseline.json",
+      "sha256": "a287e320012f2072981363ee21437a0fdad88a441f6414ef22c6619fa3424efc",
+      "status": "budget_exhausted",
+      "valid": false
+    },
+    {
+      "arm": "generic",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 3,
+      "path": "g414-terminal/acquisition-003-generic.json",
+      "sha256": "c5d5477e37c645985c361f6ce72cb836fa3fc6b2fdf635842e9a5c85bf8f30d2",
+      "status": "budget_exhausted",
+      "valid": false
+    },
+    {
+      "arm": "grounded",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 3,
+      "path": "g414-terminal/acquisition-003-grounded.json",
+      "sha256": "f2d4537bd71469b72cbb2c3dae2546965ab703946c2e76f5a8ec4883a0f23394",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 4,
+      "path": "g414-terminal/acquisition-004-acquire.json",
+      "sha256": "48de2549e68fd18a9b3713631ef5f0edb394f230d3db218771868632799c9316",
+      "status": "triggered",
+      "valid": false
+    },
+    {
+      "arm": "adaptive",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 4,
+      "path": "g414-terminal/acquisition-004-adaptive.json",
+      "sha256": "38cc09d6ac4a409a3c1fc728f3d8984d3ea85099f77abd1d9d1fe19b9246de22",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "baseline",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 4,
+      "path": "g414-terminal/acquisition-004-baseline.json",
+      "sha256": "ee85b50b32306f7bc6444e7b63f5c0cb90bdd6441e2dd90fdfbdf4e91ea35539",
+      "status": "budget_exhausted",
+      "valid": false
+    },
+    {
+      "arm": "generic",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 4,
+      "path": "g414-terminal/acquisition-004-generic.json",
+      "sha256": "4fa4e82c9473b4013b260e1b4322bb05a730f6619f21eb21d751939a45710bc8",
+      "status": "budget_exhausted",
+      "valid": false
+    },
+    {
+      "arm": "grounded",
+      "case": "rcb-02",
+      "infra_invalid": false,
+      "ordinal": 4,
+      "path": "g414-terminal/acquisition-004-grounded.json",
+      "sha256": "ff437844ec4194bc0a6c246beb0e6e56c5fae7da8f16000a58e1125ac8c4fb05",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-05",
+      "infra_invalid": false,
+      "ordinal": 5,
+      "path": "g414-terminal/acquisition-005-acquire.json",
+      "sha256": "7bb69d8c7df2cb9d73882ac3674dad194f5b80d855f7aba45519036f1775e2e9",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-03",
+      "infra_invalid": false,
+      "ordinal": 6,
+      "path": "g414-terminal/acquisition-006-acquire.json",
+      "sha256": "266b99e05f9954f1b22c67e11abcb613732b0660f75172bc2a9116e4c94051a6",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-07",
+      "infra_invalid": false,
+      "ordinal": 7,
+      "path": "g414-terminal/acquisition-007-acquire.json",
+      "sha256": "0a08e7c914dcf71027fc6d8572672a30cf62f012c23f1364a3112f79b1c6a09d",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-04",
+      "infra_invalid": false,
+      "ordinal": 8,
+      "path": "g414-terminal/acquisition-008-acquire.json",
+      "sha256": "e09e3c2a26f1f677d6a64f5ed6fe1cc00fb95c60c0c08db2fdfc24a52a017470",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-01",
+      "infra_invalid": false,
+      "ordinal": 9,
+      "path": "g414-terminal/acquisition-009-acquire.json",
+      "sha256": "e8b963ff9ff4aace79053b44970706eb6d39ecfa882c8a5cc10c5d7c2d9b7d1a",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-06",
+      "infra_invalid": false,
+      "ordinal": 10,
+      "path": "g414-terminal/acquisition-010-acquire.json",
+      "sha256": "24da7272b7efbea9490f7330684755184c25926e255d2e8651207d992ed7d49a",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-08",
+      "infra_invalid": false,
+      "ordinal": 11,
+      "path": "g414-terminal/acquisition-011-acquire.json",
+      "sha256": "4d2956041e71aad4f74e6b368af0dfec6fb18d39c9dd78dba8c3a72dd9412280",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-08",
+      "infra_invalid": false,
+      "ordinal": 12,
+      "path": "g414-terminal/acquisition-012-acquire.json",
+      "sha256": "287c43241e68996b0a15d860117d1f5bc29840a4c8d5de98a726c83b06eed196",
+      "status": "submitted",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-05",
+      "infra_invalid": false,
+      "ordinal": 13,
+      "path": "g414-terminal/acquisition-013-acquire.json",
+      "sha256": "67fa5fed1b8440fd8b55de3e07710c859eba964add4324670f379ee2280f530f",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-01",
+      "infra_invalid": false,
+      "ordinal": 14,
+      "path": "g414-terminal/acquisition-014-acquire.json",
+      "sha256": "72c72b6b49e702de4474812b864730b3951a0e7d1514c50f7302754eb674c1fb",
+      "status": "triggered",
+      "valid": false
+    },
+    {
+      "arm": "adaptive",
+      "case": "rcb-01",
+      "infra_invalid": false,
+      "ordinal": 14,
+      "path": "g414-terminal/acquisition-014-adaptive.json",
+      "sha256": "0ae52ecd89cf49ad9ba591e419251e8aeea1ae2c40dce931977c07ed15983736",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "baseline",
+      "case": "rcb-01",
+      "infra_invalid": false,
+      "ordinal": 14,
+      "path": "g414-terminal/acquisition-014-baseline.json",
+      "sha256": "f698e639ab86c266569f3dce9d315ffbea885677def377959eabcc8a4e878ea6",
+      "status": "budget_exhausted",
+      "valid": false
+    },
+    {
+      "arm": "generic",
+      "case": "rcb-01",
+      "infra_invalid": false,
+      "ordinal": 14,
+      "path": "g414-terminal/acquisition-014-generic.json",
+      "sha256": "31167be18691d862a3d107371eacb05622ad407315a60198f608d22d9f4df0bd",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "grounded",
+      "case": "rcb-01",
+      "infra_invalid": false,
+      "ordinal": 14,
+      "path": "g414-terminal/acquisition-014-grounded.json",
+      "sha256": "6a0e0d2d2c243f4d4f889bafe6e33ed01d39ad90bd03a441ebee0e07860bd03c",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-06",
+      "infra_invalid": false,
+      "ordinal": 15,
+      "path": "g414-terminal/acquisition-015-acquire.json",
+      "sha256": "0abaef7624f89fe0d43e159c9b32acaa0a4b258eb13b4ec75d916548b565a359",
+      "status": "escalated",
+      "valid": true
+    },
+    {
+      "arm": "acquire",
+      "case": "rcb-03",
+      "infra_invalid": false,
+      "ordinal": 16,
+      "path": "g414-terminal/acquisition-016-acquire.json",
+      "sha256": "a2033a60f4599cde588d73026f8e9e59bfcba68c70aa707a02ccaccfc153e598",
+      "status": "submitted",
+      "valid": true
+    }
+  ],
+  "schedule": {
+    "orders": {
+      "slots": [
+        {
+          "branch_order": [
+            "grounded",
+            "baseline",
+            "generic",
+            "adaptive"
+          ],
+          "case": "rcb-07",
+          "repetition": 2
+        },
+        {
+          "branch_order": [
+            "generic",
+            "adaptive",
+            "grounded",
+            "baseline"
+          ],
+          "case": "rcb-04",
+          "repetition": 1
+        },
+        {
+          "branch_order": [
+            "grounded",
+            "generic",
+            "baseline",
+            "adaptive"
+          ],
+          "case": "rcb-02",
+          "repetition": 2
+        },
+        {
+          "branch_order": [
+            "generic",
+            "adaptive",
+            "grounded",
+            "baseline"
+          ],
+          "case": "rcb-02",
+          "repetition": 1
+        },
+        {
+          "branch_order": [
+            "grounded",
+            "baseline",
+            "generic",
+            "adaptive"
+          ],
+          "case": "rcb-05",
+          "repetition": 2
+        },
+        {
+          "branch_order": [
+            "generic",
+            "grounded",
+            "adaptive",
+            "baseline"
+          ],
+          "case": "rcb-03",
+          "repetition": 1
+        },
+        {
+          "branch_order": [
+            "grounded",
+            "baseline",
+            "adaptive",
+            "generic"
+          ],
+          "case": "rcb-07",
+          "repetition": 1
+        },
+        {
+          "branch_order": [
+            "adaptive",
+            "grounded",
+            "baseline",
+            "generic"
+          ],
+          "case": "rcb-04",
+          "repetition": 2
+        },
+        {
+          "branch_order": [
+            "grounded",
+            "adaptive",
+            "baseline",
+            "generic"
+          ],
+          "case": "rcb-01",
+          "repetition": 2
+        },
+        {
+          "branch_order": [
+            "generic",
+            "adaptive",
+            "baseline",
+            "grounded"
+          ],
+          "case": "rcb-06",
+          "repetition": 2
+        },
+        {
+          "branch_order": [
+            "baseline",
+            "generic",
+            "adaptive",
+            "grounded"
+          ],
+          "case": "rcb-08",
+          "repetition": 2
+        },
+        {
+          "branch_order": [
+            "baseline",
+            "grounded",
+            "generic",
+            "adaptive"
+          ],
+          "case": "rcb-08",
+          "repetition": 1
+        },
+        {
+          "branch_order": [
+            "grounded",
+            "generic",
+            "baseline",
+            "adaptive"
+          ],
+          "case": "rcb-05",
+          "repetition": 1
+        },
+        {
+          "branch_order": [
+            "generic",
+            "baseline",
+            "adaptive",
+            "grounded"
+          ],
+          "case": "rcb-01",
+          "repetition": 1
+        },
+        {
+          "branch_order": [
+            "adaptive",
+            "generic",
+            "grounded",
+            "baseline"
+          ],
+          "case": "rcb-06",
+          "repetition": 1
+        },
+        {
+          "branch_order": [
+            "generic",
+            "adaptive",
+            "baseline",
+            "grounded"
+          ],
+          "case": "rcb-03",
+          "repetition": 2
+        }
+      ]
+    },
+    "source_member": "terminal_budget_live_20261208_134053_525/setup.json",
+    "source_sha256": "c636dad4c3aa33316f0f0618eeb0fed199b7d2153a0339f53428e02742b4c38c"
+  },
+  "summary": {
+    "accounting_reconciled": true,
+    "acquisition_infra_invalid": 0,
+    "calls_reserved": 31,
+    "complete": true,
+    "estimated_usd": "0.01439762",
+    "nontriggered_evaluable": 13,
+    "outcomes": {
+      "adaptive": {
+        "assigned": 16,
+        "evaluable": 16,
+        "infra_invalid": 0,
+        "missing": 0,
+        "recorded": 16,
+        "verified": 16
+      },
+      "baseline": {
+        "assigned": 16,
+        "evaluable": 16,
+        "infra_invalid": 0,
+        "missing": 0,
+        "recorded": 16,
+        "verified": 13
+      },
+      "generic": {
+        "assigned": 3,
+        "evaluable": 3,
+        "infra_invalid": 0,
+        "missing": 0,
+        "recorded": 3,
+        "verified": 1
+      },
+      "grounded": {
+        "assigned": 3,
+        "evaluable": 3,
+        "infra_invalid": 0,
+        "missing": 0,
+        "recorded": 3,
+        "verified": 3
+      }
+    },
+    "recorded_acquisitions": 16,
+    "recorded_branches": 12,
+    "stop": null,
+    "total_exposure_usd": "4.11263636",
+    "triggered": 3,
+    "unresolved_reserved_usd": "0",
+    "version": {
+      "withheld_sha256": "f943231edf2ecd064e8be68f21f62e8ce08b5956d36d6998b4bb2e487bcfcd01"
+    }
+  }
+}

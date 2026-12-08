@@ -1,0 +1,27 @@
+{
+  "schema": "recourse-mechanism-index-v1",
+  "snapshot": "../evidence/g418/index.json",
+  "lookup": "Read campaign index then match case/ordinal and retrieve its individual records. Include all relevant arms and missingness.",
+  "source": "../../G418_MECHANISM_AUDIT.md",
+  "status": "deterministic_control_preferred",
+  "observed": "G4.14 baseline 13/16 adaptive 16/16; generic 1/3 grounded 3/3 triggered; deterministic comparator solves all six final-action checkpoints.",
+  "queries": [
+    {
+      "campaign": "g413-prospective",
+      "ordinals": [
+        4,
+        6
+      ],
+      "role": "missed terminal-budget triggers"
+    },
+    {
+      "campaign": "g414-terminal",
+      "role": "full 16 acquisitions and 12 branches, including nontrigger controls"
+    }
+  ],
+  "nonclaims": [
+    "Not evidence that LLM intervention is necessary",
+    "Three matched pairs, two underlying instances",
+    "Equal calls not equal tokens"
+  ]
+}

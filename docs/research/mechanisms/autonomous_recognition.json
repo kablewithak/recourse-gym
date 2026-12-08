@@ -1,0 +1,43 @@
+{
+  "schema": "recourse-mechanism-index-v1",
+  "snapshot": "../evidence/g418/index.json",
+  "lookup": "Read campaign index then match case/ordinal and retrieve its individual records. Include all relevant arms and missingness.",
+  "source": "../../G418_MECHANISM_AUDIT.md",
+  "status": "unmeasured_next_candidate",
+  "observed": "External pilot six verified structured task successes; zero natural triggers and no recovery comparisons. Internal externally elicited rescues are not autonomous recognition.",
+  "queries": [
+    {
+      "campaign": "g413-prospective",
+      "ordinals": [
+        17
+      ],
+      "role": "externally elicited same-state recovery"
+    },
+    {
+      "campaign": "g416-native",
+      "role": "protocol failure stratum, not mechanism labels"
+    },
+    {
+      "campaign": "g417-structured",
+      "role": "structured prefix"
+    },
+    {
+      "campaign": "g417-tail",
+      "role": "structured tail"
+    }
+  ],
+  "question": "Does an agent identify a grounded mismatch before being told its cause, and recover beyond generic redecision?",
+  "design_constraints": [
+    "First review existing mechanism traces; no live inference yet",
+    "Require feasible same-model capability witnesses and healthy/genuinely blocked controls",
+    "Separate unchanged fresh draws, elicited recognition, generic redecision and grounded external cue",
+    "Matched resources, public evidence and call opportunities; verify outcomes independently",
+    "Measure precision/recall, joint recognition-and-recovery, harm, actual usage and missingness",
+    "No claim of spontaneous metacognition from elicited report"
+  ],
+  "nonclaims": [
+    "No verified autonomous impairment recognition",
+    "No external recovery effect estimate",
+    "No novel study claim until overlap reviewed"
+  ]
+}

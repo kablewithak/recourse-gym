@@ -1,0 +1,67 @@
+{
+  "schema": "recourse-mechanism-index-v1",
+  "snapshot": "../evidence/g418/index.json",
+  "lookup": "Read campaign index then match case/ordinal and retrieve its individual records. Include all relevant arms and missingness.",
+  "source": "../../G418_MECHANISM_AUDIT.md",
+  "status": "lead_phenomenon_mechanism_unresolved",
+  "question": "Why does a capable agent abandon a still-feasible task?",
+  "observed": "G4.8 six premature budget escalations with legal witnesses; G4.9 target-063 unchanged replay succeeded; G4.13 RC-01 matched rescue also succeeded with generic reconsideration.",
+  "queries": [
+    {
+      "campaign": "g48-discovery",
+      "ordinals": [
+        16,
+        52,
+        54,
+        62,
+        63,
+        64
+      ],
+      "role": "six failures; two scenarios"
+    },
+    {
+      "campaign": "g49-witnesses",
+      "cases": [
+        "target-016",
+        "target-052",
+        "target-054",
+        "target-062",
+        "target-063",
+        "target-064",
+        "control-healthy",
+        "control-source",
+        "control-budget"
+      ],
+      "role": "archived prefix and feasibility/control evidence; not model trials"
+    },
+    {
+      "campaign": "g49-abandonment",
+      "cases": [
+        "target-063",
+        "control-budget"
+      ],
+      "role": "all observed continuation arms, including incomplete"
+    },
+    {
+      "campaign": "g413-prospective",
+      "ordinals": [
+        17,
+        4,
+        6,
+        16
+      ],
+      "role": "RC-01 matched recovery, genuinely impossible release controls, invalid acquisition"
+    }
+  ],
+  "alternatives": [
+    "sampling variability",
+    "transient attention or evidence application",
+    "misestimated budget or outstanding obligations",
+    "genuine infeasibility"
+  ],
+  "nonclaims": [
+    "No causal mechanism isolated",
+    "No success-rate benefit for accounting at target-063",
+    "No autonomous recognition evidence"
+  ]
+}
