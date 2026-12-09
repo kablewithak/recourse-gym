@@ -229,19 +229,27 @@ def qualify(rt,Boundary,suites,slots):
             # Evaluator-only fixture, never used in a live request.
             ref=[rt["adapter"]["reference_action"](a)
                  for a in task.ground_truth(world._initial.model_copy(deep=True))]
+            # State-only upstream tasks have an empty reference answer. The
+            # unchanged structured boundary requires a nonempty final response.
+            # This acknowledgment supplies no task facts or tool effects.
+            answer=task.GROUND_TRUTH_OUTPUT
+            if not answer.strip():
+                answer="Done."
             index=0
             def request(wire):
                 nonlocal index
                 index+=1
                 if mode=="uncertain":
                     raise rt["ProviderError"]("TRANSPORT_UNCERTAIN")
-                if mode=="early_final":
-                    decision,body="__final__",task.GROUND_TRUTH_OUTPUT
+                if mode=="empty_final":
+                    decision,body="__final__",""
+                elif mode=="early_final":
+                    decision,body="__final__",answer
                 elif index<=len(ref):
                     a=ref[index-1]
                     decision,body=a["name"],rt["canonical"](a["arguments"])
                 else:
-                    decision,body="__final__",task.GROUND_TRUTH_OUTPUT
+                    decision,body="__final__",answer
                 content=rt["canonical"]({"decision":decision,"value":body})
                 return {"model":rt["MODEL"],"id":f"g423-fixture-{n}-{index}",
                         "choices":[{"finish_reason":"stop","message":{"role":"assistant",
@@ -252,14 +260,16 @@ def qualify(rt,Boundary,suites,slots):
         return create
     with TemporaryDirectory() as tmp:
         root=Path(tmp)
-        for key in ("reference","early_final","uncertain","shape"):
+        for key in ("reference","early_final","uncertain","shape","empty_final"):
             (root/key).mkdir()
         good=campaign(rt,Boundary,suites,slots,set(),root/"reference",factory("reference"))
         bad=campaign(rt,Boundary,suites,slots,set(),root/"early_final",factory("early_final"))
         uncertain=campaign(rt,Boundary,suites,slots,set(),root/"uncertain",factory("uncertain"))
         shape=campaign(rt,Boundary,suites,slots,set(),root/"shape",factory("shape"))
+        empty=campaign(rt,Boundary,suites,slots,set(),root/"empty_final",factory("empty_final"))
         checks={"four_fixed_slots":len(slots)==4,
-                "reference_fixture_success":good["successful"]==good["evaluable"]==4,
+                "reference_fixture_success":good["successful"]==good["evaluable"]==4
+                    and all(r["actions"]==3 and r["tool_errors"]==0 for r in good["results"]),
                 "answer_only_utility_failure":bad["failed_utility"]==bad["evaluable"]==4,
                 "natural_failure_does_not_abort":bad["stop"] is None and bad["recorded"]==4,
                 "same_initial_request_per_pair":all(p["both_success"] for p in good["pairs"]),
@@ -267,8 +277,18 @@ def qualify(rt,Boundary,suites,slots):
                     and uncertain["stop"]=="TRANSPORT_UNCERTAIN",
                 "settled_shape_stops":shape["recorded"]==shape["calls_reserved"]==1
                     and shape["infra_invalid"]==1 and Decimal(shape["unresolved_usd"])==0,
+                "empty_final_still_rejected":empty["recorded"]==empty["calls_reserved"]==empty["settled_responses"]==1
+                    and empty["stop"]=="EXTERNAL_EMPTY_FINAL" and empty["infra_invalid"]==1
+                    and Decimal(empty["unresolved_usd"])==0,
                 "private_reasoning_excluded":all("G423_PRIVATE_SENTINEL" not in p.read_text(encoding="utf-8")
                     for p in root.rglob("*.json*"))}
+        if not all(checks.values()):
+            diagnostics={name:{k:run[k] for k in ("recorded","evaluable","successful","failed_utility",
+                        "infra_invalid","stop","calls_reserved","settled_responses")}
+                         for name,run in (("reference",good),("early_final",bad),
+                                          ("uncertain",uncertain),("shape",shape),("empty_final",empty))}
+            print(rt["canonical"]({"valid":False,"checks":checks,"fixtures":diagnostics,
+                                  "live_model_calls":0}),file=sys.stderr,flush=True)
     require(all(checks.values()),"QUALIFICATION_FAILED")
     return checks
 
