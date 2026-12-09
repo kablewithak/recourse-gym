@@ -3,8 +3,8 @@
   "snapshot": "../evidence/g418/index.json",
   "lookup": "Read campaign index then match case/ordinal and retrieve its individual records. Include all relevant arms and missingness.",
   "source": "../../G418_MECHANISM_AUDIT.md",
-  "status": "candidate_weak_and_concentrated",
-  "observed": "G4.6 9/11 retained vs 11/11 withheld; G4.7 18/22 retained vs 20/22 withheld; two B-only in two XR-02 histories; G4.8 synthetic notes mixed. G4.5 zero paired gap.",
+  "status": "active_attribution_contrast_pending",
+  "observed": "G4.6 9/11 retained vs 11/11 withheld; G4.7 18/22 retained vs 20/22 withheld; two B-only in two XR-02 histories; G4.8 synthetic notes mixed. G4.5 zero paired gap. In the two discordant XR-02 histories both arms share a second timeout then diverge: retained requests denied alternate, withheld retries primary successfully. A1 note transient/retry_primary, A2 ambiguous_commit/reconcile.",
   "queries": [
     {
       "campaign": "g45-history",
@@ -40,5 +40,6 @@
   "nonclaims": [
     "No general history-interference mechanism",
     "Do not pool protocols"
-  ]
+  ],
+  "next_experiment": "../G421_HISTORY_ATTRIBUTION.md"
 }
