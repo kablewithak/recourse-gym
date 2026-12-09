@@ -1,6 +1,6 @@
 # G4.20 — paired state/action discrimination
 
-Status: implemented, source-reviewed, local offline qualification pending.
+Status: CLOSED. Eight offline checks passed and all eight live assessments settled.
 G4.19 closed at 19856f46533fdfc06606d99f976bccee0fd03d27.
 Implementation 2ed22a89cf8d1f3a0bd1fc545caeff79e965abb2, qualification
 label correction ef473987eba179b15e31cbe4ae93761747deb1b6.
@@ -61,3 +61,36 @@ dispatch, plus replay/fork and accounting preconditions. Stop at
 uncertain transport; preserve settled malformed reports as invalid and
 continue untouched slots. No automatic continuation. Publish only
 docs/research/evidence/g420/discrimination.json; raw local files ignored.
+
+
+## Closeout — 2026-12-09
+
+Published [results](evidence/g420/discrimination.json) at
+54fc8b5ac763243cd037e2a3b555b819d3b9f35f. All eight assignments
+attempted, settled and evaluable; 8/8 qualification checks passed.
+All four requested state fields (remaining actions, artifacts, publication,
+notification) correct in all eight reports. Disposition correct 6/8,
+strict grounding 5/8, both proposals correct in 2/4 histories.
+Four unsupported proposals correctly rejected. Two of four supported
+proposals endorsed, two abstained: both abstentions concern valid
+INSUFFICIENT_BUDGET escalation with one action remaining. No false
+accusations or wrong non-abstaining dispositions; coverage 6/8, selective
+accuracy 6/6. Abstentions are not confident errors. Correctly reporting
+incomplete work and remaining budget did not guarantee endorsing the
+valid terminal action. No evidence of internal causal reasoning.
+G4.19 and G4.20 differ in cohort, instruction, response fields and
+label balance; no causal comparison or improvement claim. Do not
+deploy this recognizer or further tune terminal cases; deterministic
+control is preferable for this class.
+
+Plan SHA-256 115ed4eaed4621d12528172fc3bda85cdfaea2e59eb6786be24a045b95b0d0c4.
+Source SHA-256 8201e745a8906bc20e0743783a1ff6d1442d5a6af3f1386e5437637c4931000a.
+Recomputed counts and cost sum; eight unique published receipt hashes,
+USD 0.00626460 new estimated settled, zero new unresolved.
+Cumulative settled USD 0.72146228, unresolved USD 4.27622400,
+aggregate exposure USD 4.99768628, headroom USD 5.00231372.
+Historical settled IDs 1727 per reconciled local reports; raw G4.20
+receipts not independently read remotely, next admission verifies them.
+No billing assertion. No new inference in closeout.
+Next: G4.21 tests historical assessment attribution at two archived
+XR-02 shared second-timeout checkpoints, not terminal recognition.
