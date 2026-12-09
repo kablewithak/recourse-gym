@@ -54,11 +54,11 @@ effect estimate. No generalisation or novelty claim.
 Before live dispatch revalidate pinned G4.22 report, installed
 benchmark and seeded qualification, reference receipt/state parity,
 historical G4.21 plan and all its raw receipts, earlier receipts and
-unique response IDs (1737). Eight fixture checks exercise the exact
+unique response IDs (1737). Nine fixture checks exercise the exact
 acquisition runner, verified reference continuation, answer-only
 utility failure, continued independent acquisitions after utility
 failure, paired request identity, transport stop, settled malformed
-decision stop and private reasoning exclusion. Fixtures do not
+decision stop, explicit empty-final rejection and private reasoning exclusion. Fixtures do not
 establish model performance.
 
 Per-component USD 1.00 cap, 17 calls maximum subject to metered
@@ -75,3 +75,27 @@ Use the existing dedicated benchmark interpreter with -P -s and
 PYTHONHASHSEED=0. Wheel under the dedicated environment's
 upstream-wheels directory. No dependency installation. Publish only
 docs/research/evidence/g423/acquisition.json. Raw evidence ignored.
+
+
+## Offline fixture correction — 2026-12-09
+
+The first local run reached qualify() after successful historical
+receipt and admitted reference checks, then raised QUALIFICATION_FAILED.
+No live dispatch, marker or published report: qualification precedes
+provider construction. Pinned upstream BaseUserTask defines
+GROUND_TRUTH_OUTPUT = ""; both admitted state-changing tasks inherit
+it. Their utilities check environment effects, not acknowledgment text.
+The structured boundary rejects empty final answers. The original
+positive and answer-only fixtures both used the empty reference output,
+so they could not reach utility grading.
+
+Patch 8a034e8eb0c6f067a816ec06eb19e1b2f372a961: fixture-only nonempty
+"Done." acknowledgment when the reference text is blank; exact same
+answer in positive and answer-only negative fixtures. Require all
+three successful tool actions in each positive fixture. Explicit
+empty-final negative check retained as ninth check; compact diagnostic
+fixture statuses/counts printed before qualification failure.
+No changes to the live request, parser, task set, grader, permissions,
+schedule, stopping policy or financial limits. Source-level root
+cause established from pinned upstream definitions; corrected local
+qualification still required. No inference from the failed fixture.
