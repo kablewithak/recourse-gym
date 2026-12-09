@@ -1,6 +1,6 @@
 # RECOURSE — current research checkpoint
 
-Updated 2026-12-08. Read this file first in a new conversation. Follow the links only when relevant; do not load the entire evidence tree.
+Updated 2026-12-09. Read this file first in a new conversation. Follow the links only when relevant; do not load the entire evidence tree.
 
 ## Objective
 
@@ -13,13 +13,14 @@ See [NORTH_STAR.md](NORTH_STAR.md). The Facepalm Problem is the gap between demo
 - G4.15–17 external pilot: closed. Twelve assigned and attempted once; native 0/4 evaluable, one infrastructure-invalid; structured 6/6 evaluable, one infrastructure-invalid. Zero triggers and zero recovery comparisons. No causal comparison across protocols. No new benchmark engineering.
 - G4.18: targeted audit closed. [Trace audit](G418_TRACE_AUDIT.md), evidence checkout 7b9d5b71b38c39ed38e577006277740b7cd97999. All seven core archives present; 306 projected records including witnesses. Six unjustified budget stops have feasible witnesses; target-063 unchanged replay and RC-01 recovery establish conditional model capability. Premature abandonment is the lead phenomenon, not an established mechanism. Recognition calibration now closed (G4.19).
 - G4.19: closed; 9/10 evaluable, 6/6 target labels correct, 1/3 controls preserved, 4/9 strictly grounded. All nine budget counts correct. RC-01 transport-invalid. Do not deploy this recognizer as a recovery gate.
-- Finance: USD 0.71519768 estimated settled, USD 4.27622400 unresolved, USD 4.99142168 exposure, USD 5.00857832 headroom. G4.20 maximum eight requests, worst aggregate USD 8.41240088. Credit-only, no paid fallback or uncertain retries.
+- G4.20: closed, 8/8 requested state fields fully correct, 6/8 dispositions correct, 5/8 strict grounding, 2/4 complete pairs. Two abstentions on valid budget escalations; no wrong non-abstaining dispositions. No causal comparison to G4.19. Prefer deterministic terminal control; no more terminal calibration.
+- Finance: USD 0.72146228 estimated settled, USD 4.27622400 unresolved, USD 4.99768628 exposure, USD 5.00231372 headroom. G4.21 maximum ten requests, worst aggregate USD 9.27391028. Credit-only, no paid fallback or uncertain retries.
 
 ## Active next step
 
-G4.20 — [paired state/action discrimination](G420_DECISION_DISCRIMINATION.md). Four exposed checkpoints, each paired submit/escalate. Eight balanced assessments. Independent offline replay and verifier establish counterfactual labels, then eight qualification checks. Source-reviewed, local qualification pending. No live environment actions, no recovery controller, no new scenarios. Separate progress-report correctness from decision correctness and evidence citations. Stop after this diagnostic; no automatic continuation.
+G4.21 — [historical assessment attribution](G421_HISTORY_ATTRIBUTION.md). Two archived XR-02 shared second-timeout checkpoints; exact historical model continuations and receipts revalidated before admission. Self versus peer attribution with identical assessment content, two repetitions per state; one withheld reference per state. Ten one-decision slots, no recovery controller, no new scenarios. Primary endpoint is successful primary-route reacquisition, not full-task recovery. Offline archived suffix certificate for matching action. Source-reviewed, local qualification pending. No automatic continuation or novel mechanism claim.
 
-Run `python -I qualification/e2e/decision_discrimination.py qualify --downloads "$HOME/Downloads"` for offline checks; the run phase repeats all checks before explicit credit-only admission. Publish only `docs/research/evidence/g420/discrimination.json`. Keep historical evidence immutable. No causal claim of prompt improvement relative to G4.19.
+Run `python -I qualification/e2e/history_attribution.py qualify --downloads "$HOME/Downloads"` for offline checks; run phase repeats checks and requires explicit credit-only admission. Publish only `docs/research/evidence/g421/attribution.json`. Preserve historical files. Do not retry uncertain requests or tune on these exposed histories.
 
 ## Repository and workflow
 
