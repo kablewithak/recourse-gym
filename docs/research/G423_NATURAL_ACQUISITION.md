@@ -99,3 +99,19 @@ No changes to the live request, parser, task set, grader, permissions,
 schedule, stopping policy or financial limits. Source-level root
 cause established from pinned upstream definitions; corrected local
 qualification still required. No inference from the failed fixture.
+
+## Funding amendment — 2026-12-09 (before dispatch)
+
+Operator reports unlimited Savant access for this week and withdraws the
+USD 10 aggregate ceiling for G4.23. No provider entitlement or billing
+verification is implied. The active runner no longer rejects a campaign
+on cumulative USD exposure; the frozen plan and report explicitly record
+a null aggregate cap. Prior accounting, per-component USD 1 limit,
+17-call/16-action limits, fixed schedule, all qualification checks,
+one-shot marker, no uncertain retry, and credit-only/no paid fallback
+remain unchanged. Historical cap checks remain part of their original
+protocols. The USD 1 component limit can still censor an episode and is
+retained to preserve the frozen G4.23 design; do not classify that as a
+utility failure. This funding amendment is specific to the active gate;
+reconfirm funding for subsequent gates outside this week. No live calls
+were made in this amendment.

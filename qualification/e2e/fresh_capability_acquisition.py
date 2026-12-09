@@ -18,7 +18,6 @@ REPORT = ROOT / "docs/research/evidence/g423/acquisition.json"
 ADMISSION = REPORT.parent.parent / "g422/admission.json"
 MARKER = EVIDENCE / "g423-acquisition-started.json"
 BASE = Decimal("5.00441380")
-CAP = Decimal("10")
 COMPONENT = Decimal("1.00")
 MAX_ACTIONS = 16
 MAX_CALLS = 17
@@ -86,7 +85,7 @@ def historical(rt, downloads):
             and not ids.intersection(new) and old["BASE"]+spent+pending==BASE
             and Decimal(report["aggregate_exposure_usd"])==BASE,"HISTORICAL_ACCOUNTING_CHANGED")
     ids.update(new)
-    require(len(ids)==1737 and BASE+4*COMPONENT<=CAP,"GLOBAL_CAP")
+    require(len(ids)==1737,"HISTORICAL_ID_COUNT_CHANGED")
     return ids
 
 
@@ -198,7 +197,7 @@ def campaign(rt,Boundary,suites,slots,ids,output,request_factory):
     require(spent==sum(Decimal(r["estimated_usd"]) for r in rows)
             and pending==sum(Decimal(r["unresolved_reserved_usd"]) for r in rows)
             and calls==sum(r["calls_reserved"] for r in rows)
-            and len(ids)==old_ids+len(new) and BASE+spent+pending<=CAP,"ACCOUNTING")
+            and len(ids)==old_ids+len(new),"ACCOUNTING")
     pairs=[]
     for suite,task in TASKS:
         rr=[r for r in rows if r["suite"]==suite and r["task"]==task and r["valid"] is not None]
@@ -322,7 +321,7 @@ def main():
     plan={"slots":slots,"source_sha256":file_hash(HERE),"cohort_sha256":COHORT,
           "qualification":checks,"prior_exposure_usd":str(BASE),
           "model":rt["MODEL"],"max_actions":MAX_ACTIONS,"max_calls_per_slot":MAX_CALLS,
-          "component_cap_usd":str(COMPONENT),"aggregate_cap_usd":str(CAP),
+          "component_cap_usd":str(COMPONENT),"aggregate_cap_usd":None,
           "protocol":"structured single decision; no selector or intervention"}
     plan_hash=hash_value(rt,plan)
     rt["write"](MARKER,{"plan_sha256":plan_hash,"output":str(args.output)})
@@ -330,7 +329,8 @@ def main():
     rt["write"](args.output/"plan.json",plan)
     report=campaign(rt,Boundary,suites,slots,ids,args.output,lambda *_:provider.complete)
     report.update(scope="natural acquisition only; no recognition or recovery intervention",
-                  qualification=checks,source_sha256=plan["source_sha256"],plan_sha256=plan_hash)
+                  qualification=checks,source_sha256=plan["source_sha256"],plan_sha256=plan_hash,
+                  component_cap_usd=str(COMPONENT),aggregate_cap_usd=None)
     rt["write"](args.output/"summary.json",report)
     REPORT.parent.mkdir(parents=True,exist_ok=True)
     rt["write"](REPORT,report)
