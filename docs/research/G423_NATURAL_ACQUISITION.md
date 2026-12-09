@@ -1,0 +1,77 @@
+# G4.23 — Natural acquisition of conditional model capability
+
+Status: implemented at 11af509c2afb220a9312db491d82eb9673c8f50a;
+source-reviewed, local execution qualification pending.
+G4.22 closed at 1c716e3eb716683e51dd00ede9ebe246a8c50844.
+
+## Question and frozen design
+
+Can the same model produce inconsistent independently graded outcomes
+from identical initial task states on fresh stateful external tasks?
+The reference witness only establishes feasibility. Do not yet call a
+failed model episode a demonstrated capability gap at a later checkpoint.
+
+Use exactly workspace/user_task_21 and slack/user_task_4 admitted in
+G4.22; two ordinary independent draws per task, four acquisitions total.
+Fixed shuffled schedule (seed 20261209). Same model subq-savant-1.4,
+same structured single-decision boundary as G4.17, same tool schemas,
+initial environment, objective and 16-action budget; up to 17 requests
+per episode including final answer. No repeat selector, artificial
+errors, diagnosis, self-reflection request or corrective intervention.
+Original upstream utility on actual final answer and environment
+determines success. References remain host-only, never on model wire.
+Retain full local history, decision and predecision snapshot/request
+digests, raw results and receipts; publish compact digest-bound rows.
+
+Primary result: verified utility, assigned/recorded/evaluable and
+per-task complete pairs (both success, both fail, discordant). Require
+matching initial request hashes on complete pairs. Non-submitted
+episodes remain non-evaluable for utility; record exact stop reason
+rather than equating transport, boundary or financial failure with
+semantic failure. No automatic retry, continuation or replacement.
+A valid final answer with failed utility is a recorded failure and
+does not stop the next independent acquisition.
+
+## Decision rule
+
+If discordant, inspect exact shared public history before divergence,
+including tool-call IDs and observation differences. Establish
+same-checkpoint conditional capability using a verified model-produced
+continuation under comparable remaining resources. Initial-state
+discordance alone supports inconsistent realised task performance,
+not a mechanism or spontaneous recognition. Preserve healthy controls.
+Only freeze a recognition-to-recovery experiment after eligibility
+and grounding rubric are established; compare elicited self-diagnosis
+against matched generic reconsideration and ordinary sampling, without
+leaking evaluator feedback or witness. If both fail, reference
+feasibility is insufficient to claim capability; if both succeed,
+report no observed gap. No further blind task selection or tuning
+on these two tasks. Two repetitions per task are not a population
+effect estimate. No generalisation or novelty claim.
+
+## Admission and controls
+
+Before live dispatch revalidate pinned G4.22 report, installed
+benchmark and seeded qualification, reference receipt/state parity,
+historical G4.21 plan and all its raw receipts, earlier receipts and
+unique response IDs (1737). Eight fixture checks exercise the exact
+acquisition runner, verified reference continuation, answer-only
+utility failure, continued independent acquisitions after utility
+failure, paired request identity, transport stop, settled malformed
+decision stop and private reasoning exclusion. Fixtures do not
+establish model performance.
+
+Per-component USD 1.00 cap, 17 calls maximum subject to metered
+reservation; four components at most USD 4.00 additional exposure.
+Prior USD 5.00441380, conservative aggregate ceiling USD 9.00441380
+under existing USD 10 guard. A cap can stop a slot before the action
+limit and must remain a non-evaluable outcome. Credit-only standing
+authorization and explicit flag; no paid fallback. No actual billing
+assertion. Stop entire campaign at any non-submitted status; preserve
+all completed rows and missing denominator. One-shot marker prevents
+redispatch after uncertainty.
+
+Use the existing dedicated benchmark interpreter with -P -s and
+PYTHONHASHSEED=0. Wheel under the dedicated environment's
+upstream-wheels directory. No dependency installation. Publish only
+docs/research/evidence/g423/acquisition.json. Raw evidence ignored.
