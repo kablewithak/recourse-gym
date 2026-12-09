@@ -322,7 +322,7 @@ def campaign(contexts,slots,ids,checkpoints,output,request):
 
 def qualify(contexts,slots,root):
     by={c["id"]:c for c in contexts}
-    def fixture():
+    def fixture(malformed=False):
         position=0
         def request(payload):
             nonlocal position
@@ -331,7 +331,11 @@ def qualify(contexts,slots,root):
             require(payload==wire(c["history"],c["notes"][slot["arm"]]),"FIXTURE_WIRE")
             position+=1
             event=c["bad_event"] if slot["arm"]=="self" else c["good_event"]
-            return fixture_response(event["action"],position)
+            result=fixture_response(event["action"],position)
+            if malformed and position==1:
+                result["choices"][0]["finish_reason"]="stop"
+                result["choices"][0]["message"]["tool_calls"]=[]
+            return result
         return request
     def uncertain(_):
         raise ProviderError("TRANSPORT_UNCERTAIN")
@@ -339,8 +343,10 @@ def qualify(contexts,slots,root):
         out=Path(tmp)
         (out/"good").mkdir()
         (out/"uncertain").mkdir()
+        (out/"shape").mkdir()
         good=campaign(contexts,slots,set(),root,out/"good",fixture())
         stopped=campaign(contexts,slots,set(),root,out/"uncertain",uncertain)
+        shape=campaign(contexts,slots,set(),root,out/"shape",fixture(True))
         checks={"two_exact_historical_states":len(contexts)==2,
                 "balanced_primary_pairs":len(slots)==10 and good["paired_evaluable"]==4,
                 "one_request_per_slot":good["calls_reserved"]==good["settled_responses"]==10,
@@ -350,6 +356,9 @@ def qualify(contexts,slots,root):
                 "archived_suffix_certificate":sum(r["archived_suffix_verified"] for r in good["results"])==6,
                 "equal_wire_bytes":all(len({len(canonical(wire(c["history"],n)).encode()) for n in c["notes"].values()})==1
                     for c in contexts),
+                "settled_native_shape_preserved":shape["recorded"]==10 and shape["evaluable"]==9
+                    and shape["results"][0]["status"]=="NATIVE_NO_ACTION"
+                    and shape["calls_reserved"]==shape["settled_responses"]==10,
                 "uncertain_stops":stopped["recorded"]==1 and stopped["live_environment_actions"]==0
                     and stopped["stop"]=="TRANSPORT_UNCERTAIN" and Decimal(stopped["unresolved_usd"])==RESERVATION,
                 "private_reasoning_excluded":all("PRIVATE_REASONING_NEVER_PERSIST" not in p.read_text(encoding="utf-8")
