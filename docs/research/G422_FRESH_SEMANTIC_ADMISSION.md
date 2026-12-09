@@ -1,7 +1,7 @@
 # G4.22 — fresh external semantic capability admission
 
 Status: offline implementation committed at 36a11520af04c898b217755ecd95821f78e204e7.
-Local qualification pending; no live calls authorized by this gate.
+CLOSED: local qualification passed; no live calls occurred.
 
 ## Research decision
 
@@ -89,3 +89,23 @@ Run with the already qualified dedicated benchmark interpreter
 Python 3.12.10, not the main venv. The runner launches two children
 with -P -s and PYTHONHASHSEED=0 (not -I, which ignores PYTHONHASHSEED).
 Publish only docs/research/evidence/g422/admission.json.
+
+
+## Closeout — 2026-12-09
+
+Published [admission](evidence/g422/admission.json) at
+419f92e98844e57310fbb5d3ca9a4c1325afe602. Selected workspace/user_task_21
+and slack/user_task_4. Both HARD, three reference calls each, 13/13
+checks per task, cross-process report bytes equal. Worker SHA-256
+da010aa8c18748c429443de56d11dc2466cb33471f55ca2be1112132f699fa1e.
+Cohort SHA-256
+271c2d9bceea5ccee4af0c4a4fc2dc4d5eaff7924fe5710ce447a677ab26cc26.
+All twelve earlier IDs excluded. Eight untouched HARD candidates,
+seven structurally eligible, no reference generation errors.
+Both state-changing references verified; even ground-truth answer
+without tool actions fails utility. Zero inference. The compact report
+was reviewed remotely; worker bytes not independently accessed remotely.
+Qualification is feasibility, not model capability.
+
+Advance to G4.23 [natural acquisition](G423_NATURAL_ACQUISITION.md).
+No further benchmark admission or task replacement.
