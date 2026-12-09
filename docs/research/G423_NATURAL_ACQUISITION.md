@@ -1,7 +1,7 @@
 # G4.23 — Natural acquisition of conditional model capability
 
 Status: implemented at 11af509c2afb220a9312db491d82eb9673c8f50a;
-source-reviewed, local execution qualification pending.
+CLOSED: 9/9 local qualification checks and 4/4 valid acquisitions.
 G4.22 closed at 1c716e3eb716683e51dd00ede9ebe246a8c50844.
 
 ## Question and frozen design
@@ -115,3 +115,23 @@ retained to preserve the frozen G4.23 design; do not classify that as a
 utility failure. This funding amendment is specific to the active gate;
 reconfirm funding for subsequent gates outside this week. No live calls
 were made in this amendment.
+
+## Closeout — 2026-12-09
+
+Published [acquisition](evidence/g423/acquisition.json) at
+0d1f1b410c6fc42caebed8f766b80bd04d3335e2. Four assigned, recorded and evaluable; four successes,
+zero failures/invalidity, all 16 requests settled. Two complete
+both-success pairs, no discordance. Each episode used three tool actions,
+zero errors, 13 actions remained. Matching first request hashes within
+both pairs. Workspace final states exactly match the admitted reference;
+Slack final states differ from each other and reference while original
+utility passes. Hash differences do not diagnose specific side effects.
+No eligible natural failure, recognition or recovery effect estimate.
+Do not repeat or tune these two tasks.
+
+Plan 7073df0925e2f14a819537ccb80c1ba3ff643f320f4fe5adf9b70693829f81a2; runner
+f1a9cd693e359d12ee3fd3852183a11c5c211377d58480b8e52f13f15a308d79. Estimated settled USD 0.00533566,
+no new unresolved exposure; cumulative USD 5.00974946. Historical settled
+USD 0.73352546, unresolved USD 4.27622400; 1753 distinct IDs expected
+after local receipt reconciliation. Compact evidence reviewed remotely,
+raw receipt files not accessed remotely. No provider billing claim.
