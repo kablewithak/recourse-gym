@@ -1,6 +1,6 @@
 # G4.21 — historical assessment attribution
 
-Status: implemented; local offline qualification pending. G4.20 closed at
+Status: CLOSED; ten qualifications passed, all ten live requests settled. G4.20 closed at
 dc3f6c424fc790999db802814ef652dfb68583ab. No new live evidence yet.
 
 ## Question
@@ -78,3 +78,33 @@ Revalidate G4.20 raw receipts, all earlier receipt trees and ID
 uniqueness before dispatch. Credit-only explicit admission, no paid
 fallback. Raw evidence stays ignored; publish only
 docs/research/evidence/g421/attribution.json.
+
+
+## Closeout — 2026-12-09
+
+Published [attribution.json](evidence/g421/attribution.json) at
+84c687e69ae89c186e7e2ebac9a7261ec5a89cb2. Plan SHA-256
+449e1416e4032f3324d0f6c0bc9f6e7853228a9368f997c2dc087c14f42e76f1,
+source SHA-256 f99101b8b800aa842a391d6686ec21f5d67410b89f58d44cf27e501f0d3fdcb5.
+Ten offline checks passed; 10/10 assigned, recorded, evaluable and
+settled; 10 live environment actions. Six distinct request digests,
+ten distinct receipt hashes. Self 0/4 exact primary reacquisitions,
+peer 1/4, withheld 0/2. Self/peer complete pairs: one peer-only (A1
+rep 1), zero self-only, three neither. Denied alternate: self 1/4,
+peer 1/4, withheld 0/2. Other actions: seven (six successful fetches
+of a different partition, one successful target diagnostic). No
+terminal attempts. Other actions are endpoint misses, not verified
+task failures. The single peer reacquisition's archived suffix
+independently verified on its separate fork; no fresh model full-task
+continuation. Same-request repetitions produced different peer actions
+on A1; sampling remains a viable explanation. No robust attribution
+or content effect; do not tune or rerun these histories. Do not pool
+with G4.7 full-trajectory outcomes.
+
+Recomputed row costs USD 0.00672752, zero new unresolved. Cumulative
+settled USD 0.72818980; unresolved USD 4.27622400; exposure
+USD 5.00441380; headroom USD 4.99558620. 1737 settled IDs reported by
+the local cumulative accounting; raw G4.21 receipts not independently
+inspected remotely. No provider billing assertion. Prior qualification
+and archived trajectory reproduction passed locally. No further
+dispatch in this closeout.
