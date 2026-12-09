@@ -3,8 +3,8 @@
   "snapshot": "../evidence/g418/index.json",
   "lookup": "Read campaign index then match case/ordinal and retrieve its individual records. Include all relevant arms and missingness.",
   "source": "../../G418_MECHANISM_AUDIT.md",
-  "status": "unmeasured_next_candidate",
-  "observed": "External pilot six verified structured task successes; zero natural triggers and no recovery comparisons. Internal externally elicited rescues are not autonomous recognition.",
+  "status": "elicited_calibrations_closed_autonomy_unmeasured",
+  "observed": "External pilot six verified structured task successes; zero natural triggers and no recovery comparisons. Internal externally elicited rescues are not autonomous recognition. G4.19: 6/6 targets identified, 1/3 controls preserved, 4/9 strict grounding. G4.20: all eight requested state reports correct, 6/8 judgments correct, two abstentions on valid budget escalation, 5/8 strict grounding. No wrong non-abstaining judgments in G4.20.",
   "queries": [
     {
       "campaign": "g413-prospective",
@@ -28,7 +28,7 @@
   ],
   "question": "Does an agent identify a grounded mismatch before being told its cause, and recover beyond generic redecision?",
   "design_constraints": [
-    "First review existing mechanism traces; no live inference yet",
+    "Do not repeat terminal calibrations; use deterministic control for terminal constraints.",
     "Require feasible same-model capability witnesses and healthy/genuinely blocked controls",
     "Separate unchanged fresh draws, elicited recognition, generic redecision and grounded external cue",
     "Matched resources, public evidence and call opportunities; verify outcomes independently",
@@ -39,5 +39,9 @@
     "No verified autonomous impairment recognition",
     "No external recovery effect estimate",
     "No novel study claim until overlap reviewed"
+  ],
+  "calibrations": [
+    "../G419_RECOGNITION_DESIGN.md",
+    "../G420_DECISION_DISCRIMINATION.md"
   ]
 }
