@@ -94,3 +94,10 @@ uncertain stop. Independent run process recomputes qualification before
 provider construction. Only compact contrast.json published; raw histories,
 SQLite databases and receipts remain local. Source reviewed, not yet locally
 qualified. Use project venv Python -I; no benchmark installation or CI.
+
+Pre-dispatch qualification correction (2026-12-10): the healthy-control
+wire SHA was transcribed with six characters omitted. Restored the exact
+64-character value from the existing projected witness and original
+receipt; added digest format validation and case-specific invariant errors.
+No cohort, prompt, fixture, action/call budget, stopping-rule or historical
+evidence changes. No live dispatch before this correction.

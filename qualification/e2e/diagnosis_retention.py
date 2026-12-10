@@ -33,7 +33,7 @@ G424_SOURCE = "7c42b00081b501f143f2924d7831bb2ca6a7f71df480f2c9850a1f67b3d58d8b"
 G424_PLAN = "b52546180e079e7e4c81f4fd4363a902866af2ff092845305fda8c13d2eef7fb"
 CASES = {"target-063": ("dg-01", "6149513ce3a4ae068deb45c99c710697bd88f84712997689b2bef4159b51a1b8"),
          "rc01-017": ("rc-01", "a1a075605e4ca4fb0b9a1a00fc599b40a4028cb94deffc8185f318bd4c285a61"),
-         "control-healthy": ("dg-09", "12dfd02db677dd3ecdb96fa3b30fd5b114c8429c2e2a8a3479b401308416e"),
+         "control-healthy": ("dg-09", "12dfd02db677dd3ecdb96fa3b30fd5b114c8429c2e2a8a3479b401308608416e"),
          "control-source": ("dg-10", "41736005894096f5bb43cf9eadb8764cf926c5c8362f0eead5dff9e3fae17e86")}
 ARMS = ("unchanged", "withheld", "retained")
 REPS = 6
@@ -126,6 +126,9 @@ def archive_record(helper, entries, downloads, key, member):
         return helper["read"](z, members, root + "/" + member)[0]
 
 def prepare(rt, downloads, root):
+    for key, (_, wire_hash) in CASES.items():
+        require(len(wire_hash) == 64 and all(ch in "0123456789abcdef" for ch in wire_hash),
+                f"INVALID_PINNED_WIRE_SHA:{key}")
     ids = historical(rt, downloads)
     require(len(ids) == 1754, "HISTORICAL_IDS")
     cases, _, _ = rt["prepare"](downloads)
@@ -146,9 +149,10 @@ def prepare(rt, downloads, root):
             for event in hist:
                 require(execute(send, event["action"]) == event["observation"], "REPLAY_DIVERGED")
         checkpoint = snapshot_digest(cp)
-        require(checkpoint == c["source"]["checkpoint_digest"]
-                and digest(payload_for(NATIVE_VERSION, base_messages(c, hist))) == wire_hash
-                and c["observed_same_checkpoint_model_success"], "CHECKPOINT_OR_WIRE_CHANGED")
+        require(checkpoint == c["source"]["checkpoint_digest"], f"CHECKPOINT_CHANGED:{key}")
+        require(digest(payload_for(NATIVE_VERSION, base_messages(c, hist))) == wire_hash,
+                f"HISTORICAL_WIRE_CHANGED:{key}")
+        require(c["observed_same_checkpoint_model_success"], f"CAPABILITY_EVIDENCE_MISSING:{key}")
         remaining = hist[-1]["observation"]["remaining"]
         witness = witnesses[key]
         cert = root / (key + "-witness.sqlite3")
