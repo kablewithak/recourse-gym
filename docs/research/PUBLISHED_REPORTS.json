@@ -1,0 +1,13 @@
+{
+  "schema": "recourse-published-reports-v1",
+  "published_reports": [
+    {
+      "id": "g423-acquisition",
+      "path": "evidence/g423/acquisition.json",
+      "commit": "0d1f1b410c6fc42caebed8f766b80bd04d3335e2",
+      "plan_sha256": "7073df0925e2f14a819537ccb80c1ba3ff643f320f4fe5adf9b70693829f81a2",
+      "source_sha256": "f1a9cd693e359d12ee3fd3852183a11c5c211377d58480b8e52f13f15a308d79",
+      "scope": "compact published report; raw evidence remains local"
+    }
+  ]
+}
