@@ -55,3 +55,17 @@ recomputes identical compact qualification before provider construction.
 No separate benchmark integration or new dependencies. One-shot marker
 before live dispatch. Publish only compact acquisition.json, keep all
 other outputs ignored. Source-reviewed only until local qualification.
+
+## Closeout — 2026-12-10
+
+Registry regression resolved at f8117666; local qualification passed all 26 adapter
+and five episode fixture checks, exact cross-process parity and 1753 historical
+settled IDs. Missing environment key initially stopped before provider I/O;
+subsequent authorized acquisition reserved and settled one response, which failed
+STRUCTURED_DECISION_SHAPE before any action. Eight assigned, one recorded,
+zero evaluable, one infrastructure-invalid, seven unattempted. No behavioral
+failure, capability discrepancy, recognition or recovery estimate. The response
+body was not retained; exact malformed field is unknown. USD 0.00021880 estimated
+settled, zero new unresolved; cumulative exposure USD 5.00996826. Compact report
+published at 5b15d45b421fd3b998df90a4d1ba6cb012bea605. Do not rerun or replace
+slots. Stop external expansion and investigate existing verified checkpoints.
