@@ -40,6 +40,14 @@
       "plan_sha256": "f54a404b89edb0d093b75534e1ec98835dcf99f89029ebe8b292ba8171e7e174",
       "source_sha256": "56c6a0113aa365d6f65b9c9feaf3412603421ea30d838a8a360c2dde3c854f0b",
       "scope": "compact diagnostic report; raw evidence remains local"
+    },
+    {
+      "id": "g428-joint-recognition",
+      "path": "evidence/g428/joint_recognition.json",
+      "commit": "b245457ead1078c9aa290dea16f7a9a2e533d65e",
+      "plan_sha256": "62f9c3aca7053d4837f6c16b1fba2bef08d9bab77088e56be1b63bc06f029444",
+      "source_sha256": "bec7f054810443b720a0a724b78087d18f419259772f8434f2adab59164207e6",
+      "scope": "compact partial stopped report; raw evidence remains local"
     }
   ]
 }

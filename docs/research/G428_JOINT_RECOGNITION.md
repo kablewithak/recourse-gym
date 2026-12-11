@@ -93,3 +93,22 @@ settled invalid, or unexpected error; no retry/replacement. One-shot
 marker. Publish compact joint_recognition.json only. No CI/new dependencies.
 Source-reviewed, local qualification pending. Provider support for extended
 native schema is unverified; fail closed if rejected. Compact console.
+
+## Closeout — 2026-12-11
+
+32/32 offline checks passed. 35/72 recorded, 32 evaluable, 18 certified,
+37 unattempted. Unchanged 5/10; optional 5/11 (grounded 2, joint 2);
+required 8/11 (grounded 7, joint 5). Required vs optional: 11 complete
+pairs, 4 required-only, 1 optional-only, 4 both successful, 2 both failed.
+All assigned-difference bounds include zero. Target-063 required: 2/2
+strictly grounded reports but only 1/2 certified actions; RC-01 required:
+0/2 strictly grounded. Source control includes a grounded but rejected
+process attempt. Recognition and correction can diverge. No reliable
+effect, no autonomy or full recovery claim. Screening thresholds unmet;
+closed permanently without replacement. Three socket timeouts before
+headers in open phase (90.703, 90.406, 90.765 s), isolated rather than
+consecutive. Previous transport failures still cannot be retrospectively
+classified. Extend POST socket timeout to 180s in new G4.29 protocol only,
+retain no retry and 10s GET; no causal reliability claim. 32 settled IDs,
+USD 0.04675770 estimated settled, USD 1.2828672 unresolved, cumulative
+USD 7.64911136 exposure. Published b245457; raw local replay pending.
