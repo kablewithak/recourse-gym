@@ -4,7 +4,7 @@
   "lookup": "Read campaign index then match case/ordinal and retrieve its individual records. Include all relevant arms and missingness.",
   "source": "../../G418_MECHANISM_AUDIT.md",
   "status": "elicited_calibrations_closed_autonomy_unmeasured",
-  "observed": "External pilot six verified structured task successes; zero natural triggers and no recovery comparisons. Internal externally elicited rescues are not autonomous recognition. G4.19: 6/6 targets identified, 1/3 controls preserved, 4/9 strict grounding. G4.20: all eight requested state reports correct, 6/8 judgments correct, two abstentions on valid budget escalation, 5/8 strict grounding. No wrong non-abstaining judgments in G4.20. G4.23: 4/4 valid stateful acquisitions on two external tasks, both pairs successful, no discordance or recognition opportunity. G4.24: 31/31 offline checks, one settled response rejected at the structured boundary, zero evaluable, seven unattempted; no behavioral evidence. G4.25: one evaluable RC-01 assessment correct in disposition/finding/budget but not strict grounding; first continuation transport-uncertain, zero evaluable recovery branches.",
+  "observed": "External pilot six verified structured task successes; zero natural triggers and no recovery comparisons. Internal externally elicited rescues are not autonomous recognition. G4.19: 6/6 targets identified, 1/3 controls preserved, 4/9 strict grounding. G4.20: all eight requested state reports correct, 6/8 judgments correct, two abstentions on valid budget escalation, 5/8 strict grounding. No wrong non-abstaining judgments in G4.20. G4.23: 4/4 valid stateful acquisitions on two external tasks, both pairs successful, no discordance or recognition opportunity. G4.24: 31/31 offline checks, one settled response rejected at the structured boundary, zero evaluable, seven unattempted; no behavioral evidence. G4.25: one evaluable RC-01 assessment correct in disposition/finding/budget but not strict grounding; first continuation transport-uncertain, zero evaluable recovery branches. G4.26: 15 evaluable, 11 fixed-suffix certificates; one favorable targeted-vs-comparison pair on RC-01 and one adverse source-control pair; no reliable effect, two consecutive transport uncertainties ended campaign.",
   "queries": [
     {
       "campaign": "g413-prospective",
@@ -46,5 +46,6 @@
   ],
   "latest_acquisition": "../G424_LONG_HORIZON_ACQUISITION.md",
   "closed_contrast": "../G425_DIAGNOSIS_RETENTION.md",
-  "active_mechanism_test": "../G426_EVIDENCE_POINTER.md"
+  "closed_mechanism_test": "../G426_EVIDENCE_POINTER.md",
+  "operational_blocker": "../G427_TRANSPORT_DIAGNOSTIC.md"
 }

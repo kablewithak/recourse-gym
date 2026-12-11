@@ -24,6 +24,14 @@
       "plan_sha256": "38b16f7958389a6652b35d5cd6ccb4f78239a3eec3fe064afd748ce2cafe7921",
       "source_sha256": "96a367335e31fbd0d6d4475416fb051b31e52d420f3b0b432533ab5e29572c66",
       "scope": "compact stopped report; raw evidence remains local"
+    },
+    {
+      "id": "g426-evidence-pointer",
+      "path": "evidence/g426/evidence_pointer.json",
+      "commit": "8a1eb30d77423ee99efd65a73c20e957dec16c1a",
+      "plan_sha256": "9a71388466410338a619e03e44ac4488b1b787a5e5de1fd964bb520e40be9742",
+      "source_sha256": "194605c31053016b186878f52ffecd4bdca1b815d05a6c1aa412a502e1f0e0cd",
+      "scope": "compact partial stopped report; raw evidence remains local"
     }
   ]
 }

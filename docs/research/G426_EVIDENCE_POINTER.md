@@ -92,3 +92,18 @@ or three total. Recognized settled shape-invalid responses recorded, stop
 at four; any unexpected error stops. No GitHub Actions. Compact report
 docs/research/evidence/g426/evidence_pointer.json; raw receipts, state and
 certificates local only. Source-reviewed, local qualification pending.
+
+## Closeout — 2026-12-11
+
+Local 26/26 qualification checks passed. 17/288 assigned recorded; 15 evaluable,
+11 certified, 4 uncertified, 2 transport-uncertain (consecutive slots 16–17),
+271 unattempted. Target-063 comparison/targeted each 1/1, unchanged 0/1;
+RC-01 comparison 0/1, targeted/unchanged 1/1. Healthy all 1/1. Source
+comparison 2/2, targeted/unchanged 1/2. Targeted vs comparison one RC-01
+favorable pair and one adverse source-control pair. No unsupported budget
+escalations. Uncertified actions may enable other valid continuations;
+no reliable pointer benefit or control-safety claim. Acceptance thresholds
+unmet, permanently close; no replacement or repeat. Published 8a1eb30.
+15 settled responses, USD 0.02436028 estimated, USD 0.8552448 unresolved;
+USD 6.31764464 total historical exposure. G4.27 is a transport diagnostic,
+not a behavioural experiment. Local raw evidence reconciliation pending.
