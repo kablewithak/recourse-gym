@@ -1,10 +1,10 @@
 # RECOURSE — current research checkpoint
 
-Updated 2026-12-10. Read this file first in a new conversation. Follow the links only when relevant; do not load the entire evidence tree.
+Updated 2026-12-11. Read this file first in a new conversation. Follow the links only when relevant; do not load the entire evidence tree.
 
 ## Objective
 
-See [NORTH_STAR.md](NORTH_STAR.md). The Facepalm Problem is the gap between demonstrated and realised capability. Historical interference is one candidate, not the thesis. The gym and recourse controller are instruments.
+See [NORTH_STAR.md](NORTH_STAR.md) and [RESEARCH_PROGRAMME.md](RESEARCH_PROGRAMME.md). The Facepalm Problem is the gap between demonstrated and realised capability. Historical interference is one candidate, not the thesis. The gym and recourse controller are instruments.
 
 ## State and evidence
 
@@ -18,11 +18,12 @@ See [NORTH_STAR.md](NORTH_STAR.md). The Facepalm Problem is the gap between demo
 - G4.22: closed; two newly admitted stateful HARD AgentDojo tasks, workspace/user_task_21 and slack/user_task_4. 26/26 checks, exact cross-process parity; zero model calls. Published 419f92e. Feasibility only.
 - G4.23: closed; 9/9 checks, 4/4 successes, 2/2 both-success pairs, zero discordance; 16 settled calls, zero tool errors, three actions per episode. Published 0d1f1b4. No natural recognition/recovery opportunity; no rerun.
 - G4.24: closed inconclusive; 31/31 local checks, exact cross-process parity; one settled structured decision rejected before action, 0/8 evaluable, seven unattempted. Published 5b15d45. No rerun, replacement or external cohort expansion.
-- Finance: USD 0.73374426 estimated settled, USD 4.27622400 unresolved, USD 5.00996826 exposure. Operator reports unlimited Savant this week (2026-12-09) and withdraws USD 10 aggregate ceiling during this week's credit-only access. Preserve USD 1 per-component limit, receipt accounting, credit-only/no paid fallback and no uncertain retries; entitlement not independently verified. Reconfirm later funding outside this week.
+- G4.25: closed inconclusive; 27/27 offline checks, one evaluable but not grounded RC-01 assessment, first continuation transport-uncertain, 0/72 evaluable branches, 71 unattempted. Published 3454143; no recovery contrast, no rerun.
+- Finance: USD 0.73419316 estimated settled, USD 4.70384640 unresolved, USD 5.43803956 exposure. Operator reports unlimited Savant this week (2026-12-09) and withdraws USD 10 aggregate ceiling during this week's credit-only access. Preserve USD 1 per-component limit, receipt accounting, credit-only/no paid fallback and no uncertain retries; entitlement not independently verified. Reconfirm later funding outside this week.
 
 ## Active next step
 
-G4.25 — [diagnosis-retention contrast](G425_DIAGNOSIS_RETENTION.md). Two archived failure checkpoints with demonstrated conditional capability and two healthy/genuine-source controls; six blocks each, one shared elicited diagnosis plus three independently forked branches (unchanged resampling, generic reconsideration with report withheld, same reconsideration with report retained). Native release action protocol; original request and exact checkpoint parity, fresh verifier/witness replay and 1754 historical settled IDs required. Local project venv, no AgentDojo environment or CI. Execute `qualification/e2e/diagnosis_retention.py` qualify then run with --downloads, --qualification (run adds --output and --confirm-credit-only). USD 1 component cap; no aggregate ceiling during temporary credit-only access. Stop on uncertain or unexpected error or fourth settled invalid component; no replacement. Publish only `docs/research/evidence/g425/contrast.json`. Source-reviewed; initial local qualification rejected a truncated healthy-control request hash before dispatch. Corrected from archived evidence, with case-specific checks; local requalification pending. Not spontaneous recognition or independent confirmation.
+G4.26 — [public-evidence pointer contrast](G426_EVIDENCE_POINTER.md), RQ2 exploratory. Same four verified historical checkpoints, 24 randomized three-arm blocks each; one native model decision per slot (288 maximum). Exact unchanged wire vs equal-character comparison/targeted history pointers, no supplied diagnosis, action or additional observations. Execute one actual action, independently verify fixed suffix certificate on a separate fork; not full model recovery. Preserve controls, missingness, paired bounds. Reconcile 1755 historical settled IDs; local qualify then run `qualification/e2e/evidence_pointer.py` with --downloads, --qualification (run adds --output and --confirm-credit-only). USD 1 per component, no aggregate ceiling within temporary credit-only authorization. Stop after two consecutive or three total transport uncertainties, fourth recognized settled invalid, or unexpected error. No retries/replacements, no CI. Source-reviewed, local qualification pending. Publish compact report only. No independent confirmation or spontaneous recognition claim.
 
 ## Repository and workflow
 

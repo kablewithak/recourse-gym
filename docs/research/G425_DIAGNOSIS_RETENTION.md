@@ -101,3 +101,7 @@ wire SHA was transcribed with six characters omitted. Restored the exact
 receipt; added digest format validation and case-specific invariant errors.
 No cohort, prompt, fixture, action/call budget, stopping-rule or historical
 evidence changes. No live dispatch before this correction.
+
+## Final closeout — 2026-12-11
+
+Local qualification passed 27/27 checks, historical 1754 settled IDs and cross-process parity. One RC-01 assessment was evaluable: unsupported budget claim, correct finding and remaining budget, omitted required step 5, not strictly grounded. The first withheld continuation was transport-uncertain before action. One block and one branch recorded, 0/72 evaluable branches, 71 unattempted; zero complete recovery contrasts. New estimated settled USD 0.00044890, unresolved USD 0.4276224; cumulative exposure USD 5.43803956. Published 34541433c7768d4faa5511d5f43870c0e9e34c1e. Close permanently under original protocol; hypothesis untested, not disproved. G4.26 uses a new endpoint and manipulation, not replacement trials.

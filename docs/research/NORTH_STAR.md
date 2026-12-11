@@ -8,6 +8,10 @@ The **Facepalm Problem** is the gap between demonstrated and realised capability
 
 The original question of whether an agent's own experience prevents it exercising a demonstrated capability is a candidate mechanism inside this broader research agenda. RECOURSE Gym, public evidence selectors, counterfactual checkpoints and recovery policies are tools for studying it, not the research end point.
 
+## Permanent research questions
+
+See [RESEARCH_PROGRAMME.md](RESEARCH_PROGRAMME.md) for RQ1 existence, RQ2 mechanisms, RQ3 recognition, RQ4 recovery and RQ5 generalisation. Keep the Facepalm Problem central; each gate targets a falsifiable subquestion without redefining the overarching ambition.
+
 ## Evidence ladder (not a percentage-completion metric)
 
 1. Feasibility: trusted witness verifies an attainable correct outcome under unchanged resources and permissions.
