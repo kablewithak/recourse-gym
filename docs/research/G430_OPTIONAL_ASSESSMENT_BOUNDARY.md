@@ -31,3 +31,10 @@ does not recover the four lost actions or prove live improvement.
 No inference and no new dependency/CI. Local qualification pending. Future
 live research may adopt this boundary only after qualification with explicit
 invalid-report counters and unchanged strict action rejection.
+
+## Continuation
+
+G4.29 compact report published 5068247 after local qualification command.
+The exact local G4.30 receipt was not supplied to the assistant. Re-execute
+all 23 offline boundary fixtures and raw G4.29 audit in G4.31 qualification
+before any dispatch; no claim of verified historical field or live benefit.

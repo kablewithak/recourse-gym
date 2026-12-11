@@ -110,3 +110,19 @@ settled shape-invalid, or unexpected error. Do not retry or replace any
 failed or unattempted slot. Publish compact trajectory.json only, raw
 SQLite databases and receipts local. No CI, no dependencies. Source-reviewed;
 local qualification and extended schema acceptance pending.
+
+## Closeout — 2026-12-11
+
+23/23 qualification checks. 13/16 recorded, 9 evaluable, 8 valid terminal
+outcomes (withheld 4/5, retained 4/4). Four complete pairs: three both
+successful and one retained-only (dg-01). dg-02 zero evaluable in either
+arm. No target joint recognition+valid terminal; one such observation in
+the genuine source-blocked control. No reliable retention or autonomous
+recovery effect; screening thresholds unmet. Three unattempted episodes;
+no backfill. Four JOINT_REPORT_SHAPE failures, all settled, unknown exact
+field. 46 settled calls without observed transport error at 180s socket
+timeout; not a controlled comparison to 90s. USD 0.06246354 estimated,
+zero new unresolved; cumulative exposure USD 7.71157490, 1852 historical
+settled IDs after local reconciliation. Published 5068247. G4.30 isolates
+advisory metadata; G4.31 tests agent-selected reconsideration instead of
+repeating this contrast.

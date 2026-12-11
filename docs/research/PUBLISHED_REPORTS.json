@@ -48,6 +48,14 @@
       "plan_sha256": "62f9c3aca7053d4837f6c16b1fba2bef08d9bab77088e56be1b63bc06f029444",
       "source_sha256": "bec7f054810443b720a0a724b78087d18f419259772f8434f2adab59164207e6",
       "scope": "compact partial stopped report; raw evidence remains local"
+    },
+    {
+      "id": "g429-trajectory",
+      "path": "evidence/g429/trajectory.json",
+      "commit": "5068247fcf484870d455e3f91e179b912f6409db",
+      "plan_sha256": "d06d6082b9e0c28d39e2938f6f1eb13111e1290675fbba0f324905f49d1b577c",
+      "source_sha256": "8a56c2db4ff05fd00b4d277c319118eefd532eeffad594b79c5e4a667a22ac00",
+      "scope": "compact partial stopped trajectory report; raw evidence local"
     }
   ]
 }
