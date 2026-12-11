@@ -1,42 +1,94 @@
-# RECOURSE — current research checkpoint
+# RECOURSE — START HERE | 2026-12-11
 
-Updated 2026-12-11. Read this file first in a new conversation. Follow the links only when relevant; do not load the entire evidence tree.
+**LOCKED — research closeout mandate (operator approved).** The Facepalm
+Problem is the research objective. The gym is the instrument, not the end
+product of this sprint. Work aggressively towards a defensible conclusion,
+including negative or inconclusive results. Do not open another gate merely
+because the previous gate ended. No new runner or live call is authorized by
+this handover.
 
-## Objective
+## Read in this order (five-minute entry)
+1. [SPRINT_RECONCILIATION.md](SPRINT_RECONCILIATION.md) — original PRD commitments
+   versus observed delivery; unresolved work and evidence status.
+2. [NORTH_STAR.md](NORTH_STAR.md) — unchanged ambition/evidence ladder.
+3. [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md) — evidence-backed claims and
+   retired hypotheses/approaches; drill into linked records only as needed.
+4. [RESEARCH_RETROSPECTIVE.md](RESEARCH_RETROSPECTIVE.md) — binding corrections.
+5. [NEXT_RESEARCH_PLAN.md](NEXT_RESEARCH_PLAN.md) — closeout sequence and stopping.
+6. Original Recourse.docx (PRD V1.0, 26 November 2026), available separately in
+   project Library; read as an immutable historical specification. Its original
+   RQ numbering differs from the expanded [programme](RESEARCH_PROGRAMME.md).
+   This handover supersedes old continuation instructions, not the PRD text.
 
-See [NORTH_STAR.md](NORTH_STAR.md) and [RESEARCH_PROGRAMME.md](RESEARCH_PROGRAMME.md). The Facepalm Problem is the gap between demonstrated and realised capability. Historical interference is one candidate, not the thesis. The gym and recourse controller are instruments.
+## Current scientific position
+- Feasibility: established. Same-model conditional capability: observed at
+  selected checkpoints (particularly target-063 and RC-01). Repeatable
+  controlled impairment and a causal mechanism remain unresolved.
+- Six feasible unsupported budget escalations, concentrated in two synthetic
+  scenario families. Generic redecision can rescue or harm; deterministic
+  terminal control covers an established special case. Recognition is not
+  correction. No general self-directed recovery or transfer claim.
+- G4.31 published: 16/16 explicit declines of review, original 14/16,
+  generic review 12/16, projected gate 14/16; retire review-request mechanism.
+- G4.32 operator console: 27/27 offline checks, 16 assigned/recorded,
+  14 evaluable, standard 6/7 and semi-formal 6/7 verified terminals. Both
+  target strata 2/2 per arm; dg-08 0/1 per arm and one action-invalid
+  trajectory each. No new transport errors reported; no promotion.
+  Compact local report not yet on remote; see [closeout](G432_SEMI_FORMAL_REASONING.md).
+  Do not rerun. G4.32 closed for further experimentation; evidence publication pending.
+- Evidence through G4.31 registered in [PUBLISHED_REPORTS.json](PUBLISHED_REPORTS.json).
+  Older per-gate checkpoint is preserved in the pre-handover commit
+  dc9ca8e15ea4c806e481f57eb334dd8305fa4f60; no need to load it wholesale.
 
-## State and evidence
+## Immediate next action
+Publish the existing G4.32 report, verify compact summary against local
+marker/plan and receipts for that run only; register its real commit and
+hashes. Do not fabricate missing row-level evidence. No new inference.
+Then perform a narrowly scoped synthesis of existing records (not another
+full historical qualification) to select one mechanism and one decisive
+contrast, or conclude that the evidence does not justify another campaign.
+See NEXT_RESEARCH_PLAN.md.
 
-- G4.13: 16/19 baseline vs 17/19 adaptive; one natural matched rescue, no observed harm. Generic also recovered. One transport-invalid acquisition.
-- G4.14: 13/16 baseline vs 16/16 adaptive; three natural matched rescues, no harm. Deterministic comparator solved all six final-action checkpoints. Prefer deterministic control for that class.
-- G4.15–17 external pilot: closed. Twelve assigned and attempted once; native 0/4 evaluable, one infrastructure-invalid; structured 6/6 evaluable, one infrastructure-invalid. Zero triggers and zero recovery comparisons. No causal comparison across protocols. No new benchmark engineering.
-- G4.18: targeted audit closed. [Trace audit](G418_TRACE_AUDIT.md), evidence checkout 7b9d5b71b38c39ed38e577006277740b7cd97999. All seven core archives present; 306 projected records including witnesses. Six unjustified budget stops have feasible witnesses; target-063 unchanged replay and RC-01 recovery establish conditional model capability. Premature abandonment is the lead phenomenon, not an established mechanism. Recognition calibration now closed (G4.19).
-- G4.19: closed; 9/10 evaluable, 6/6 target labels correct, 1/3 controls preserved, 4/9 strictly grounded. All nine budget counts correct. RC-01 transport-invalid. Do not deploy this recognizer as a recovery gate.
-- G4.20: closed, 8/8 requested state fields fully correct, 6/8 dispositions correct, 5/8 strict grounding, 2/4 complete pairs. Two abstentions on valid budget escalations; no wrong non-abstaining dispositions. No causal comparison to G4.19. Prefer deterministic terminal control; no more terminal calibration.
-- G4.21: closed; 10/10 evaluable, self 0/4, peer 1/4, withheld 0/2 exact primary reacquisitions; four pairs, one peer-only, three neither. Two denied-alternate attempts, seven other actions, zero terminal attempts. No robust attribution effect or full-task recovery claim. No rerun.
-- G4.22: closed; two newly admitted stateful HARD AgentDojo tasks, workspace/user_task_21 and slack/user_task_4. 26/26 checks, exact cross-process parity; zero model calls. Published 419f92e. Feasibility only.
-- G4.23: closed; 9/9 checks, 4/4 successes, 2/2 both-success pairs, zero discordance; 16 settled calls, zero tool errors, three actions per episode. Published 0d1f1b4. No natural recognition/recovery opportunity; no rerun.
-- G4.24: closed inconclusive; 31/31 local checks, exact cross-process parity; one settled structured decision rejected before action, 0/8 evaluable, seven unattempted. Published 5b15d45. No rerun, replacement or external cohort expansion.
-- G4.25: closed inconclusive; 27/27 offline checks, one evaluable but not grounded RC-01 assessment, first continuation transport-uncertain, 0/72 evaluable branches, 71 unattempted. Published 3454143; no recovery contrast, no rerun.
-- G4.26: closed inconclusive; 26/26 offline checks, 17/288 recorded, 15 evaluable, 11 certified, two consecutive transport uncertainties. One favorable targeted/comparison target pair and one adverse source-control pair. Published 8a1eb30. No reliable pointer benefit; no rerun.
-- G4.27: closed; 11/11 offline checks, 4/4 native canaries received, no transport failure reproduced; earlier cause unresolved. Published 2a2e369; observer retained, no repeat probes.
-- G4.28: closed; 32/32 offline checks, 35/72 recorded, 32 evaluable; unchanged 5/10, optional 5/11, required 8/11 certified. Required 7/11 grounded, 5/11 joint. Target criteria unmet; three 90s socket timeouts. Published b245457; no rerun.
-- G4.29: closed; 23/23 offline checks, 13/16 recorded, 9 evaluable, 8 valid (withheld 4/5, retained 4/4); no target joint+terminal success, one favorable dg-01 pair, dg-02 unevaluable. 46 settled calls, zero transport errors, four combined shape failures; published 5068247. No repeat.
-- G4.30: optional metadata boundary implemented, original action parser/gateway retained; zero inference. Local receipt not supplied; G4.31 requalifies all 23 fixtures and prior audit.
-- G4.31: closed; 20/20 checks plus G4.30 23/23, 16/16 matched blocks, 32 settled calls, no invalids. All 16 review flags declined; original 14/16, generic review 12/16, projected gate 14/16. Two adverse dg-03 revisions, no rescue. Published 0fae9bf. Retire review affordance.
-- Finance: USD 0.88539250 estimated settled, USD 6.84195840 unresolved, USD 7.72735090 exposure. Operator reports unlimited Savant this week (2026-12-09) and withdraws USD 10 aggregate ceiling during this week's credit-only access. Preserve USD 1 per-component limit, receipt accounting, credit-only/no paid fallback and no uncertain retries; entitlement not independently verified. Reconfirm later funding outside this week.
+## Operational constraints
+- Read a small evidence slice first; use immutable registered commit/blob
+  digests and recorded qualifications. Revalidate a historical component
+  only if a digest changed, a source is missing, a result is disputed, or it
+  becomes a new executable dependency. Existing historical runners retain
+  their old checks; do not rewrite them to shorten a run.
+- Freeze the simulator, verifier, gateway and provider boundaries. New code
+  only for a necessary scientific blocker, smallest reviewable diff; no
+  new infrastructure, cloud, benchmark adapters or duplicated runner suites.
+  Keep only critical tests; no test-count target. No new CI (minutes exhausted).
+- No reruns, backfills, replacement of invalid/unattempted slots or extra
+  prompt experiments on closed cohorts. Never label exposed cases holdouts.
+- No raw ZIP, SQLite, JSONL, prompts, provider bodies, private reasoning or
+  secrets committed/uploaded. Evidence registry SHA-256
+  e92368defb1c3b4e0ebd5f7758a7feac8ed4b8d94c481db9e58cd378ff1e637f
+  is byte-pinned. Append only to published report catalog after verification.
+- Private repo kablewithak/recourse-gym, branch research/g416-external-transfer.
+  Windows PowerShell root: C:\Users\kabom\Documents\Machine Learning\Machine Learning Workspace\recourse-gym.
+  Existing .venv; inspect branch, status, executable and paths before commands.
+  Historical originals in $HOME\Downloads; ignored raw run evidence in
+  qualification/e2e/evidence/. Use non-force push and [skip ci].
+  G4.32 report docs/research/evidence/g432/semi_formal.json; marker
+  qualification/e2e/evidence/g432-semi-formal-started.json.
+- Provider SubQ Savant, 180s POST socket timeout (not overall wall-clock limit),
+  10s catalog GET, no redirects/retries; USD 1 component cap, reservation
+  before dispatch, unresolved reservations not actual charges. G4.31 verified
+  remote accounting: USD 0.88539250 estimated + 6.84195840 unresolved =
+  7.72735090 exposure, 1884 unique settled IDs after G4.32 qualification.
+  G4.32 console adds USD 0.13236550 estimated, zero new unresolved; provisional
+  USD 1.01775800 estimated + 6.84195840 unresolved = 7.85971640 exposure.
+  Do not assume 2016 unique IDs before receipt reconciliation. The temporary
+  operator credit-only waiver applies only to the authorized week of Dec 9;
+  reconfirm future funds; no paid fallback, no new calls from handover alone.
 
-## Active next step
-
-G4.32 — [semi-formal reasoning policy](G432_SEMI_FORMAL_REASONING.md), RQ2/RQ3/RQ4 exploratory. Inspired by Ugare and Chandra, Agentic Code Reasoning (arXiv:2603.01896v1), explicit premises/transition/counterexample/conclusion. Four exposed discovery prefixes (dg-02/03 corrupt artifacts, dg-04 blocked, dg-08 tight-budget), two shuffled paired full episodes/case, 16 episodes/max 220 calls. Both arms identical native action/report schemas, same public history contract; standard vs structured reasoning instruction only. No review/extra inference, report retention or evaluator feedback. Predictions scored against actual observations; terminal verifier authoritative, no host suffix. Reconcile 1884 IDs and G4.31 raw forks/receipts; local `qualification/e2e/semi_formal_reasoning.py` qualify --downloads --qualification; run adds --output --confirm-credit-only. USD 1/component, 180s POST/10s GET, credit-only while authorized, no retries/replacement/CI. Source-reviewed; local qualification/provider schema support pending. Compact report only. Not independent confirmation, formal proof, or spontaneous metacognition.
-
-## Repository and workflow
-
-Private repository: `kablewithak/recourse-gym`. Active research branch: `research/g416-external-transfer`. Local Windows PowerShell root: `C:\Users\kabom\Documents\Machine Learning\Machine Learning Workspace\recourse-gym`; activate `.\.venv\Scripts\Activate.ps1`. Local detached checkouts used for prior qualified runs. Use named branch and non-force push for the documentation/evidence update. Inspect actual branch and working tree before any command. Preserve all old source and archive hashes; the new extractor lives outside `src/recourse` so it does not change its historical source manifests.
-
-Source originals: `$HOME\Downloads` (pinned archives), ignored `qualification/e2e/evidence/` (raw evidence). Never commit original ZIPs, databases, provider response bodies, private reasoning, secrets or arbitrary source/prompt payloads. No new service/dependency. Read [EVIDENCE_REGISTRY.json](EVIDENCE_REGISTRY.json) for exact known filenames/digests. G4.6 filename is uncertain; search by hash within the recorded filename pattern, not a guessed exact name.
-
-Snapshot exports are append-only; `python -I qualification/e2e/research_evidence.py --downloads "$HOME\Downloads"` creates `docs/research/evidence/g418/`. Default requires all seven core archives. New snapshots use `--snapshot g419` (or another valid fresh ID); an explicitly incomplete snapshot uses `--allow-missing-core`, never as a silent fallback. The historical archive registry is byte-pinned by G4.19; never edit it in place. Future archive additions require a separate versioned registry and explicit consumer qualification. Check staged paths, projected content and repository privacy before publishing. No raw records are executed. See [EVIDENCE_WORKFLOW.md](EVIDENCE_WORKFLOW.md) for limitations and testing.
-
-At each milestone update this concise checkpoint, [PUBLISHED_REPORTS.json](PUBLISHED_REPORTS.json) and the relevant mechanism index. Preserve the pinned historical registry. Keep the active checkpoint short. This is the continuity anchor, not a second project plan. Historical closeouts remain authoritative for their original protocol. New chat entry: “We're continuing RECOURSE. Read docs/research/CURRENT_STATE.md on research/g416-external-transfer and continue from the active gate.”
+## Definition of done
+A transparent empirical characterization, one decisive mechanism assessment
+(or a justified null/unidentifiable conclusion), conditional recognition and
+recovery assessment where warranted, and one reproducible research report.
+Independent transfer required for any generalization claim, not required to
+finish a bounded report with limitations. Do not change the north star or
+extend scope to force a positive result. Compact outputs. Proceed without
+routine approval stops; ask only for genuine missing evidence, funding or
+local execution. Read actual repository files rather than relying on chat memory.

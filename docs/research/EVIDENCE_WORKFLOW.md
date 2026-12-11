@@ -19,3 +19,14 @@ Projection is intentionally lossy, not a byte-identical replay. Missing fields r
 Tests performed before bootstrap publication: built-in self-test (redaction, deterministic projection, fixture exclusion, immutable output, tamper rejection); actual mounted external archives (12 acquisition records, 4 projected sources including the probe, 3 catalog-only qualification archives; 7 core historical archives unavailable in this runtime). Full local historical integration remains unverified until operator runs it. Any malformed or changed archive blocks publication rather than silently exporting a different study. Do not delete a prior snapshot to run again; choose a fresh snapshot name when a new versioned registry is explicitly admitted.
 
 For new chats: start with `CURRENT_STATE.md`; retrieve only the active mechanism index and relevant campaign/record paths. Keep closeouts immutable. After functional evidence extraction, inspect `git status`, stage only the new research docs and extractor, review the diff, commit semantically, then push the existing research branch without force. Update `CURRENT_STATE.md` when a gate changes. Do not merge research or rerun a live campaign just to publish evidence.
+
+## Closeout amendment (2026-12-11)
+
+CURRENT_STATE.md, RESEARCH_RETROSPECTIVE.md and NEXT_RESEARCH_PLAN.md now
+control active work. Original evidence and old runner qualification rules
+remain intact. For a new analysis, use the existing qualified snapshots,
+registered commit/digest and scoped receipt checks; do not recursively
+replay all historical archives unless a specific material mismatch requires
+it. Verify new-run receipts, outcomes, hashes and provenance. G4.32 report
+pending publication, do not register until actual digest/commit verified.
+No new export or source change just to conduct this handover.

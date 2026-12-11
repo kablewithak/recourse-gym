@@ -79,3 +79,15 @@ and restoration against credible controls. This combination is a candidate
 only. Full-method overlap review, independent replication and confirmatory
 statistical plan are required before novelty or publication claims.
 G4.26 is an exploratory RQ2 test, not a novelty demonstration.
+
+## Closeout control (11 December 2026, operator-approved)
+
+This programme retains the five permanent questions and measurement definitions.
+The original PRD retains its own historical RQ numbering; see the crosswalk in
+[SPRINT_RECONCILIATION.md](SPRINT_RECONCILIATION.md). Current operational plan is
+[NEXT_RESEARCH_PLAN.md](NEXT_RESEARCH_PLAN.md), with binding scope and stop rules
+in [RESEARCH_RETROSPECTIVE.md](RESEARCH_RETROSPECTIVE.md). Do not infer that the
+preliminary novelty references above were fully reviewed or validated; verify
+primary texts before any novelty assertion. Closeout is a bounded research
+report, including null/inconclusive conclusions; it is not an obligation to
+find a positive effect. No new experiment or infrastructure is authorized here.

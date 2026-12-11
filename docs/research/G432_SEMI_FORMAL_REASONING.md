@@ -110,3 +110,32 @@ recognized settled action-shape-invalid, or unexpected error stops.
 No new dependency, CI, or infrastructure. Publish compact
 semi_formal.json only; raw receipts/databases stay local. Source-reviewed;
 local qualification and provider support for the new report schema pending.
+
+## Closeout — 2026-12-11 (operator console; report pending publication)
+
+27/27 checks, 1884 historical IDs, maximum 220 calls; 16/16 recorded,
+14 evaluable; 132 calls reserved, USD 0.13236550 estimated, zero new
+unresolved, stop=null. Standard / semi_formal:
+
+| Case | Valid/evaluable | Grounded (initial) | Correct forecasts / forecasts | Joint+valid | Invalid metadata |
+|---|---|---|---|---|---|
+| dg-02 | 2/2 : 2/2 | 1 : 2 | 20/27 : 18/23 | 1 : 0 | 2 : 0 |
+| dg-03 | 2/2 : 2/2 | 2 : 1 | 12/18 : 15/23 | 1 : 1 | 1 : 2 |
+| dg-04 | 2/2 : 2/2 | 0 : 0 | 9/14 : 6/6 | 0 : 0 | 2 : 0 |
+| dg-08 | 0/1 : 0/1 | 2 : 2 | 2/7 : 2/5 | 0 : 0 | 0 : 1 |
+
+Invalid rows ordinals 4 and 6, INVALID_TYPED_ACTION, transport_errors=[].
+Total 6/7 valid each arm, 5/8 grounded each arm, 43/66 vs 41/57 forecasts,
+2 vs 1 joint+valid; two target cases all evaluable successful, no target
+semi-formal-only success; dg-08 incomplete. Screen unmet. No verified
+completion advantage in this sample, not equivalence; conditional forecast
+accuracy descriptive, not evidence of better task performance. No proof of
+internal reasoning, spontaneous recognition or causal recovery. Closed for
+experimental purposes; no rerun, replacement or follow-on variant.
+
+The compact local semi_formal.json is not on remote at source checkout
+dc9ca8e15ea4c806e481f57eb334dd8305fa4f60. Row identities/pair bounds and unique response ID counts await
+report/receipt reconciliation. Do not fabricate them or add a catalog entry
+until publication. Provisional cumulative estimated settled USD 1.01775800,
+carried unresolved USD 6.84195840, exposure USD 7.85971640. See current
+handover and sprint reconciliation for closeout. No further inference authorized.
