@@ -84,3 +84,19 @@ Two consecutive or three total transport uncertainties, fourth recognized
 settled shape failure, unexpected error stop. No uncertain retry,
 replacement, CI, or dependency. Local qualification and provider support
 for added flag pending. One-shot marker, compact report only.
+
+## Closeout — 2026-12-11
+
+20/20 local checks, G4.30 23/23 requalified. All 16 matched blocks and
+32 calls settled, no transport or action invalidity. All 16 review flags
+were valid explicit declines (not missing metadata). Original 14/16,
+always-review 12/16, projected self-gate 14/16. Two review-only failures
+on dg-03 after valid discard proposals; zero review-only successes.
+12 both-success, 2 both-fail, 2 original-only pairs. Both
+failed original decisions were dg-03; no claim that reviewing them would
+help. No evidence that the agent selected useful extra review; projected
+gate simply matches the original policy. Retire this review affordance;
+no rerun. USD 0.01577600 estimated settled, zero additional unresolved;
+cumulative USD 7.72735090, 1884 historical settled IDs after local replay.
+Published 0fae9bf. Next G4.32 tests semi-formal reasoning instructions
+on matched full continuations, not a second review-selection experiment.

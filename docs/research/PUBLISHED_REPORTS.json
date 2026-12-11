@@ -56,6 +56,14 @@
       "plan_sha256": "d06d6082b9e0c28d39e2938f6f1eb13111e1290675fbba0f324905f49d1b577c",
       "source_sha256": "8a56c2db4ff05fd00b4d277c319118eefd532eeffad594b79c5e4a667a22ac00",
       "scope": "compact partial stopped trajectory report; raw evidence local"
+    },
+    {
+      "id": "g431-review-selection",
+      "path": "evidence/g431/review_selection.json",
+      "commit": "0fae9bfdacc5533acaf2744e72f319a8fd22be7c",
+      "plan_sha256": "96f04536be3a05489e652fdcaec0c9342024e9c8d3d5a403628bfa0a143c5327",
+      "source_sha256": "9a55ef209efaa4e6611ae1bfc574e9fa8a1901c0ba9fcbe7b65525610005ade5",
+      "scope": "compact complete matched block report; raw evidence remains local"
     }
   ]
 }
