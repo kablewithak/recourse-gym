@@ -32,6 +32,14 @@
       "plan_sha256": "9a71388466410338a619e03e44ac4488b1b787a5e5de1fd964bb520e40be9742",
       "source_sha256": "194605c31053016b186878f52ffecd4bdca1b815d05a6c1aa412a502e1f0e0cd",
       "scope": "compact partial stopped report; raw evidence remains local"
+    },
+    {
+      "id": "g427-transport",
+      "path": "evidence/g427/transport.json",
+      "commit": "2a2e369d445124aaab27040a1decaba286f13008",
+      "plan_sha256": "f54a404b89edb0d093b75534e1ec98835dcf99f89029ebe8b292ba8171e7e174",
+      "source_sha256": "56c6a0113aa365d6f65b9c9feaf3412603421ea30d838a8a360c2dde3c854f0b",
+      "scope": "compact diagnostic report; raw evidence remains local"
     }
   ]
 }

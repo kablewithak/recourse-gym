@@ -60,3 +60,16 @@ canaries cannot prove provider reliability. G4.27 qualifies observability,
 not a reliability improvement. Next research still targets the Facepalm
 Problem, not provider benchmarking. Source-reviewed, local qualification
 pending.
+
+## Closeout — 2026-12-11
+
+11/11 offline checks passed, 1770 historical IDs reconciled, four fresh native
+canaries all settled/evaluable, no failure reproduced. POST elapsed 7.485,
+36.000, 11.187, 9.844 s; catalog GET 1.156 s. Historical G4.26 successful
+latencies min/median/max 8.343/23.140/81.016 s; three >=60 s. The two old
+uncertainties lack timing and underlying causes. No timeout or reliability
+improvement claim. No further health-probe campaign. Preserve the injected
+observer in G4.28 and original timeout/no-retry contract. USD 0.00184182
+new estimated settled, zero new unresolved, cumulative USD 6.31948646,
+1774 settled IDs. Published 2a2e369. Local raw G4.27 receipt replay is
+required by G4.28 before dispatch.
