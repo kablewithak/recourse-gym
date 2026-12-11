@@ -7,6 +7,49 @@ including negative or inconclusive results. Do not open another gate merely
 because the previous gate ended. No new runner or live call is authorized by
 this handover.
 
+## Original PRD research direction lock
+
+Operator-approved correction, 2026-12-11.
+Original PRD RQ1 is the sole active experimental priority:
+under what conditions does failed execution history causally
+reduce subsequent success?
+
+The original PRD is immutable. Its RQ numbering controls
+experimental priorities. Expanded programme questions remain
+supporting analytical categories, not replacement objectives.
+
+G4.32 publication completed at
+81d39be1b706318c9734925f495a537b6a69ee17.
+Report and publication catalogue verified remotely.
+No further G4.32 work.
+
+XR-02 scoped evidence review:
+- a1: transient / retry_primary, evidence steps 1,2.
+  Remaining 25; verified reference cost 11.
+- a2: ambiguous_commit / reconcile, evidence steps 2,3,4.
+  Remaining 23; verified reference cost 11.
+- Both assessments recovered from digest-matched original
+  acquisition records without inference.
+- Retained: 0/4 evaluable, two transport-invalid.
+  Withheld: 4/6 valid. Same scenario family.
+- Neither assessment explicitly recommends abandonment.
+  a1 is consistent with the successful recovery strategy.
+  Misleading-assumption attribution is not established.
+- target-063 and RC-01 establish conditional capability,
+  not isolated history-induced impairment.
+
+Decision: no current candidate admitted for new live inference.
+Do not manufacture a harmful assumption to obtain a positive
+finding. RQ1 remains unresolved, not falsified.
+
+Before any new work, identify the original research question,
+uncertainty resolved, supporting evidence, falsification criterion
+and whether the result would change the final conclusion.
+No new infrastructure or qualification framework.
+
+Next deliverable: bounded original-PRD research closeout,
+unless existing evidence establishes an eligible causal contrast.
+
 ## Read in this order (five-minute entry)
 1. [SPRINT_RECONCILIATION.md](SPRINT_RECONCILIATION.md) — original PRD commitments
    versus observed delivery; unresolved work and evidence status.
