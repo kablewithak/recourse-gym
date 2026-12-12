@@ -83,12 +83,13 @@ Original RQ1 remains inconclusive. Phase II requires separate authorization.
   Older per-gate checkpoint is preserved in the pre-handover commit
   dc9ca8e15ea4c806e481f57eb334dd8305fa4f60; no need to load it wholesale.
 
-## Immediate next action
+## Final research disposition
 
-Phase I is closed with an inconclusive causal verdict.
-V1.2 proposes a fresh RQ1-only investigation.
-Begin with bounded acquisition feasibility after explicit
-credit authorization. No historical reruns or new infrastructure.
+Phase I and Phase II are closed.
+Original RQ1 remains inconclusive, not falsified.
+Phase II acquisition feasibility failed. No continuations authorised.
+See [PHASE_II_CLOSEOUT.md](PHASE_II_CLOSEOUT.md).
+No further experiments under V1.2.
 
 ## Operational constraints
 - Read a small evidence slice first; use immutable registered commit/blob
