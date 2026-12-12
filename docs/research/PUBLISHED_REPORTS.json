@@ -79,6 +79,13 @@
       "commit": "653f64a012f3adeb72de2d2c62d065520f976286",
       "report_sha256": "006b844d9a1620853dca0b1cf1fc68f78f483b10343427e69a3ead7eb85b8ef9",
       "scope": "bounded Phase I scientific closeout; RQ1 inconclusive"
+    },
+    {
+      "id": "phase-ii-closeout",
+      "path": "PHASE_II_CLOSEOUT.md",
+      "commit": "8ca4491ba8906fc2323b685a8738e9edb727bd4b",
+      "report_sha256": "338fe60fbce3c673d6cfe9c60b11f1bb7bc07368b48b422da64b061198893d34",
+      "scope": "S1 acquisition feasibility failure; RQ1 inconclusive"
     }
   ]
 }
