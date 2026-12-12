@@ -47,8 +47,8 @@ uncertainty resolved, supporting evidence, falsification criterion
 and whether the result would change the final conclusion.
 No new infrastructure or qualification framework.
 
-Next deliverable: bounded original-PRD research closeout,
-unless existing evidence establishes an eligible causal contrast.
+Phase I closeout: [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md).
+Original RQ1 remains inconclusive. Phase II requires separate authorization.
 
 ## Read in this order (five-minute entry)
 1. [SPRINT_RECONCILIATION.md](SPRINT_RECONCILIATION.md) — original PRD commitments
@@ -77,20 +77,18 @@ unless existing evidence establishes an eligible causal contrast.
   14 evaluable, standard 6/7 and semi-formal 6/7 verified terminals. Both
   target strata 2/2 per arm; dg-08 0/1 per arm and one action-invalid
   trajectory each. No new transport errors reported; no promotion.
-  Compact local report not yet on remote; see [closeout](G432_SEMI_FORMAL_REASONING.md).
-  Do not rerun. G4.32 closed for further experimentation; evidence publication pending.
-- Evidence through G4.31 registered in [PUBLISHED_REPORTS.json](PUBLISHED_REPORTS.json).
+  Report published and registered at 81d39be1b706318c9734925f495a537b6a69ee17.
+  G4.32 is closed. Do not rerun.
+- Evidence through G4.32 registered in [PUBLISHED_REPORTS.json](PUBLISHED_REPORTS.json).
   Older per-gate checkpoint is preserved in the pre-handover commit
   dc9ca8e15ea4c806e481f57eb334dd8305fa4f60; no need to load it wholesale.
 
 ## Immediate next action
-Publish the existing G4.32 report, verify compact summary against local
-marker/plan and receipts for that run only; register its real commit and
-hashes. Do not fabricate missing row-level evidence. No new inference.
-Then perform a narrowly scoped synthesis of existing records (not another
-full historical qualification) to select one mechanism and one decisive
-contrast, or conclude that the evidence does not justify another campaign.
-See NEXT_RESEARCH_PLAN.md.
+
+Phase I is closed with an inconclusive causal verdict.
+V1.2 proposes a fresh RQ1-only investigation.
+Begin with bounded acquisition feasibility after explicit
+credit authorization. No historical reruns or new infrastructure.
 
 ## Operational constraints
 - Read a small evidence slice first; use immutable registered commit/blob
