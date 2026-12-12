@@ -72,6 +72,13 @@
       "plan_sha256": "0cbdd0872ab49fdf03646462b89bd91753d6b824d6a928c25f640cf98ffc2102",
       "source_sha256": "69cde4d1e65703307d56d6d42f4e03f710950334b93118b3b79079629a3c576c",
       "scope": "compact reconciled trajectory report; raw evidence remains local"
+    },
+    {
+      "id": "phase-i-final-report",
+      "path": "FINAL_RESEARCH_REPORT.md",
+      "commit": "653f64a012f3adeb72de2d2c62d065520f976286",
+      "report_sha256": "006b844d9a1620853dca0b1cf1fc68f78f483b10343427e69a3ead7eb85b8ef9",
+      "scope": "bounded Phase I scientific closeout; RQ1 inconclusive"
     }
   ]
 }
